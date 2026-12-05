@@ -67,54 +67,30 @@ window.CONTENT = {
     }
   ],
   "galerie": [
-    {
-      "titre": "MedShop",
-      "cat": "Boutiques",
-      "texte": "Boutique en ligne avec catalogue de produits et commandes sur WhatsApp.",
-      "emoji": "🛒",
-      "lien": "https://github.com/siminkotech/MedShop",
-      "bientot": false
-    },
-    {
-      "titre": "PC Excellent",
-      "cat": "Boutiques",
-      "texte": "Boutique d’ordinateurs, paiement à la livraison et commandes sur WhatsApp.",
-      "emoji": "💻",
-      "lien": "https://github.com/siminkotech/pc-excellent-",
-      "bientot": false
-    },
-    {
-      "titre": "Santévia Assistance",
-      "cat": "Sites",
-      "texte": "Site de tourisme médical en Tunisie.",
-      "emoji": "🏥",
-      "lien": "https://github.com/siminkotech/sant-via-Assistance",
-      "bientot": false
-    },
-    {
-      "titre": "Projet Alvine",
-      "cat": "Sites",
-      "texte": "Site web réalisé pour un client.",
-      "emoji": "🌐",
-      "lien": "https://github.com/siminkotech/projet-alvine",
-      "bientot": false
-    },
-    {
-      "titre": "Siminko-Tech",
-      "cat": "Plateformes",
-      "texte": "Plateforme de gestion de commerce pour les vendeurs.",
-      "emoji": "📊",
-      "lien": "https://github.com/siminkotech/siminko-tech",
-      "bientot": false
-    },
-    {
-      "titre": "Site Siminkotech",
-      "cat": "Sites",
-      "texte": "Le site que vous consultez : devis en ligne et commandes sur WhatsApp.",
-      "emoji": "🚀",
-      "lien": "https://github.com/siminkotech/new-projeect",
-      "bientot": false
-    }
+      {
+          "titre": "PC Confiance",
+          "cat": "Boutiques",
+          "texte": "Boutique d’ordinateurs à Tunis : panier, paiement à la livraison et commandes sur WhatsApp.",
+          "emoji": "💻",
+          "lien": "https://siminkotech.github.io/pc-excellent-/",
+          "bientot": false
+      },
+      {
+          "titre": "Alika – Maison de thé",
+          "cat": "Boutiques",
+          "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
+          "emoji": "🍵",
+          "lien": "https://siminkotech.github.io/projet-alvine/",
+          "bientot": false
+      },
+      {
+          "titre": "Santévia Tunis",
+          "cat": "Sites",
+          "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
+          "emoji": "🏥",
+          "lien": "https://siminkotech.github.io/sant-via-Assistance/",
+          "bientot": false
+      }
   ],
   "blog": [
     {
