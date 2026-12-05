@@ -1,6 +1,7 @@
 /* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
 window.CONTENT = {
   "numero": "21651555603",
+  "email": "santeviatunis216@gmail.com",
   "textes": {
     "hero.tag": "Votre partenaire digital ",
     "hero.titre": "Créez votre présence digitale avec ",
@@ -67,36 +68,52 @@ window.CONTENT = {
   ],
   "galerie": [
     {
-      "titre": "PC Confiance",
+      "titre": "MedShop",
       "cat": "Boutiques",
-      "texte": "Boutique d’ordinateurs à Tunis, paiement à la livraison et commandes sur WhatsApp.",
-      "emoji": "💻",
-      "lien": "https://santeviatunis216-del.github.io/pc-confiance/",
+      "texte": "Boutique en ligne avec catalogue de produits et commandes sur WhatsApp.",
+      "emoji": "🛒",
+      "lien": "https://github.com/siminkotech/MedShop",
       "bientot": false
     },
     {
-      "titre": "Votre site vitrine",
+      "titre": "PC Excellent",
+      "cat": "Boutiques",
+      "texte": "Boutique d’ordinateurs, paiement à la livraison et commandes sur WhatsApp.",
+      "emoji": "💻",
+      "lien": "https://github.com/siminkotech/pc-excellent-",
+      "bientot": false
+    },
+    {
+      "titre": "Santévia Assistance",
       "cat": "Sites",
-      "texte": "Votre site pourrait être ici.",
+      "texte": "Site de tourisme médical en Tunisie.",
+      "emoji": "🏥",
+      "lien": "https://github.com/siminkotech/sant-via-Assistance",
+      "bientot": false
+    },
+    {
+      "titre": "Projet Alvine",
+      "cat": "Sites",
+      "texte": "Site web réalisé pour un client.",
       "emoji": "🌐",
-      "lien": "",
-      "bientot": true
+      "lien": "https://github.com/siminkotech/projet-alvine",
+      "bientot": false
     },
     {
-      "titre": "Votre logo",
-      "cat": "Logos",
-      "texte": "Un logo pour votre marque.",
-      "emoji": "🎨",
-      "lien": "",
-      "bientot": true
+      "titre": "Siminko-Tech",
+      "cat": "Plateformes",
+      "texte": "Plateforme de gestion de commerce pour les vendeurs.",
+      "emoji": "📊",
+      "lien": "https://github.com/siminkotech/siminko-tech",
+      "bientot": false
     },
     {
-      "titre": "Votre flyer",
-      "cat": "Flyers",
-      "texte": "Flyers et affiches pour vos promotions.",
-      "emoji": "📄",
-      "lien": "",
-      "bientot": true
+      "titre": "Site Siminkotech",
+      "cat": "Sites",
+      "texte": "Le site que vous consultez : devis en ligne et commandes sur WhatsApp.",
+      "emoji": "🚀",
+      "lien": "https://github.com/siminkotech/new-projeect",
+      "bientot": false
     }
   ],
   "blog": [
@@ -117,12 +134,6 @@ window.CONTENT = {
       "date": "2026-12-05",
       "resume": "Des photos simples qui donnent envie d’acheter.",
       "texte": "Photographiez vos produits en pleine lumière du jour, sur un fond uni et propre. Prenez plusieurs angles, gardez la même ambiance pour toutes les photos et n’oubliez pas d’indiquer le prix et la taille. De bonnes photos augmentent la confiance des clients et facilitent la vente."
-    },
-    {
-      "titre": "",
-      "date": "2026-12-05",
-      "resume": "",
-      "texte": ""
     }
   ]
 };
