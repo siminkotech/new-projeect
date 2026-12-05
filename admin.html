@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration – Siminkotech</title>
+<style>
+:root{--navy:#0A2E73;--sky:#2EA8FF;--soft:#f1f5fa;--line:#dde5f0;--ink:#0d1b3a;--muted:#55627d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--soft);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.15rem;margin:0}
+main{max-width:860px;margin:0 auto;padding:20px}
+.note{background:#fff;border-left:5px solid var(--sky);border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:.93rem}
+.note ol{margin:6px 0 0;padding-left:20px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+h2{margin:0 0 14px;font-size:1.15rem;color:var(--navy)}
+label{display:block;font-weight:600;font-size:.86rem;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);background:#fff}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox]{width:auto;margin-right:6px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:4px 14px 14px}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+button{font:600 .92rem system-ui,sans-serif;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.main{background:var(--sky);color:#fff}
+.add{background:var(--navy);color:#fff}
+.del{background:#fff;color:#b3261e;border:1.5px solid #e4b5b2;margin-top:10px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Administration Siminkotech</h1>
+  <button class="main" id="dl" type="button">Télécharger content.js</button>
+</header>
+<main>
+  <div class="note"><b>Comment ça marche</b>
+    <ol>
+      <li>Modifiez les textes, les prix, les réalisations et les articles ci-dessous.</li>
+      <li>Cliquez sur « Télécharger content.js ».</li>
+      <li>Remplacez le fichier <code>content.js</code> de votre site (dans GitHub, « Add file » puis « Upload files »).</li>
+    </ol>
+    Cette page ne change pas le site toute seule : seul le fichier que vous envoyez sur GitHub est publié. Vos modifications ne sont donc visibles par personne avant cela.
+  </div>
+  <div id="app"></div>
+</main>
+<script src="content.js"></script>
+<script>
+var C = CONTENT, app = document.getElementById("app");
+var SCHEMA = {
+  tarifs:  {titre:"Tarifs et services (utilisés aussi par le calculateur de devis)", nom:"nom", champs:[["nom","Nom"],["inclus","Ce qui est inclus","area"],["prix","Prix (nombre)","num"],["unite","Unité (DT, ou DT / mois)"]], vide:{nom:"",inclus:"",prix:0,unite:"DT"}},
+  options: {titre:"Options du calculateur de devis", nom:"nom", champs:[["nom","Nom"],["prix","Prix en DT","num"]], vide:{nom:"",prix:0}},
+  galerie: {titre:"Réalisations", nom:"titre", champs:[["titre","Titre"],["cat","Catégorie (Sites, Boutiques, Logos, Flyers, Publicités)"],["texte","Description","area"],["emoji","Emoji"],["lien","Lien du site (facultatif)"],["bientot","Afficher comme « bientôt »","chk"]], vide:{titre:"",cat:"Sites",texte:"",emoji:"🌐",lien:"",bientot:false}},
+  blog:    {titre:"Articles du blog", nom:"titre", champs:[["titre","Titre"],["date","Date (AAAA-MM-JJ)"],["resume","Résumé","area"],["texte","Article","area"]], vide:{titre:"",date:new Date().toISOString().slice(0,10),resume:"",texte:""}}
+};
+function champ(obj,cle,lib,type){
+  var l=document.createElement("label"),i;
+  if(type==="chk"){i=document.createElement("input");i.type="checkbox";i.checked=!!obj[cle];i.addEventListener("change",function(){obj[cle]=i.checked;});l.appendChild(i);l.appendChild(document.createTextNode(lib));return l;}
+  l.textContent=lib;
+  i=document.createElement(type==="area"?"textarea":"input");
+  if(type==="num"){i.type="number";i.min="0";}
+  i.value=obj[cle]==null?"":obj[cle];
+  i.addEventListener("input",function(){obj[cle]=type==="num"?(Number(i.value)||0):i.value;});
+  l.appendChild(i);return l;
+}
+function bloc(titre){var s=document.createElement("section"),h=document.createElement("h2");h.textContent=titre;s.appendChild(h);app.appendChild(s);return s;}
+function dessiner(){
+  app.textContent="";
+  var s=bloc("Général");
+  s.appendChild(champ(C,"numero","Numéro WhatsApp (format international, sans + ni espaces, ex. 21651555603)"));
+  s=bloc("Textes du site");
+  Object.keys(C.textes).forEach(function(k){s.appendChild(champ(C.textes,k,k,"area"));});
+  Object.keys(SCHEMA).forEach(function(cle){
+    var sc=SCHEMA[cle],sec=bloc(sc.titre);
+    C[cle].forEach(function(it,idx){
+      var f=document.createElement("fieldset"),lg=document.createElement("legend");
+      lg.textContent=it[sc.nom]||"Nouvel élément";f.appendChild(lg);
+      sc.champs.forEach(function(c){f.appendChild(champ(it,c[0],c[1],c[2]));});
+      var d=document.createElement("button");d.type="button";d.className="del";d.textContent="Supprimer";
+      d.addEventListener("click",function(){if(confirm("Supprimer cet élément ?")){C[cle].splice(idx,1);dessiner();}});
+      f.appendChild(d);sec.appendChild(f);
+    });
+    var a=document.createElement("button");a.type="button";a.className="add";a.textContent="Ajouter";
+    a.addEventListener("click",function(){C[cle].push(JSON.parse(JSON.stringify(sc.vide)));dessiner();});
+    sec.appendChild(a);
+  });
+}
+dessiner();
+document.getElementById("dl").addEventListener("click",function(){
+  var txt="/* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */\nwindow.CONTENT = "+JSON.stringify(C,null,2)+";\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="content.js";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+});
+</script>
+</body>
+</html>
