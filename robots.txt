@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siminkotech.github.io/new-projeect/sitemap.xml

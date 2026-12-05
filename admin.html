@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Administration – Siminkotech</title>
+<style>
+:root{--navy:#0A2E73;--sky:#2EA8FF;--soft:#f1f5fa;--line:#dde5f0;--ink:#0d1b3a;--muted:#55627d}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--soft);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.15rem;margin:0}
+main{max-width:860px;margin:0 auto;padding:20px}
+.note{background:#fff;border-left:5px solid var(--sky);border-radius:8px;padding:14px 18px;margin-bottom:20px;font-size:.93rem}
+.note ol{margin:6px 0 0;padding-left:20px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+h2{margin:0 0 14px;font-size:1.15rem;color:var(--navy)}
+label{display:block;font-weight:600;font-size:.86rem;margin:12px 0 4px}
+input,textarea{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);background:#fff}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox]{width:auto;margin-right:6px}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:4px 14px 14px}
+legend{font-weight:700;color:var(--navy);padding:0 6px}
+button{font:600 .92rem system-ui,sans-serif;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.main{background:var(--sky);color:#fff}
+.add{background:var(--navy);color:#fff}
+.del{background:#fff;color:#b3261e;border:1.5px solid #e4b5b2;margin-top:10px}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.up{border:2px dashed var(--line);border-radius:12px;padding:14px;margin-top:6px;text-align:center;background:var(--soft)}
+.up.drag{border-color:var(--sky);background:#e6f1ff}
+.up img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin:0 auto 10px}
+.up .pick{display:inline-block;background:var(--sky);color:#fff;font-weight:600;border-radius:10px;padding:12px 18px;cursor:pointer;min-height:44px}
+.up .pick input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.up .pick:focus-within{outline:3px solid var(--navy);outline-offset:2px}
+.up small{display:block;color:var(--muted);margin-top:8px}
+.up .rm{margin-top:8px;background:#fff;color:#b3261e;border:1.5px solid #e4b5b2}
+.msg{margin:8px 0 0;font-size:.88rem;min-height:1.2em}.msg.bad{color:#b3261e}
+</style>
+</head>
+<body>
+<header>
+  <h1>Administration Siminkotech</h1>
+  <button class="main" id="dl" type="button">Télécharger content.js</button>
+</header>
+<main>
+  <div class="note"><b>Comment ça marche</b>
+    <ol>
+      <li>Modifiez les textes, les prix, les réalisations et les articles ci-dessous. Pour une réalisation, touchez « Téléverser une photo » : elle est réduite et enregistrée automatiquement, sur téléphone comme sur ordinateur.</li>
+      <li>Cliquez sur « Télécharger content.js ».</li>
+      <li>Remplacez le fichier <code>content.js</code> de votre site (dans GitHub, « Add file » puis « Upload files »).</li>
+    </ol>
+    Cette page ne change pas le site toute seule : seul le fichier que vous envoyez sur GitHub est publié. Vos modifications ne sont donc visibles par personne avant cela.
+  </div>
+  <div id="app"></div>
+</main>
+<script src="content.js"></script>
+<script>
+var C = CONTENT, app = document.getElementById("app");
+var SCHEMA = {
+  tarifs:  {titre:"Tarifs et services (utilisés aussi par le calculateur de devis)", nom:"nom", champs:[["nom","Nom"],["inclus","Ce qui est inclus","area"],["prix","Prix (nombre)","num"],["unite","Unité (DT, ou DT / mois)"]], vide:{nom:"",inclus:"",prix:0,unite:"DT"}},
+  options: {titre:"Options du calculateur de devis", nom:"nom", champs:[["nom","Nom"],["prix","Prix en DT","num"]], vide:{nom:"",prix:0}},
+  galerie: {titre:"Réalisations", nom:"titre", champs:[["titre","Titre"],["cat","Catégorie (Sites, Boutiques, Logos, Flyers, Publicités)"],["texte","Description","area"],["image","Photo de la réalisation (facultatif, remplace l’emoji)","img"],["emoji","Emoji (utilisé si aucune photo)"],["lien","Lien du site (facultatif, https://…)"],["bientot","Afficher comme « bientôt »","chk"]], vide:{titre:"",cat:"Sites",texte:"",image:"",emoji:"🌐",lien:"",bientot:false}},
+  blog:    {titre:"Articles du blog", nom:"titre", champs:[["titre","Titre"],["date","Date (AAAA-MM-JJ)"],["resume","Résumé","area"],["texte","Article","area"]], vide:{titre:"",date:new Date().toISOString().slice(0,10),resume:"",texte:""}}
+};
+function champ(obj,cle,lib,type){
+  var l=document.createElement("label"),i;
+  if(type==="chk"){i=document.createElement("input");i.type="checkbox";i.checked=!!obj[cle];i.addEventListener("change",function(){obj[cle]=i.checked;});l.appendChild(i);l.appendChild(document.createTextNode(lib));return l;}
+  if(type==="img"){return champImage(obj,cle,lib);}
+  l.textContent=lib;
+  i=document.createElement(type==="area"?"textarea":"input");
+  if(type==="num"){i.type="number";i.min="0";}
+  i.value=obj[cle]==null?"":obj[cle];
+  i.addEventListener("input",function(){obj[cle]=type==="num"?(Number(i.value)||0):i.value;});
+  l.appendChild(i);return l;
+}
+
+// ---- Téléversement de photos : fonctionne sur téléphone, tablette et ordinateur ----
+var MAX_PX=1000, QUALITE=.8, MAX_SOURCE=25*1024*1024;
+function lireImage(file){return new Promise(function(ok,ko){
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){URL.revokeObjectURL(u);ok(im);};
+  im.onerror=function(){URL.revokeObjectURL(u);ko(new Error("Image illisible"));};
+  im.src=u;});}
+function compresser(file){
+  if(!/^image\/(jpeg|png|webp|heic|heif|gif|bmp)$/i.test(file.type)&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))return Promise.reject(new Error("Format non accepté. Choisissez une photo JPG, PNG ou WebP."));
+  if(file.size>MAX_SOURCE)return Promise.reject(new Error("Fichier trop lourd (25 Mo maximum)."));
+  return lireImage(file).then(function(im){
+    var r=Math.min(1,MAX_PX/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*r),h=Math.round(im.naturalHeight*r);
+    var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+    var d=c.toDataURL("image/webp",QUALITE);
+    if(d.indexOf("data:image/webp")!==0)d=c.toDataURL("image/jpeg",QUALITE);
+    return d;});}
+function taille(d){return Math.round(d.length*3/4/1024)+" Ko";}
+function champImage(obj,cle,lib){
+  var box=document.createElement("div"),l=document.createElement("label");l.textContent=lib;box.appendChild(l);
+  var zone=document.createElement("div");zone.className="up";box.appendChild(zone);
+  var msg=document.createElement("p");msg.className="msg";msg.setAttribute("role","status");box.appendChild(msg);
+  function dessinerZone(){
+    zone.textContent="";
+    var v=obj[cle]||"";
+    if(v){var im=document.createElement("img");im.alt="Aperçu";im.src=v;zone.appendChild(im);
+      var inf=document.createElement("small");inf.textContent=v.indexOf("data:")===0?("Photo enregistrée dans le site ("+taille(v)+")"):("Fichier : "+v);zone.appendChild(inf);}
+    var pick=document.createElement("label");pick.className="pick";pick.textContent=v?"Remplacer la photo":"📷 Téléverser une photo";
+    var f=document.createElement("input");f.type="file";f.accept="image/*";f.setAttribute("aria-label","Choisir une photo");pick.appendChild(f);zone.appendChild(pick);
+    f.addEventListener("change",function(){if(f.files[0])traiter(f.files[0]);});
+    if(v){var rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="Retirer la photo";rm.addEventListener("click",function(){obj[cle]="";msg.textContent="";dessinerZone();});zone.appendChild(document.createElement("br"));zone.appendChild(rm);}
+    var aide=document.createElement("small");aide.textContent="Prenez une photo ou choisissez-en une dans votre galerie. Vous pouvez aussi la glisser ici sur ordinateur. Elle est réduite automatiquement.";zone.appendChild(aide);
+  }
+  function traiter(file){
+    msg.className="msg";msg.textContent="Traitement de la photo…";
+    compresser(file).then(function(d){obj[cle]=d;msg.textContent="Photo ajoutée ("+taille(d)+"). N’oubliez pas de télécharger content.js.";dessinerZone();})
+    .catch(function(e){msg.className="msg bad";msg.textContent=e.message||"Impossible de lire cette photo.";});
+  }
+  ["dragenter","dragover"].forEach(function(t){zone.addEventListener(t,function(e){e.preventDefault();zone.classList.add("drag");});});
+  ["dragleave","drop"].forEach(function(t){zone.addEventListener(t,function(e){e.preventDefault();zone.classList.remove("drag");});});
+  zone.addEventListener("drop",function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)traiter(f);});
+  dessinerZone();return box;
+}
+function bloc(titre){var s=document.createElement("section"),h=document.createElement("h2");h.textContent=titre;s.appendChild(h);app.appendChild(s);return s;}
+function dessiner(){
+  app.textContent="";
+  var s=bloc("Général");
+  s.appendChild(champ(C,"numero","Numéro WhatsApp (format international, sans + ni espaces, ex. 21651555603)"));
+  s=bloc("Textes du site");
+  Object.keys(C.textes).forEach(function(k){s.appendChild(champ(C.textes,k,k,"area"));});
+  Object.keys(SCHEMA).forEach(function(cle){
+    var sc=SCHEMA[cle],sec=bloc(sc.titre);
+    C[cle].forEach(function(it,idx){
+      var f=document.createElement("fieldset"),lg=document.createElement("legend");
+      lg.textContent=it[sc.nom]||"Nouvel élément";f.appendChild(lg);
+      sc.champs.forEach(function(c){f.appendChild(champ(it,c[0],c[1],c[2]));});
+      var d=document.createElement("button");d.type="button";d.className="del";d.textContent="Supprimer";
+      d.addEventListener("click",function(){if(confirm("Supprimer cet élément ?")){C[cle].splice(idx,1);dessiner();}});
+      f.appendChild(d);sec.appendChild(f);
+    });
+    var a=document.createElement("button");a.type="button";a.className="add";a.textContent="Ajouter";
+    a.addEventListener("click",function(){C[cle].push(JSON.parse(JSON.stringify(sc.vide)));dessiner();});
+    sec.appendChild(a);
+  });
+}
+dessiner();
+document.getElementById("dl").addEventListener("click",function(){
+  var txt="/* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */\nwindow.CONTENT = "+JSON.stringify(C,null,2)+";\n";
+  if(txt.length>2.5*1024*1024&&!confirm("Le fichier content.js est lourd ("+Math.round(txt.length/1048576*10)/10+" Mo). Le site peut devenir lent. Continuer ?"))return;
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/javascript"}));a.download="content.js";a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+});
+</script>
+</body>
+</html>
