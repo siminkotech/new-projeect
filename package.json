@@ -1,11 +1,1 @@
-{
-  "name": "siminkotech-site",
-  "private": true,
-  "description": "Site statique Siminkotech : « npm run build » génère le dossier dist/ publié par Cloudflare Pages.",
-  "scripts": {
-    "build": "node build.js",
-    "verify": "node verifier.js",
-    "test:worker": "node worker/test.mjs"
-  },
-  "engines": { "node": ">=18" }
-}
+{"private":true,"type":"module"}
