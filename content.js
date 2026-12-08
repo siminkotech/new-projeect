@@ -1,0 +1,163 @@
+/* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
+window.CONTENT = {
+  "numero": "21651555603",
+  "email": "santeviatunis216@gmail.com",
+  "textes": {
+    "hero.tag": "Votre partenaire digital en Tunisie",
+    "hero.titre": "Créez votre présence digitale avec ",
+    "hero.marque": "Siminkotech",
+    "hero.sous": "Sites web • Boutiques en ligne • Applications de gestion • Réseaux sociaux • Publicité Facebook & Instagram • Référencement",
+    "services.titre": "Des solutions digitales complètes",
+    "services.sous": "Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
+    "tarifs.titre": "Nos tarifs",
+    "tarifs.sous": "Prix de départ, ajustés selon votre projet. Le prix final est confirmé sur WhatsApp.",
+    "application.tag": "Bientôt disponible",
+    "application.titre": "Siminko-Tech : l’application pour gérer votre commerce",
+    "application.sous": "Clients, produits, stock, commandes, factures et paiements dans une seule application, sur téléphone comme sur ordinateur.",
+    "contact.titre": "Parlons de votre projet",
+    "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement."
+  },
+  "tarifs": [
+    {
+      "nom": "Site vitrine",
+      "inclus": "Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an",
+      "prix": 300,
+      "unite": "DT"
+    },
+    {
+      "nom": "Boutique en ligne",
+      "inclus": "Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an",
+      "prix": 600,
+      "unite": "DT"
+    },
+    {
+      "nom": "Gestion des réseaux sociaux",
+      "inclus": "Publications, réponses aux messages, calendrier éditorial",
+      "prix": 250,
+      "unite": "DT / mois"
+    },
+    {
+      "nom": "Publicité Facebook & Instagram",
+      "inclus": "Création et suivi des campagnes (budget publicitaire en plus)",
+      "prix": 150,
+      "unite": "DT / mois"
+    },
+    {
+      "nom": "Création graphique",
+      "inclus": "Logo, affiche, flyer, carte de visite ou bannière",
+      "prix": 80,
+      "unite": "DT"
+    },
+    {
+      "nom": "Application web de gestion sur mesure",
+      "inclus": "Gestion de stock, ventes et achats, suivi du personnel, tableaux de bord adaptés à votre activité",
+      "prix": 0,
+      "unite": "DT",
+      "surDevis": true
+    },
+    {
+      "nom": "Maintenance et support",
+      "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
+      "prix": 50,
+      "unite": "DT / mois"
+    }
+  ],
+  "options": [
+    {
+      "nom": "Nom de domaine (1 an)",
+      "prix": 60
+    },
+    {
+      "nom": "Page supplémentaire",
+      "prix": 40
+    },
+    {
+      "nom": "Ajout de 20 produits",
+      "prix": 50
+    }
+  ],
+  "application": {
+    "url": "",
+    "ctaAttente": "Être prévenu du lancement",
+    "ctaLien": "Installer l’application",
+    "tagDispo": "Disponible maintenant",
+    "points": [
+      {"emoji": "👥", "titre": "Clients et ventes", "texte": "Suivez vos clients, leurs commandes et leurs paiements au même endroit."},
+      {"emoji": "📦", "titre": "Produits et stock", "texte": "Gérez votre catalogue et vos quantités sans tableur."},
+      {"emoji": "🧾", "titre": "Commandes et factures", "texte": "Suivez chaque commande de la demande à la livraison et éditez vos factures."},
+      {"emoji": "💳", "titre": "Paiements", "texte": "Encaissez par Mobile Money ou par carte bancaire."},
+      {"emoji": "💬", "titre": "WhatsApp", "texte": "Recevez et suivez les commandes qui arrivent sur WhatsApp."},
+      {"emoji": "🤖", "titre": "Assistant intelligent", "texte": "Un assistant pour résumer votre activité et vous faire gagner du temps."}
+    ]
+  },
+  "galerie": [
+      {
+          "titre": "PC Confiance",
+          "cat": "Boutiques",
+          "texte": "Boutique d’ordinateurs à Tunis : panier, paiement à la livraison et commandes sur WhatsApp.",
+          "emoji": "💻",
+          "lien": "https://siminkotech.github.io/pc-excellent-/",
+          "bientot": false
+      },
+      {
+          "titre": "Alika – Maison de thé",
+          "cat": "Boutiques",
+          "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
+          "emoji": "🍵",
+          "lien": "https://siminkotech.github.io/projet-alvine/",
+          "bientot": false
+      },
+      {
+          "titre": "Santévia Tunis",
+          "cat": "Sites",
+          "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
+          "emoji": "🏥",
+          "lien": "https://siminkotech.github.io/sant-via-Assistance/",
+          "bientot": false
+      }
+  ],
+  "blog": [
+    {
+      "titre": "Vendre sur WhatsApp : par où commencer ?",
+      "slug": "vendre-sur-whatsapp",
+      "date": "2026-12-05",
+      "resume": "Les bases pour recevoir vos commandes directement sur WhatsApp.",
+      "texte": "WhatsApp est déjà l’application que vos clients utilisent tous les jours. Pour vendre, présentez vos produits avec une belle photo, un prix clair et un bouton « Commander sur WhatsApp ». Le message arrive déjà rédigé : le client n’a plus qu’à l’envoyer. Répondez vite, confirmez la commande, puis organisez la livraison."
+    },
+    {
+      "titre": "Site vitrine ou boutique en ligne : que choisir ?",
+      "slug": "site-vitrine-ou-boutique-en-ligne",
+      "date": "2026-12-05",
+      "resume": "Comment choisir selon votre activité.",
+      "texte": "Un site vitrine présente votre activité, vos horaires et vos contacts : idéal pour un médecin, un artisan ou un restaurant. Une boutique en ligne ajoute un catalogue et un panier : elle convient si vous vendez des produits. Vous pouvez commencer par un site vitrine, puis passer à la boutique quand votre activité grandit."
+    },
+    {
+      "titre": "Bien préparer les photos de vos produits",
+      "slug": "photos-de-vos-produits",
+      "date": "2026-12-05",
+      "resume": "Des photos simples qui donnent envie d’acheter.",
+      "texte": "Photographiez vos produits en pleine lumière du jour, sur un fond uni et propre. Prenez plusieurs angles, gardez la même ambiance pour toutes les photos et n’oubliez pas d’indiquer le prix et la taille. De bonnes photos augmentent la confiance des clients et facilitent la vente."
+    },
+    {
+      "titre": "Combien coûte un site web en Tunisie ?",
+      "slug": "prix-site-web-tunisie",
+      "date": "2026-12-08",
+      "resume": "Ce qui fait varier le prix d’un site, et nos tarifs de départ.",
+      "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à 300 DT et une boutique en ligne à 600 DT, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final est toujours confirmé avec vous avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
+    },
+    {
+      "titre": "Pourquoi utiliser une application de gestion pour votre commerce ?",
+      "slug": "application-de-gestion-commerce",
+      "date": "2026-12-08",
+      "resume": "Stock, ventes, factures : ce qu’une application change au quotidien.",
+      "texte": "Beaucoup de commerçants notent leurs ventes dans un cahier, un tableur ou des messages WhatsApp. Cela marche au début, puis les erreurs arrivent : un produit en rupture que l’on croyait en stock, une facture oubliée, un paiement que l’on ne retrouve plus.\nUne application de gestion réunit au même endroit vos clients, vos produits, votre stock, vos commandes, vos factures et vos paiements. Vous voyez d’un coup d’œil ce qui se vend et ce qu’il reste à encaisser.\nSiminkotech prépare Siminko-Tech, une application pensée pour les commerçants. Si votre activité demande quelque chose de plus précis, nous créons aussi des applications web de gestion sur mesure, sur devis."
+    },
+    {
+      "titre": "Comment apparaître sur Google quand on est un commerce à Tunis",
+      "slug": "apparaitre-sur-google-tunis",
+      "date": "2026-12-08",
+      "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
+      "texte": "Quand quelqu’un cherche « restaurant à Tunis » ou « création de site web en Tunisie », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."
+    }
+  ]
+};

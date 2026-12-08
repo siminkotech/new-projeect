@@ -1,0 +1,60 @@
+'use strict';
+// Siminkotech : prépare les pages pour Google. Usage : node build.js
+// Lit content.js et (re)génère : le contenu visible sans JavaScript dans index.html, les pages blog/*.html, sitemap.xml et robots.txt.
+// À relancer après chaque changement de content.js, puis déposer les fichiers sur GitHub.
+const fs = require('fs'), vm = require('vm');
+const BASE = 'https://siminkotech.github.io/new-projeect/';
+const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const wa = (t) => 'https://wa.me/' + String(C.numero).replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+const fmt = (n) => Number(n).toLocaleString('fr-FR'), day = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+let h = fs.readFileSync('index.html', 'utf8');
+const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
+mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px">' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</td></tr>').join(''));
+mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + esc(g.emoji || '🌐') + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
+mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="blog/' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
+mark('APP', (C.application.points || []).map((p) => '<article class="card"><div class="ico">' + esc(p.emoji) + '</div><h3>' + esc(p.titre) + '</h3><p>' + esc(p.texte) + '</p></article>').join(''));
+// textes éditables (data-t) et liens WhatsApp visibles sans JavaScript
+h = h.replace(/(<(\w+)[^>]*\sdata-t="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, old, close) => (C.textes[key] != null ? open + esc(C.textes[key]) + close : m));
+h = h.replace(/(<a [^>]*data-wa="([^"]*)"[^>]*?)href="[^"]*"/g, (m, pre, t) => pre + 'href="' + esc(wa(t.replace(/&amp;/g, '&').replace(/&#39;/g, "'"))) + '"');
+fs.writeFileSync('index.html', h);
+// pages d'articles
+fs.mkdirSync('blog', { recursive: true });
+const posts = C.blog.filter((p) => p.titre && p.slug);
+const page = (p) => { const url = BASE + 'blog/' + p.slug + '.html', paras = String(p.texte).split('\n').filter(Boolean).map((t) => '<p>' + esc(t) + '</p>').join('\n');
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.titre, description: p.resume, datePublished: p.date, dateModified: p.date, inLanguage: 'fr', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Siminkotech' }, publisher: { '@type': 'Organization', name: 'Siminkotech', logo: { '@type': 'ImageObject', url: BASE + 'logo-header.png' } }, image: BASE + 'og-image.jpg' }).replace(/</g, '\\u003c');
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.titre)} | Siminkotech</title>
+<meta name="description" content="${esc(p.resume)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0A2E73">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="../logo-header.png">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="${esc(p.titre)}"><meta property="og:description" content="${esc(p.resume)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${ld}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../"><img src="../logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
+<main><article class="art">
+<a class="back" href="../#blog">← Tous les articles</a>
+<h1>${esc(p.titre)}</h1><small>${day(p.date)}</small>
+${paras}
+<div class="cta"><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="../#tarifs">Voir nos tarifs</a></div>
+<h2>À lire aussi</h2><ul>${posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('')}</ul>
+</article></main>
+</body>
+</html>
+`; };
+posts.forEach((p) => fs.writeFileSync('blog/' + p.slug + '.html', page(p)));
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(posts.map((p) => [BASE + 'blog/' + p.slug + '.html', p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
+console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');

@@ -1,0 +1,7 @@
+SIMINKOTECH - fichiers à déposer sur GitHub
+1. Déposez TOUT le contenu de ce dossier à la racine du dépôt (index.html, content.js, style.css, sitemap.xml, robots.txt, build.js et le dossier blog/).
+   Gardez vos images actuelles (logo-header.png, logo.png, hero.webp, og-image.jpg...) : ne les supprimez pas.
+2. Après chaque changement de content.js (ou de admin.html), lancez : node build.js
+   Cela met à jour le contenu lisible par Google, les pages d'articles et le sitemap. Puis redéposez les fichiers modifiés.
+3. Pour activer le bouton de l'application le jour du lancement : dans content.js, "application" -> "url": "https://adresse-de-votre-application".
+4. Pour ajouter un article avec sa propre page, donnez-lui un "slug" (ex. "mon-article") dans content.js, puis lancez node build.js.
