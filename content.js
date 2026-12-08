@@ -26,11 +26,11 @@ window.CONTENT = {
     "titre": "Notre équipe",
     "sous": "",
     "membres": [
-      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-1.webp", "alt": ""},
-      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-2.webp", "alt": ""},
-      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-3.webp", "alt": ""}
+      {"nom": "", "role": "", "bio": "", "photo": "equipe-1.webp", "alt": ""},
+      {"nom": "", "role": "", "bio": "", "photo": "equipe-2.webp", "alt": ""},
+      {"nom": "", "role": "", "bio": "", "photo": "equipe-3.webp", "alt": ""}
     ],
-    "groupe": {"photo": "img/equipe-groupe.webp", "alt": "Trois membres de l’équipe Siminkotech devant un ordinateur, un appareil photo à la main", "legende": "Illustration de l’équipe Siminkotech"}
+    "groupe": {"photo": "equipe-groupe.webp", "alt": "Trois membres de l’équipe Siminkotech devant un ordinateur, un appareil photo à la main", "legende": "Illustration de l’équipe Siminkotech"}
   },
   "tarifs": [
     {
