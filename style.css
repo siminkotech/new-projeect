@@ -181,3 +181,6 @@ dialog p{margin:14px 0 20px}
 mark{background:#fff3c4;padding:0 4px;border-radius:4px}
 .sub{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}.sub a{color:var(--navy);text-decoration:none;font-weight:500;font-size:.92rem}.sub a:hover{color:#0b63c9}
 .art a:not(.btn){color:#0b63c9}
+
+.head p.intro{max-width:46em}
+.more{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:34px;text-align:center}.more p{margin:0;color:var(--muted);max-width:34em}

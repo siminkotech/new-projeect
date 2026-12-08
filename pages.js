@@ -1,5 +1,5 @@
 'use strict';
-// Pages supplémentaires générées par build.js : À propos, Portfolio, Mentions légales, Confidentialité, Cookies.
+// Pages supplémentaires générées par build.js : Mentions légales, Confidentialité, Cookies.
 // Les champs [À COMPLÉTER : …] sont des informations légales que seul le propriétaire connaît : build.js les signale.
 module.exports = function (X) {
   const { C, esc, wa, BASE } = X, TEL = '+216 51 555 603', MAIL = C.email, ph = (t) => '<mark>[À COMPLÉTER : ' + t + ']</mark>', today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -22,7 +22,7 @@ module.exports = function (X) {
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
-<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#application">Application</a><a href="./#tarifs">Tarifs</a><a href="realisations.html">Portfolio</a><a href="a-propos.html">À propos</a><a href="./#contact">Contact</a></nav>
+<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#application">Application</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#contact">Contact</a></nav>
 <main><article class="art">
 ${inner}
 </article></main>
@@ -30,26 +30,7 @@ ${inner}
 </body>
 </html>
 `;
-  const cta = (txt, why) => `<div class="cta"><a class="btn btn-wa" href="${esc(wa(txt))}" target="_blank" rel="noopener noreferrer">${why || 'Demander un devis'}</a><a class="btn btn-line" href="./#contact">Nous contacter</a></div>`;
   const pages = {};
-  pages['a-propos.html'] = shell('a-propos.html', 'À propos de Siminkotech', 'Siminkotech est un studio digital en Tunisie : sites web, boutiques en ligne, applications de gestion et réseaux sociaux pour les commerces et entreprises.', `<h1>À propos de Siminkotech</h1>
-<p>Siminkotech est un studio digital basé en Tunisie. Nous aidons les commerçants, les artisans, les médecins et les entreprises à se faire connaître et à vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur.</p>
-<h2>Ce que nous faisons</h2>
-<ul><li>Sites vitrines et boutiques en ligne avec commande sur WhatsApp</li><li>Applications web de gestion sur mesure : stock, ventes, achats, suivi du personnel</li><li>Gestion des réseaux sociaux et publicité Facebook et Instagram</li><li>Création graphique : logos, affiches, flyers, cartes de visite</li><li>Maintenance, mises à jour et assistance</li></ul>
-<h2>Notre façon de travailler</h2>
-<ul><li><b>Vous nous contactez</b> sur WhatsApp ou par le formulaire.</li><li><b>Nous discutons</b> de votre projet et de vos besoins.</li><li><b>Nous réalisons</b> votre site à vos couleurs.</li><li><b>Livraison</b> en ligne en 5 jours maximum après validation du projet.</li><li><b>Suivi</b> : mises à jour et assistance après la mise en ligne.</li></ul>
-<h2>Ce que vous pouvez attendre de nous</h2>
-<ul><li>Des prix de départ annoncés ; le prix final est confirmé avec vous avant le début du travail.</li><li>L’hébergement gratuit pendant 1 an.</li><li>Des sites adaptés au mobile, pensés pour être trouvés sur Google.</li><li>Une assistance directe sur WhatsApp.</li></ul>
-<h2>Siminko-Tech, notre application de gestion</h2>
-<p>Nous préparons Siminko-Tech, une application pour gérer son commerce : clients, produits, stock, commandes, factures et paiements. <a href="./#application">Découvrir l’application</a>.</p>
-<h2>Quelques réalisations</h2>
-<p>PC Confiance, Alika – Maison de thé, Santévia Tunis : <a href="realisations.html">voir le portfolio</a>.</p>
-${cta('Bonjour, j’ai lu votre page À propos et je voudrais discuter de mon projet.')}`);
-  pages['realisations.html'] = shell('realisations.html', 'Portfolio : nos réalisations', 'Boutiques en ligne et sites réalisés par Siminkotech en Tunisie : PC Confiance, Alika – Maison de thé, Santévia Tunis.', `<h1>Portfolio : nos réalisations</h1>
-<p>Des projets réels, en ligne aujourd’hui. Chaque site est adapté à l’activité, aux couleurs et aux produits du client.</p>
-${C.galerie.map((g) => `<h2>${esc(g.emoji || '')} ${esc(g.titre)}</h2><p>${esc(g.texte)}</p><p><b>Type de projet :</b> ${esc(g.cat === 'Boutiques' ? 'Boutique en ligne' : g.cat === 'Sites' ? 'Site vitrine' : g.cat)}.${/^https?:\/\//.test(g.lien || '') ? ` <a href="${esc(g.lien)}" target="_blank" rel="noopener noreferrer">Voir le site</a>` : ''}</p>`).join('\n')}
-<h2>Votre projet</h2><p>Vous avez une activité à présenter ou des produits à vendre ? Parlons-en : le devis est gratuit et confirmé avant le début du travail.</p>
-${cta('Bonjour, j’ai vu votre portfolio et je voudrais un devis.')}`);
   pages['mentions-legales.html'] = shell('mentions-legales.html', 'Mentions légales', 'Mentions légales du site Siminkotech : éditeur, hébergeur, propriété intellectuelle et responsabilité.', `<h1>Mentions légales</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Éditeur du site</h2>
 <p>Siminkotech<br>Statut juridique : ${ph('entreprise individuelle, société… selon votre statut')}<br>Adresse : ${ph('adresse professionnelle')}<br>Identifiant fiscal / registre : ${ph('numéro, si vous en avez un')}<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></p>
@@ -57,7 +38,7 @@ ${cta('Bonjour, j’ai vu votre portfolio et je voudrais un devis.')}`);
 <h2>Hébergement</h2>
 <p>Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).</p>
 <h2>Propriété intellectuelle</h2>
-<p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans le portfolio appartiennent à leurs propriétaires.</p>
+<p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans nos réalisations appartiennent à leurs propriétaires.</p>
 <h2>Responsabilité</h2>
 <p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix indiqués sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="confidentialite.html">politique de confidentialité</a> et la <a href="cookies.html">politique des cookies</a>.</p>
