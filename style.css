@@ -375,3 +375,30 @@ nav a{padding:8px 12px}
   td.px{flex-wrap:wrap}
   td.px span{white-space:nowrap}
 }
+
+
+/* SIMINKOTECH V6 — hero photo d'équipe en grand format, texte au premier plan */
+.hero.hero-team{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(560px,46vw,680px);padding:0;overflow:hidden;background:#eaf3ff}
+.hero-team .hero-fig{position:absolute;inset:0;z-index:-2;margin:0;animation:teamHeroReveal .9s ease-out both}
+.hero-team .hero-fig img{display:block;width:100%;height:100%;min-height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 42%;border-radius:0;box-shadow:none}
+.hero-team .hero-backdrop{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.96) 29%,rgba(255,255,255,.78) 43%,rgba(255,255,255,.20) 61%,rgba(255,255,255,0) 76%)}
+.hero-team .hero-layer{width:100%;position:relative;z-index:1;padding-top:76px;padding-bottom:76px}
+.hero-team .hero-txt{max-width:560px;padding:0}
+.hero-team .tag{box-shadow:0 5px 18px rgba(10,46,115,.08)}
+.hero-team h1{max-width:590px;font-size:clamp(2.55rem,4.7vw,4.15rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.hero-team h1 em{display:inline;color:#168be5;font-size:1.04em}
+.hero-team p{max-width:470px;color:#243653;font-size:1.04rem;line-height:1.65;margin:20px 0 26px}
+.hero-team .cta{gap:12px}
+.hero-team .btn-primary{color:#fff;background:var(--navy);box-shadow:0 8px 22px rgba(10,46,115,.22)}
+.hero-team .btn-primary:hover{background:#12449a}
+.hero-team .btn-contact{color:var(--navy);background:#fff;border:1px solid rgba(10,46,115,.12);box-shadow:0 8px 22px rgba(10,46,115,.12)}
+.hero-team .btn-contact span{color:#16a34a;font-size:1.15rem}
+.hero-team .trust{max-width:530px;color:#34445f;gap:8px 16px;font-size:.82rem}
+.hero-team .trust li{background:rgba(255,255,255,.78);border:1px solid rgba(10,46,115,.07);border-radius:999px;padding:5px 10px}
+.hero-team .trust li::before{margin-right:6px}
+.hero-team .chip{display:none}
+@keyframes teamHeroReveal{from{opacity:.65;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@media (min-width:1500px){.hero-team .hero-fig img{object-position:center 40%}}
+@media (max-width:900px){.hero.hero-team{display:block;min-height:0;padding:0;background:#edf5ff}.hero-team .hero-fig{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:16/10;animation:none}.hero-team .hero-fig img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 34%}.hero-team .hero-backdrop{display:none}.hero-team .hero-layer{padding-top:38px;padding-bottom:30px}.hero-team .hero-txt{max-width:720px}.hero-team h1{font-size:clamp(2.35rem,6vw,3.5rem)}.hero-team p{max-width:620px}}
+@media (max-width:560px){.hero-team .hero-layer{padding:30px 20px 26px}.hero-team .tag{font-size:.75rem;line-height:1.45}.hero-team h1{font-size:2.35rem;line-height:1.08}.hero-team p{font-size:.96rem;margin:15px 0 20px}.hero-team .cta{display:grid;grid-template-columns:1fr}.hero-team .cta .btn{width:100%;justify-content:center}.hero-team .trust{font-size:.76rem;gap:7px}.hero-team .hero-fig{aspect-ratio:4/3}.hero-team .hero-fig img{object-position:center 28%}}
+@media (prefers-reduced-motion:reduce){.hero-team .hero-fig{animation:none}}
