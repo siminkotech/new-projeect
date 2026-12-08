@@ -376,29 +376,41 @@ nav a{padding:8px 12px}
   td.px span{white-space:nowrap}
 }
 
-
-/* SIMINKOTECH V6 — hero photo d'équipe en grand format, texte au premier plan */
-.hero.hero-team{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(560px,46vw,680px);padding:0;overflow:hidden;background:#eaf3ff}
-.hero-team .hero-fig{position:absolute;inset:0;z-index:-2;margin:0;animation:teamHeroReveal .9s ease-out both}
-.hero-team .hero-fig img{display:block;width:100%;height:100%;min-height:100%;aspect-ratio:auto;object-fit:cover;object-position:center 42%;border-radius:0;box-shadow:none}
-.hero-team .hero-backdrop{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.96) 29%,rgba(255,255,255,.78) 43%,rgba(255,255,255,.20) 61%,rgba(255,255,255,0) 76%)}
-.hero-team .hero-layer{width:100%;position:relative;z-index:1;padding-top:76px;padding-bottom:76px}
-.hero-team .hero-txt{max-width:560px;padding:0}
-.hero-team .tag{box-shadow:0 5px 18px rgba(10,46,115,.08)}
-.hero-team h1{max-width:590px;font-size:clamp(2.55rem,4.7vw,4.15rem);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
-.hero-team h1 em{display:inline;color:#168be5;font-size:1.04em}
-.hero-team p{max-width:470px;color:#243653;font-size:1.04rem;line-height:1.65;margin:20px 0 26px}
-.hero-team .cta{gap:12px}
-.hero-team .btn-primary{color:#fff;background:var(--navy);box-shadow:0 8px 22px rgba(10,46,115,.22)}
-.hero-team .btn-primary:hover{background:#12449a}
-.hero-team .btn-contact{color:var(--navy);background:#fff;border:1px solid rgba(10,46,115,.12);box-shadow:0 8px 22px rgba(10,46,115,.12)}
-.hero-team .btn-contact span{color:#16a34a;font-size:1.15rem}
-.hero-team .trust{max-width:530px;color:#34445f;gap:8px 16px;font-size:.82rem}
-.hero-team .trust li{background:rgba(255,255,255,.78);border:1px solid rgba(10,46,115,.07);border-radius:999px;padding:5px 10px}
-.hero-team .trust li::before{margin-right:6px}
-.hero-team .chip{display:none}
-@keyframes teamHeroReveal{from{opacity:.65;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
-@media (min-width:1500px){.hero-team .hero-fig img{object-position:center 40%}}
-@media (max-width:900px){.hero.hero-team{display:block;min-height:0;padding:0;background:#edf5ff}.hero-team .hero-fig{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:16/10;animation:none}.hero-team .hero-fig img{width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 34%}.hero-team .hero-backdrop{display:none}.hero-team .hero-layer{padding-top:38px;padding-bottom:30px}.hero-team .hero-txt{max-width:720px}.hero-team h1{font-size:clamp(2.35rem,6vw,3.5rem)}.hero-team p{max-width:620px}}
-@media (max-width:560px){.hero-team .hero-layer{padding:30px 20px 26px}.hero-team .tag{font-size:.75rem;line-height:1.45}.hero-team h1{font-size:2.35rem;line-height:1.08}.hero-team p{font-size:.96rem;margin:15px 0 20px}.hero-team .cta{display:grid;grid-template-columns:1fr}.hero-team .cta .btn{width:100%;justify-content:center}.hero-team .trust{font-size:.76rem;gap:7px}.hero-team .hero-fig{aspect-ratio:4/3}.hero-team .hero-fig img{object-position:center 28%}}
-@media (prefers-reduced-motion:reduce){.hero-team .hero-fig{animation:none}}
+/* ===== Hero V7 : photo de l'équipe en fond, textes au premier plan ===== */
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{box-shadow:0 8px 22px rgba(10,46,115,.35);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--navy);box-shadow:0 2px 10px rgba(10,46,115,.14)}
+.btn-white:hover{box-shadow:0 8px 22px rgba(10,46,115,.22);transform:translateY(-2px)}
+section.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:clamp(560px,48vw,680px);padding:0;background:#eaf3ff}
+section.hero::before{display:none}
+section.hero .hero-bg{position:absolute;top:0;right:0;bottom:0;width:80%;margin:0;animation:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+section.hero .hero-bg img{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;object-fit:cover;object-position:60% 12%;transform-origin:70% 30%;animation:heroZoom 2.2s var(--ease) both}
+section.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.96) 0,rgba(255,255,255,.88) 24%,rgba(255,255,255,0) 46%)}
+section.hero .wrap{position:relative;z-index:2;display:block;width:100%;padding-top:56px;padding-bottom:56px}
+section.hero .hero-txt{max-width:480px}
+section.hero .tag{background:rgba(255,255,255,.92);border:1px solid #cfe1f7;box-shadow:0 2px 8px rgba(10,46,115,.08)}
+section.hero h1{font-size:clamp(2.2rem,4.4vw,3.35rem);line-height:1.1;letter-spacing:-.01em}
+section.hero h1 em{display:inline;font-size:1em;color:var(--sky)}
+section.hero .hero-txt>p{font-size:1.1rem;color:#33415f;max-width:28em;margin:18px 0 28px}
+section.hero .trust{color:#33415f}
+@keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
+@media (max-width:900px){
+  section.hero{display:block;min-height:0;background:linear-gradient(180deg,#fff 0,#eaf3ff 100%)}
+  section.hero::after{display:none}
+  section.hero .wrap{padding-top:34px;padding-bottom:26px}
+  section.hero .hero-txt{max-width:none}
+  section.hero .hero-bg{position:relative;width:100%;height:auto;aspect-ratio:4/3;-webkit-mask-image:none;mask-image:none}
+  section.hero .hero-bg img{object-position:70% 18%}
+  section.hero h1{font-size:2.05rem}
+}
+@media (max-width:900px) and (min-width:600px){section.hero .hero-bg{aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){section.hero .hero-bg img{animation:none!important}}
+@media (min-width:901px){
+  section.hero .hero-bg{width:72%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%);mask-image:linear-gradient(90deg,transparent 0,#000 20%)}
+  section.hero .hero-bg img{object-position:58% 10%}
+  section.hero::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.9) 26%,rgba(255,255,255,0) 44%)}
+  section.hero .hero-txt{max-width:440px}
+  section.hero .hero-txt>p{max-width:24em}
+}
+@media (min-width:1500px){section.hero .hero-bg{width:min(72%,1150px)}section.hero::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 66%)}}
+@media (min-width:901px) and (max-width:1100px){section.hero .hero-bg{width:62%}section.hero .hero-bg img{object-position:75% 10%}section.hero h1{font-size:2.3rem}section.hero .hero-txt{max-width:400px}section.hero .hero-txt>p{font-size:1rem}}
