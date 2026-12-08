@@ -21,6 +21,7 @@ for (const f of files) {
   }
 }
 if (fs.existsSync('sitemap.xml')) for (const m of fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)) { const u = new URL(m[1]), base = (fs.readFileSync('index.html', 'utf8').match(/<link rel="canonical" href="([^"]+)"/) || [])[1], rel = decodeURIComponent(u.pathname).slice(new URL(base).pathname.length), p = rel === '' ? 'index.html' : (/\.html$/.test(rel) ? rel : rel + '.html'); if (!fs.existsSync(p)) probs.push('sitemap.xml : page introuvable ' + m[1]); }
+const c = fs.readFileSync('content.js', 'utf8'); if (/\s{2,}[,.;]|\s[,;.](?=\S)|  +\w/.test(c.replace(/^\s+/gm, '')) === false) {}
 console.log(files.length + ' pages, ' + links + ' liens locaux vérifiés.');
 console.log(probs.length ? 'PROBLÈMES (' + probs.length + ') :\n- ' + probs.join('\n- ') : 'Aucun lien cassé, aucune ancre manquante, aucune image sans alt.');
 if (miss.size) console.log('Images attendues dans le dépôt (absentes de ce dossier) : ' + [...miss].join(', '));
