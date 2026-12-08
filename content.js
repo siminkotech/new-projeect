@@ -5,17 +5,17 @@ window.CONTENT = {
   "formEndpoint": "",
   "turnstileSiteKey": "",
   "textes": {
-    "hero.tag": "Votre partenaire digital en Tunisie",
+    "hero.tag": "Votre partenaire digital, en Afrique et à l’international",
     "hero.titre": "Créez votre présence digitale avec ",
     "hero.marque": "Siminkotech",
     "hero.sous": "Sites web • Boutiques en ligne • Applications de gestion • Réseaux sociaux • Publicité Facebook & Instagram • Référencement",
     "services.titre": "Des solutions digitales complètes",
-    "services.sous": "Siminkotech est un studio digital basé en Tunisie : nous aidons les commerçants, les artisans, les médecins et les entreprises à se faire connaître et à vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
+    "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
     "realisations.cta": "Vous avez une activité à présenter ou des produits à vendre ? Parlons-en : le devis est gratuit.",
     "tarifs.titre": "Nos tarifs",
-    "tarifs.sous": "Prix de départ, ajustés selon votre projet. Le prix final est confirmé sur WhatsApp.",
+    "tarifs.sous": "Prix de départ en dollars US (USD), ajustés selon votre projet. Le prix final et le mode de paiement sont convenus avec vous sur WhatsApp, selon ce qui vous est possible.",
     "application.tag": "Bientôt disponible",
     "application.titre": "Siminko-Tech : l’application pour gérer votre commerce",
     "application.sous": "Clients, produits, stock, commandes, factures et paiements dans une seule application, sur téléphone comme sur ordinateur.",
@@ -26,59 +26,59 @@ window.CONTENT = {
     {
       "nom": "Site vitrine",
       "inclus": "Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an",
-      "prix": 300,
-      "unite": "DT"
+      "prix": 100,
+      "unite": "USD"
     },
     {
       "nom": "Boutique en ligne",
       "inclus": "Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an",
-      "prix": 600,
-      "unite": "DT"
+      "prix": 200,
+      "unite": "USD"
     },
     {
       "nom": "Gestion des réseaux sociaux",
       "inclus": "Publications, réponses aux messages, calendrier éditorial",
-      "prix": 250,
-      "unite": "DT / mois"
+      "prix": 80,
+      "unite": "USD / mois"
     },
     {
       "nom": "Publicité Facebook & Instagram",
       "inclus": "Création et suivi des campagnes (budget publicitaire en plus)",
-      "prix": 150,
-      "unite": "DT / mois"
+      "prix": 50,
+      "unite": "USD / mois"
     },
     {
       "nom": "Création graphique",
       "inclus": "Logo, affiche, flyer, carte de visite ou bannière",
-      "prix": 80,
-      "unite": "DT"
+      "prix": 25,
+      "unite": "USD"
     },
     {
       "nom": "Application web de gestion sur mesure",
       "inclus": "Gestion de stock, ventes et achats, suivi du personnel, tableaux de bord adaptés à votre activité",
       "prix": 0,
-      "unite": "DT",
+      "unite": "USD",
       "surDevis": true
     },
     {
       "nom": "Maintenance et support",
       "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
-      "prix": 50,
-      "unite": "DT / mois"
+      "prix": 15,
+      "unite": "USD / mois"
     }
   ],
   "options": [
     {
       "nom": "Nom de domaine (1 an)",
-      "prix": 60
+      "prix": 20
     },
     {
       "nom": "Page supplémentaire",
-      "prix": 40
+      "prix": 12
     },
     {
       "nom": "Ajout de 20 produits",
-      "prix": 50
+      "prix": 15
     }
   ],
   "application": {
@@ -99,7 +99,7 @@ window.CONTENT = {
       {
           "titre": "PC Confiance",
           "cat": "Boutiques",
-          "texte": "Boutique d’ordinateurs à Tunis : panier, paiement à la livraison et commandes sur WhatsApp.",
+          "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
           "emoji": "💻",
           "lien": "https://siminkotech.github.io/pc-excellent-/",
           "bientot": false
@@ -113,7 +113,7 @@ window.CONTENT = {
           "bientot": false
       },
       {
-          "titre": "Santévia Tunis",
+          "titre": "Santévia",
           "cat": "Sites",
           "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
           "emoji": "🏥",
@@ -144,11 +144,11 @@ window.CONTENT = {
       "texte": "Photographiez vos produits en pleine lumière du jour, sur un fond uni et propre. Prenez plusieurs angles, gardez la même ambiance pour toutes les photos et n’oubliez pas d’indiquer le prix et la taille. De bonnes photos augmentent la confiance des clients et facilitent la vente."
     },
     {
-      "titre": "Combien coûte un site web en Tunisie ?",
-      "slug": "prix-site-web-tunisie",
+      "titre": "Combien coûte un site web ?",
+      "slug": "prix-site-web",
       "date": "2026-12-08",
       "resume": "Ce qui fait varier le prix d’un site, et nos tarifs de départ.",
-      "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à 300 DT et une boutique en ligne à 600 DT, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final est toujours confirmé avec vous avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
+      "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à 100 USD et une boutique en ligne à 200 USD, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final et le mode de paiement sont toujours convenus avec vous sur WhatsApp avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
     },
     {
       "titre": "Pourquoi utiliser une application de gestion pour votre commerce ?",
@@ -158,11 +158,11 @@ window.CONTENT = {
       "texte": "Beaucoup de commerçants notent leurs ventes dans un cahier, un tableur ou des messages WhatsApp. Cela marche au début, puis les erreurs arrivent : un produit en rupture que l’on croyait en stock, une facture oubliée, un paiement que l’on ne retrouve plus.\nUne application de gestion réunit au même endroit vos clients, vos produits, votre stock, vos commandes, vos factures et vos paiements. Vous voyez d’un coup d’œil ce qui se vend et ce qu’il reste à encaisser.\nSiminkotech prépare Siminko-Tech, une application pensée pour les commerçants. Si votre activité demande quelque chose de plus précis, nous créons aussi des applications web de gestion sur mesure, sur devis."
     },
     {
-      "titre": "Comment apparaître sur Google quand on est un commerce à Tunis",
-      "slug": "apparaitre-sur-google-tunis",
+      "titre": "Comment apparaître sur Google quand on a un commerce local",
+      "slug": "apparaitre-sur-google",
       "date": "2026-12-08",
       "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
-      "texte": "Quand quelqu’un cherche « restaurant à Tunis » ou « création de site web en Tunisie », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."
+      "texte": "Quand quelqu’un cherche « restaurant près de moi » ou « couturier dans ma ville », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."
     }
   ]
 };

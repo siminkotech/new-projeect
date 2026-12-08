@@ -33,25 +33,25 @@ ${inner}
   const pages = {};
   pages['mentions-legales.html'] = shell('mentions-legales.html', 'Mentions légales', 'Mentions légales du site Siminkotech : éditeur, hébergeur, propriété intellectuelle et responsabilité.', `<h1>Mentions légales</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Éditeur du site</h2>
-<p>Siminkotech<br>Statut juridique : ${ph('entreprise individuelle, société… selon votre statut')}<br>Adresse : ${ph('adresse professionnelle')}<br>Identifiant fiscal / registre : ${ph('numéro, si vous en avez un')}<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></p>
-<p>Directeur de la publication : ${ph('nom et prénom')}</p>
+<p>Siminkotech<br>Activité : prestataire indépendant de services numériques<br>Adresse : communiquée sur demande par email<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></p>
+<p>Directeur de la publication : Amadou Sadjo Diallo</p>
 <h2>Hébergement</h2>
 <p>Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans nos réalisations appartiennent à leurs propriétaires.</p>
 <h2>Responsabilité</h2>
-<p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix indiqués sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
+<p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix sont indiqués en dollars US (USD) et sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="confidentialite.html">politique de confidentialité</a> et la <a href="cookies.html">politique des cookies</a>.</p>
-<h2>Droit applicable</h2><p>Le présent site est soumis au droit tunisien. ${ph('à faire valider par un juriste, notamment si vous visez des clients hors de Tunisie')}</p>`);
+<h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>\n<h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp ou par email. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
   pages['confidentialite.html'] = shell('confidentialite.html', 'Politique de confidentialité', 'Comment Siminkotech utilise les informations envoyées via le formulaire de contact et WhatsApp, et comment exercer vos droits.', `<h1>Politique de confidentialité</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Qui est responsable de vos données ?</h2><p>Siminkotech, joignable à <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a> ou sur WhatsApp au ${TEL}.</p>
 <h2>Quelles données collectons-nous ?</h2>
 <p>Uniquement ce que vous saisissez dans le formulaire de contact ou le calculateur de devis : nom, téléphone, email (facultatif), entreprise (facultatif), service souhaité, budget (facultatif) et message. Nous ne vous demandons aucune donnée de paiement sur ce site.</p>
 <h2>Pourquoi et comment ?</h2>
 <p>Ces informations servent uniquement à répondre à votre demande et à établir un devis. Par défaut, le formulaire ouvre WhatsApp avec votre message déjà rédigé : c’est vous qui l’envoyez, depuis votre propre compte, et il est alors traité par WhatsApp (Meta) selon ses conditions. Si un envoi direct du formulaire est activé, votre message nous parvient par email et une vérification anti-robot de Cloudflare (Turnstile) peut s’afficher.</p>
-<h2>Combien de temps ?</h2><p>Nous conservons votre demande le temps nécessaire à son traitement, puis ${ph('durée, par exemple 3 ans après le dernier contact')}.</p>
+<h2>Combien de temps ?</h2><p>Nous conservons votre demande le temps nécessaire à son traitement, puis jusqu’à 3 ans après le dernier contact, sauf si vous nous demandez de les supprimer plus tôt.</p>
 <h2>Avec qui sont-elles partagées ?</h2><p>Nous ne vendons pas vos données. Elles ne sont partagées qu’avec les services techniques nécessaires : WhatsApp (Meta), l’hébergeur du site, Cloudflare et le service d’envoi d’email si l’envoi direct est activé. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
-<h2>Vos droits</h2><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données en nous écrivant à <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a>. En Tunisie, la protection des données personnelles est régie par la loi organique n° 2004-63 ; vous pouvez aussi saisir l’Instance nationale de protection des données personnelles (INPDP). Si vous résidez dans l’Union européenne, le RGPD vous donne des droits équivalents.</p>
+<h2>Vos droits</h2><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données en nous écrivant à <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a>. Si la loi de votre pays vous donne d’autres droits (par exemple le RGPD dans l’Union européenne), nous les respectons aussi.</p>
 <h2>Mineurs</h2><p>Ce site s’adresse aux professionnels et n’est pas destiné aux mineurs.</p>
 <h2>Modifications</h2><p>Cette politique peut évoluer ; la date de mise à jour figure en haut de page.</p>`);
   pages['cookies.html'] = shell('cookies.html', 'Politique des cookies', 'Siminkotech ne dépose aucun cookie de suivi ni de publicité sur ce site. Détails sur le stockage technique et les services tiers.', `<h1>Politique des cookies</h1><small>Dernière mise à jour : ${today}</small>
