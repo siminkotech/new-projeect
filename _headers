@@ -1,8 +1,27 @@
-# Pour Cloudflare Pages / Netlify (GitHub Pages ignore ce fichier). Activez HSTS seulement quand le HTTPS fonctionne sur votre domaine.
+# Appliqué par Cloudflare Pages (GitHub Pages l'ignore).
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: frame-ancestors 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+
+# Les fichiers n'ont pas d'empreinte dans leur nom : durées modérées pour que vos modifications apparaissent vite.
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
+/*.mp4
+  Cache-Control: public, max-age=2592000
+/style.css
+  Cache-Control: public, max-age=3600
+/content.js
+  Cache-Control: public, max-age=3600

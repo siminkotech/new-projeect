@@ -3,13 +3,19 @@
 // Lit content.js et (re)génère : le contenu visible sans JavaScript dans index.html, les pages blog/*.html, sitemap.xml et robots.txt.
 // À relancer après chaque changement de content.js, puis déposer les fichiers sur GitHub.
 const fs = require('fs'), vm = require('vm');
-const BASE = 'https://siminkotech.github.io/new-projeect/';
+// Adresse publique du site : SITE_URL (ex. https://siminkotech.pages.dev) ; sinon l'adresse GitHub Pages historique.
+if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajoutez la variable SITE_URL dans Cloudflare Pages (Settings > Variables), ex. https://siminkotech.pages.dev'); process.exit(1); }
+if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
+const BASE = (process.env.SITE_URL || 'https://siminkotech.github.io/new-projeect/').replace(/\/*$/, '/');
+const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
+const U = (f) => BASE + (GH ? f : f.replace(/\.html$/, '')); // Cloudflare Pages retire « .html » : l'adresse canonique est celle sans extension
 const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (t) => 'https://wa.me/' + String(C.numero).replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
 const fmt = (n) => Number(n).toLocaleString('fr-FR'), day = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 let h = fs.readFileSync('index.html', 'utf8');
+{ const prev = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; if (prev && prev !== BASE) h = h.split(prev).join(BASE); } // canonical, og:url, og:image, JSON-LD suivent SITE_URL
 const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
 const SVC = { 'Publicité Facebook & Instagram': 'Publicité Facebook et Instagram', 'Maintenance et support': 'Maintenance', 'Site vitrine': 'Création de site vitrine' };
 mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">Demander un devis</a></td></tr>').join(''));
@@ -42,7 +48,7 @@ fs.writeFileSync('index.html', h);
 // pages d'articles
 fs.mkdirSync('blog', { recursive: true });
 const posts = C.blog.filter((p) => p.titre && p.slug);
-const page = (p) => { const url = BASE + 'blog/' + p.slug + '.html', paras = String(p.texte).split('\n').filter(Boolean).map((t) => '<p>' + esc(t) + '</p>').join('\n');
+const page = (p) => { const url = U('blog/' + p.slug + '.html'), paras = String(p.texte).split('\n').filter(Boolean).map((t) => '<p>' + esc(t) + '</p>').join('\n');
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.titre, description: p.resume, datePublished: p.date, dateModified: p.date, inLanguage: 'fr', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Siminkotech' }, publisher: { '@type': 'Organization', name: 'Siminkotech', logo: { '@type': 'ImageObject', url: BASE + 'logo-header.png' } }, image: BASE + 'og-image.jpg' }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="fr">
@@ -76,9 +82,18 @@ ${paras}
 `; };
 posts.forEach((p) => fs.writeFileSync('blog/' + p.slug + '.html', page(p)));
 ['a-propos.html', 'realisations.html'].forEach((f) => { if (fs.existsSync(f)) fs.unlinkSync(f); }); // pages supprimées (fusionnées dans l'accueil)
-const extra = require('./pages')({ C, esc, wa, BASE }); let todo = 0;
+const extra = require('./pages')({ C, esc, wa, BASE, U, HOST }); let todo = 0;
 Object.keys(extra).forEach((f) => { fs.writeFileSync(f, extra[f]); todo += (extra[f].match(/À COMPLÉTER/g) || []).length; });
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [BASE + f, new Date().toISOString().slice(0, 10)])).concat(posts.map((p) => [BASE + 'blog/' + p.slug + '.html', p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), new Date().toISOString().slice(0, 10)])).concat(posts.map((p) => [U('blog/' + p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
 if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
+// Dossier publié (Cloudflare Pages : « Build output directory » = dist) : uniquement les fichiers du site, jamais build.js, worker/, notes ni brouillons.
+{
+  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech.webp', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
+  fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT + '/blog', { recursive: true });
+  const cp = (f) => fs.copyFileSync(f, OUT + '/' + f);
+  fs.readdirSync('.').filter((f) => fs.statSync(f).isFile() && !SKIP.has(f) && (KEEP.test(f) || f === 'content.js' || f === '_headers')).forEach(cp);
+  fs.readdirSync('blog').filter((f) => /\.html$/.test(f)).forEach((f) => cp('blog/' + f));
+  console.log('dist/ : ' + fs.readdirSync(OUT).length + ' fichiers à la racine + blog/ (' + HOST + ', ' + BASE + ')');
+}
 console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');

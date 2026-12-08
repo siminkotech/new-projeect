@@ -15,4 +15,10 @@ r = await post(Object.assign({}, good, { mail: 'pas-un-email' })); ok(r.status =
 r = await post(null, env.ALLOWED_ORIGIN, 'GET'); ok(r.status === 405, 'GET refusé');
 r = await post(null, env.ALLOWED_ORIGIN, 'OPTIONS'); ok(r.status === 204 && r.headers.get('Access-Control-Allow-Origin') === env.ALLOWED_ORIGIN, 'CORS limité au site');
 calls = []; await post(Object.assign({}, good, { msg: 'x'.repeat(5000) })); ok(JSON.parse(calls[1].o.body).html.length < 3000, 'message tronqué à 2000 caractères');
+calls = []; const env2 = Object.assign({}, env, { ALLOWED_ORIGIN: 'https://siminkotech.github.io, https://siminkotech.pages.dev/,https://siminkotech.com' });
+const post2 = (o) => w.fetch(new Request('https://w.test/', { method: 'POST', headers: { Origin: o, 'Content-Type': 'application/json' }, body: JSON.stringify(good) }), env2);
+r = await post2('https://siminkotech.pages.dev'); ok(r.status === 200 && r.headers.get('Access-Control-Allow-Origin') === 'https://siminkotech.pages.dev', 'plusieurs origines : Pages.dev accepté, en-tête CORS = origine de l’appelant');
+r = await post2('https://siminkotech.com'); ok(r.status === 200, 'plusieurs origines : domaine personnalisé accepté');
+calls = []; r = await post2('https://siminkotech.pages.dev.evil.com'); ok(r.status === 403 && calls.length === 0, 'plusieurs origines : sous-domaine piégé refusé');
+r = await w.fetch(new Request('https://w.test/', { method: 'OPTIONS', headers: { Origin: 'https://siminkotech.com' } }), env2); ok(r.status === 204 && r.headers.get('Access-Control-Allow-Origin') === 'https://siminkotech.com' && r.headers.get('Vary') === 'Origin', 'préflight OPTIONS : CORS par origine');
 console.log('Worker : ' + n + ' contrôles OK');

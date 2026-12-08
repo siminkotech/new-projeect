@@ -1,36 +1,40 @@
-# Déploiement Cloudflare : pas à pas
+# Déploiement sur Cloudflare Pages (avec le Worker de contact)
 
-## A. Turnstile (anti-robot)
-1. Cloudflare > Turnstile > Add widget. Nom : Siminkotech. Domaine : celui du site. Mode : Managed.
-2. Copiez la **clé de site** (publique) et la **clé secrète** (à ne jamais mettre dans le dépôt).
+## 1. Réglages Cloudflare Pages
+Workers & Pages > Create > Pages > Connect to Git > dépôt `siminkotech/new-projeect`, branche `main`.
 
-## B. Worker de contact
-1. Compte Resend : validez votre domaine d'envoi, créez une clé API.
-2. Dans `worker/wrangler.toml` : réglez `ALLOWED_ORIGIN` (adresse exacte du site), `MAIL_FROM`.
-3. Terminal : `cd worker`, `npx wrangler login`, `npx wrangler secret put TURNSTILE_SECRET`, `npx wrangler secret put RESEND_API_KEY`, puis `npx wrangler deploy`.
-4. Notez l'adresse du Worker (https://siminkotech-contact.VOTRE-COMPTE.workers.dev).
-5. Test local sans services réels : `node worker/test.mjs` (doit afficher « 11 contrôles OK »).
+| Réglage | Valeur |
+|---|---|
+| Project name | `siminkotech` (l'adresse sera `https://siminkotech.pages.dev` ; si le nom est pris, choisissez-en un autre et utilisez-le partout ci-dessous) |
+| Production branch | `main` |
+| Framework preset | `None` |
+| Build command | `node build.js` |
+| Build output directory | `dist` |
+| Root directory (advanced) | vide (racine du dépôt) |
+| Variable `SITE_URL` | `https://siminkotech.pages.dev` (adresse exacte, sans chemin) |
+| Variable `NODE_VERSION` | `20` (déjà indiqué par `.node-version`) |
 
-## C. Brancher le site
-1. `content.js` : `"formEndpoint": "<adresse du Worker>"` et `"turnstileSiteKey": "<clé de site>"`.
-2. Si le Worker n'est pas sur `workers.dev`, ajoutez son domaine à `connect-src` dans la balise CSP de `index.html`.
-3. `node build.js` puis `node verifier.js`.
+`SITE_URL` est obligatoire : sans elle le build s'arrête (canonical, Open Graph, sitemap et robots.txt en dépendent).
 
-## D. Pages (hébergement)
-1. Cloudflare > Workers & Pages > Create > Pages > connecter le dépôt GitHub. Commande de build : aucune (ou `node build.js`). Dossier de sortie : racine du dossier du site.
-2. Le fichier `_headers` est alors appliqué. Activez HSTS seulement quand le HTTPS fonctionne sur le domaine.
-3. Domaine personnalisé, SSL « Full (strict) », « Always Use HTTPS ».
-4. Remplacez `BASE` dans `build.js` et l'adresse dans `index.html` (canonical, og:url, JSON-LD) par le domaine, puis `node build.js`.
-5. **Mentions légales** : l'hébergeur indiqué est GitHub Pages. Si le site passe sur Cloudflare Pages, la page doit nommer Cloudflare, Inc. comme hébergeur (modifier `pages.js`).
+## 2. Worker de contact
+1. Mettre à jour le code du Worker `new-projeect` : coller `worker/contact-worker.js` (Workers & Pages > new-projeect > Edit code > Deploy), ou `cd worker && npx wrangler deploy`.
+2. Variable `ALLOWED_ORIGIN` du Worker : `https://siminkotech.pages.dev,https://siminkotech.github.io` (adresses séparées par des virgules, sans slash final). Ajoutez votre domaine personnalisé plus tard.
+3. Secrets du Worker (ne jamais les mettre dans le dépôt) : `TURNSTILE_SECRET`, `RESEND_API_KEY`. Variables : `MAIL_FROM` (domaine validé dans Resend), `MAIL_TO`.
+4. Turnstile : dans le widget, ajouter `siminkotech.pages.dev` (et plus tard le domaine) aux domaines autorisés.
+5. `content.js` : `formEndpoint` est déjà réglé sur le Worker. Renseignez `turnstileSiteKey` (clé de site, publique). Tant qu'elle est vide, le formulaire ouvre WhatsApp au lieu d'appeler le Worker.
+6. `node build.js` puis `node verifier.js`, puis commit.
 
-## E. Après publication
-Liste de contrôle dans `CHECKLIST-PUBLICATION.md`.
+Test du Worker depuis un terminal :
+```
+curl -i -X OPTIONS https://new-projeect.santeviatunis216.workers.dev -H "Origin: https://siminkotech.pages.dev" -H "Access-Control-Request-Method: POST"
+```
+Attendu : `204` et `Access-Control-Allow-Origin: https://siminkotech.pages.dev`.
 
-## Votre situation : GitHub Pages maintenant, Cloudflare plus tard
-**Aujourd'hui (GitHub Pages)** : rien à changer. `ALLOWED_ORIGIN` = `https://siminkotech.github.io`, les mentions légales citent GitHub. Le Worker et Turnstile peuvent déjà être mis en place (sections A à C), car ils fonctionnent depuis GitHub Pages.
-**Le jour où vous achetez le domaine** :
-1. Ajoutez le domaine à Cloudflare et changez les serveurs de noms chez le registrar.
-2. Section D (Pages) ou gardez GitHub Pages derrière Cloudflare.
-3. Mettez le nouveau domaine dans `ALLOWED_ORIGIN` (`wrangler.toml`, puis `npx wrangler deploy`), dans `BASE` de `build.js` et dans `index.html` (canonical, og:url, JSON-LD) ; relancez `node build.js`.
-4. Mettez à jour l'hébergeur dans `pages.js` (mentions légales) si vous quittez GitHub, puis `node build.js`.
-5. Dans Turnstile, ajoutez le domaine à la liste des domaines autorisés du widget.
+## 3. Fichiers à supprimer à la racine du dépôt GitHub
+Ils sont remplacés par `blog/` et `worker/` ou ne servent plus : `admin.html`, `apparaitre-sur-google.html`, `apparaitre-sur-google-tunis.html`, `application-de-gestion-commerce.html`, `photos-de-vos-produits.html`, `prix-site-web.html`, `prix-site-web-tunisie.html`, `site-vitrine-ou-boutique-en-ligne.html`, `vendre-sur-whatsapp.html` (les articles sont maintenant dans `blog/`), `contact-worker.js`, `test.mjs` et `wrangler.toml` (maintenant dans `worker/`), `hero.webp`, `equipe.png`.
+**Important** : un `wrangler.toml` à la racine perturbe Cloudflare Pages ; il doit rester uniquement dans `worker/`.
+
+## 4. Domaine personnalisé
+1. Pages > Custom domains > Set up a domain.
+2. Changez `SITE_URL` pour `https://votre-domaine`, ajoutez-le à `ALLOWED_ORIGIN` (Worker) et à Turnstile, puis relancez un déploiement.
+3. Search Console : ajoutez la propriété, envoyez `https://votre-domaine/sitemap.xml`.

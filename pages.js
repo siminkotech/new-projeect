@@ -2,7 +2,7 @@
 // Pages supplémentaires générées par build.js : Mentions légales, Confidentialité, Cookies.
 // Les champs [À COMPLÉTER : …] sont des informations légales que seul le propriétaire connaît : build.js les signale.
 module.exports = function (X) {
-  const { C, esc, wa, BASE } = X, TEL = '+216 51 555 603', MAIL = C.email, ph = (t) => '<mark>[À COMPLÉTER : ' + t + ']</mark>', today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const { C, esc, wa, BASE, U, HOST } = X, TEL = '+216 51 555 603', MAIL = C.email, ph = (t) => '<mark>[À COMPLÉTER : ' + t + ']</mark>', today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const shell = (file, title, desc, inner) => `<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,10 +12,10 @@ module.exports = function (X) {
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A2E73">
-<link rel="canonical" href="${BASE}${file}">
+<link rel="canonical" href="${U(file)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${file}"><meta property="og:image" content="${BASE}og-image.jpg">
+<meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U(file)}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -36,7 +36,7 @@ ${inner}
 <p>Siminkotech<br>Activité : prestataire indépendant de services numériques<br>Adresse : communiquée sur demande par email<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></p>
 <p>Directeur de la publication : Amadou Sadjo Diallo</p>
 <h2>Hébergement</h2>
-<p>Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).</p>
+<p>${HOST === 'cloudflare' ? 'Le site est hébergé par Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, États-Unis.' : 'Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).'}</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans nos réalisations appartiennent à leurs propriétaires.</p>
 <h2>Responsabilité</h2>
@@ -62,5 +62,8 @@ ${inner}
 <ul><li><b>Google Fonts</b> : les polices sont chargées depuis les serveurs de Google, qui reçoivent votre adresse IP.</li><li><b>Cloudflare</b> : si le site est protégé par Cloudflare, des cookies techniques de sécurité peuvent être déposés pour distinguer les visiteurs réels des robots. Ils ne servent pas à vous suivre.</li><li><b>WhatsApp, Facebook, Instagram, TikTok</b> : si vous cliquez sur un lien vers ces services, leurs propres règles s’appliquent.</li></ul>
 <h2>Si nous ajoutons une mesure d’audience</h2><p>Nous mettrons cette page à jour et, si cela est nécessaire, nous demanderons votre accord avant tout dépôt de cookie.</p>
 <p>Voir aussi la <a href="confidentialite.html">politique de confidentialité</a>.</p>`);
+  // Page 404 (Cloudflare Pages la sert pour toute adresse inconnue ; sans elle, il renverrait l'accueil avec un code 200)
+  pages['404.html'] = shell('404.html', 'Page introuvable', 'Cette page n’existe pas ou a été déplacée. Retournez à l’accueil Siminkotech.', `<h1>Page introuvable</h1><p>Cette adresse n’existe pas ou a été déplacée.</p><p><a class="btn btn-wa" href="${BASE}">Retour à l’accueil</a></p>`)
+    .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"').replace('<link rel="canonical" href="' + U('404.html') + '">', '').replace('<head>', '<head>\n<base href="' + BASE + '">');
   return pages;
 };

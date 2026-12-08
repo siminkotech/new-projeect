@@ -1,14 +1,15 @@
 // Cloudflare Worker : reçoit le formulaire, vérifie Turnstile, envoie un email via Resend.
-// Variables à définir dans Cloudflare : ALLOWED_ORIGIN (ex. https://siminkotech.github.io), TURNSTILE_SECRET (secret), RESEND_API_KEY (secret), MAIL_FROM, MAIL_TO.
+// Variables à définir dans Cloudflare : ALLOWED_ORIGIN = une ou plusieurs adresses de sites séparées par des virgules, sans chemin ni slash final (ex. https://siminkotech.pages.dev,https://siminkotech.com), TURNSTILE_SECRET (secret), RESEND_API_KEY (secret), MAIL_FROM, MAIL_TO.
 const MAX = { nom: 80, ent: 100, tel: 30, mail: 120, svc: 80, bud: 40, msg: 2000 };
 const json = (o, s, h) => new Response(JSON.stringify(o), { status: s, headers: Object.assign({ 'Content-Type': 'application/json' }, h) });
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export default {
   async fetch(req, env) {
-    const cors = { 'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN, 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' };
+    const allowed = String(env.ALLOWED_ORIGIN || '').split(',').map((x) => x.trim().replace(/\/+$/, '')).filter(Boolean), origin = req.headers.get('Origin'), okOrigin = allowed.includes(origin);
+    const cors = { 'Access-Control-Allow-Origin': okOrigin ? origin : (allowed[0] || 'null'), 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' };
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (req.method !== 'POST') return json({ error: 'Méthode refusée' }, 405, cors);
-    if (req.headers.get('Origin') !== env.ALLOWED_ORIGIN) return json({ error: 'Origine refusée' }, 403, cors);
+    if (!okOrigin) return json({ error: 'Origine refusée' }, 403, cors);
     let b; try { b = await req.json(); } catch (e) { return json({ error: 'Requête invalide' }, 400, cors); }
     if (b.site) return json({ ok: true }, 200, cors); // champ piège rempli : robot, on ne fait rien
     const f = {}; for (const k in MAX) f[k] = String(b[k] == null ? '' : b[k]).trim().slice(0, MAX[k]);
