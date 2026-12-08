@@ -1,0 +1,15 @@
+# Configuration du Worker de contact Siminkotech.
+# Déploiement : cd worker && npx wrangler deploy
+name = "siminkotech-contact"
+main = "contact-worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Adresse EXACTE du site (sans slash final, sans chemin). Ex. : https://siminkotech.com
+ALLOWED_ORIGIN = "https://siminkotech.github.io"
+MAIL_FROM = "Siminkotech <contact@VOTRE-DOMAINE>"   # domaine à valider dans Resend
+MAIL_TO = "santeviatunis216@gmail.com"
+
+# Secrets : NE PAS les écrire ici. Les ajouter avec :
+#   npx wrangler secret put TURNSTILE_SECRET
+#   npx wrangler secret put RESEND_API_KEY

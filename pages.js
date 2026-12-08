@@ -13,7 +13,7 @@ module.exports = function (X) {
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A2E73">
 <link rel="canonical" href="${BASE}${file}">
-<link rel="icon" href="logo-header.png"><link rel="apple-touch-icon" href="logo-header.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${file}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
@@ -42,7 +42,8 @@ ${inner}
 <h2>Responsabilité</h2>
 <p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix sont indiqués en dollars US (USD) et sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="confidentialite.html">politique de confidentialité</a> et la <a href="cookies.html">politique des cookies</a>.</p>
-<h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>\n<h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp ou par email. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
+<h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>
+<h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp ou par email. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
   pages['confidentialite.html'] = shell('confidentialite.html', 'Politique de confidentialité', 'Comment Siminkotech utilise les informations envoyées via le formulaire de contact et WhatsApp, et comment exercer vos droits.', `<h1>Politique de confidentialité</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Qui est responsable de vos données ?</h2><p>Siminkotech, joignable à <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a> ou sur WhatsApp au ${TEL}.</p>
 <h2>Quelles données collectons-nous ?</h2>

@@ -7,7 +7,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Site web et boutique en ligne, Afrique et international | Siminkotech</title>
 <meta name="description" content="Siminkotech crée votre site web, votre boutique en ligne et votre application de gestion, en Afrique de l’Ouest et à l’international. Commandes sur WhatsApp, site prêt en 5 jours. Devis gratuit.">
-<link rel="icon" href="logo-header.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" href="img/hero-siminkotech-640.webp" imagesrcset="img/hero-siminkotech-640.webp 640w, img/hero-siminkotech.webp 1200w" imagesizes="(max-width:900px) 92vw, 560px" fetchpriority="high">
+<script>document.documentElement.className+=" js"</script>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Siminkotech">
 <meta name="theme-color" content="#0A2E73">
@@ -26,7 +28,6 @@
 <meta name="twitter:title" content="Site web et boutique en ligne, Afrique et international | Siminkotech">
 <meta name="twitter:description" content="Siminkotech crée votre site web, votre boutique en ligne et votre application de gestion, en Afrique de l’Ouest et à l’international. Commandes sur WhatsApp, site prêt en 5 jours. Devis gratuit.">
 <meta name="twitter:image" content="https://siminkotech.github.io/new-projeect/og-image.jpg">
-<link rel="apple-touch-icon" href="logo-header.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://siminkotech.github.io/new-projeect/#entreprise", "name": "Siminkotech", "url": "https://siminkotech.github.io/new-projeect/", "logo": "https://siminkotech.github.io/new-projeect/logo.png", "image": "https://siminkotech.github.io/new-projeect/og-image.jpg", "description": "Siminkotech crée des sites web et des boutiques en ligne pour vendre en ligne, avec commandes sur WhatsApp, gère les réseaux sociaux et lance les publicités Facebook et Instagram, pour des entreprises du monde entier.", "slogan": "Créez, gérez, boostez votre boutique en ligne", "telephone": "+216 51 555 603", "email": "santeviatunis216@gmail.com", "areaServed": "Worldwide", "availableLanguage": "fr", "knowsAbout": ["Site web", "Création de site web", "Boutique en ligne", "Vente en ligne", "Gestion des réseaux sociaux", "Publicité Facebook et Instagram", "Création graphique", "Référencement Google"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Siminkotech", "alternateName": ["SiminkoTech"], "url": "https://siminkotech.github.io/new-projeect/", "inLanguage": "fr"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "En combien de temps mon site sera-t-il prêt ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre site est opérationnel en 5 jours maximum après la validation de votre projet."}}, {"@type": "Question", "name": "Quels sont les prix ?", "acceptedAnswer": {"@type": "Answer", "text": "Le prix dépend de votre projet. Écrivez-nous sur WhatsApp : nous vous envoyons un devis adapté à votre budget."}}, {"@type": "Question", "name": "Comment commander ?", "acceptedAnswer": {"@type": "Answer", "text": "Cliquez sur « Commander sur WhatsApp » ou remplissez le formulaire de contact, puis nous discutons de votre projet."}}, {"@type": "Question", "name": "Comment payer ?", "acceptedAnswer": {"@type": "Answer", "text": "Le mode de paiement est convenu ensemble sur WhatsApp, selon ce qui est possible pour vous, avant le début du travail."}}, {"@type": "Question", "name": "Puis-je modifier mon site ensuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La maintenance, l’ajout de produits et de nouveautés et le suivi sont possibles après la mise en ligne."}}, {"@type": "Question", "name": "L’hébergement est-il compris ?", "acceptedAnswer": {"@type": "Answer", "text": "L’hébergement est gratuit pendant 1 an. Le nom de domaine (par exemple monsite.com) est proposé en option."}}]}</script>
@@ -36,18 +37,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
 
 <header>
   <div class="wrap">
     <a class="brand" href="#accueil"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a>
-    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav id="menu" aria-label="Navigation principale">
       <ul>
         <li><a class="act" href="#accueil">Accueil</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#application">Application</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
-        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#realisations">Réalisations</a></li><!--EN--><li><a href="#equipe">Équipe</a></li><!--/EN-->
         <li><a href="#blog">Blog</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -58,19 +60,24 @@
 </header>
 
 <noscript><p style="padding:16px;text-align:center">Siminkotech : site web, boutique en ligne et vente en ligne. Gestion des réseaux sociaux et publicité Facebook &amp; Instagram. Contact WhatsApp : +216 51 555 603. Email : santeviatunis216@gmail.com.</p></noscript>
-<main>
+<main id="main">
 <section class="hero" id="accueil">
   <div class="wrap">
-    <div>
+    <div class="hero-txt">
       <span class="tag" data-t="hero.tag">Votre partenaire digital, en Afrique et à l’international</span>
       <h1><span data-t="hero.titre">Créez votre présence digitale avec </span><em data-t="hero.marque">Siminkotech</em></h1>
       <p data-t="hero.sous">Sites web • Boutiques en ligne • Applications de gestion • Réseaux sociaux • Publicité Facebook &amp; Instagram • Référencement</p>
       <div class="cta">
-        <a class="btn btn-wa" data-wa="Bonjour, je voudrais commander un service Siminkotech." href="https://wa.me/21651555603?text=Bonjour%2C%20je%20voudrais%20commander%20un%20service%20Siminkotech." target="_blank" rel="noopener noreferrer">Commander sur WhatsApp →</a>
+        <a class="btn btn-wa" data-wa="Bonjour, je voudrais commander un service Siminkotech." href="https://wa.me/21651555603?text=Bonjour%2C%20je%20voudrais%20commander%20un%20service%20Siminkotech." target="_blank" rel="noopener noreferrer">Commander sur WhatsApp <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn btn-line" href="#realisations">Voir nos réalisations</a>
       </div>
+      <ul class="trust"><li>Devis gratuit</li><li>En ligne en 5 jours maximum</li><li>Commandes sur WhatsApp</li></ul>
     </div>
-    <img class="hero-img" src="hero.webp" width="1000" height="574" alt="Boutique en ligne créée par Siminkotech, affichée sur un ordinateur portable et un téléphone" fetchpriority="high">
+    <figure class="hero-fig">
+      <img src="img/hero-siminkotech.webp" srcset="img/hero-siminkotech-640.webp 640w, img/hero-siminkotech.webp 1200w" sizes="(max-width:900px) 92vw, 560px" width="1200" height="900" alt="Entrepreneur concevant un site web sur un ordinateur portable dans un bureau moderne et lumineux" fetchpriority="high" decoding="async">
+      <span class="chip c1"><i aria-hidden="true">●</i>Hébergement gratuit 1 an</span>
+      <span class="chip c2"><i aria-hidden="true">●</i>Mobile et ordinateur</span>
+    </figure>
   </div>
 </section>
 
@@ -78,13 +85,13 @@
   <div class="wrap">
     <div class="head rv"><h2 data-t="services.titre">Des solutions digitales complètes</h2><p class="intro" data-t="services.sous">Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.</p></div>
     <div class="cards">
-      <article class="card rv"><div class="ico">🌐</div><h3>Création de site vitrine</h3><p>Pour artisans, restaurants, médecins, hôtels, entreprises…</p><a href="#contact" data-s="Création de site vitrine">Demander un devis</a></article>
-      <article class="card rv"><div class="ico">🛒</div><h3>Boutique en ligne</h3><ul><li>Commandes directement sur WhatsApp</li><li>Catalogue et produits</li><li>Adaptée au mobile</li></ul><a href="#contact" data-s="Boutique en ligne">Demander un devis</a></article>
-      <article class="card rv"><div class="ico">📱</div><h3>Gestion des réseaux sociaux</h3><ul><li>Facebook, Instagram, TikTok</li><li>Création de publications</li><li>Réponse aux messages</li></ul><a href="#contact" data-s="Gestion des réseaux sociaux">Demander un devis</a></article>
-      <article class="card rv"><div class="ico">🚀</div><h3>Publicité Facebook &amp; Instagram</h3><ul><li>Trouver des clients</li><li>Booster une page</li><li>Créer des campagnes</li></ul><a href="#contact" data-s="Publicité Facebook et Instagram">Demander un devis</a></article>
-      <article class="card rv"><div class="ico">🎨</div><h3>Création graphique</h3><p>Logos, affiches, flyers, cartes de visite et bannières.</p><a href="#contact" data-s="Création graphique">Demander un devis</a></article>
-      <article class="card rv"><div class="ico">💻</div><h3>Maintenance</h3><ul><li>Mises à jour et ajout de produits</li><li>Sauvegarde et sécurité</li><li>Support</li></ul><a href="#contact" data-s="Maintenance">Demander un devis</a></article>
-      <article class="card wide rv"><div class="ico">⚙️</div><h3>Application web de gestion sur mesure</h3><ul><li>Gestion de stock, ventes et achats</li><li>Suivi des tâches du personnel</li><li>Tableaux de bord adaptés à votre activité</li></ul><a href="#contact" data-s="Application web de gestion sur mesure">Demander un devis</a></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/site-web.webp" width="504" height="504" loading="lazy" decoding="async" alt="Homme concevant un site web sur un ordinateur portable dans un bureau lumineux" style="object-position:50% 30%"><div class="ico" aria-hidden="true">🌐</div></div><div class="cb"><h3>Création de site vitrine</h3><p>Pour artisans, restaurants, médecins, hôtels, entreprises…</p><a href="#contact" data-s="Création de site vitrine">Demander un devis</a></div></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/boutique-en-ligne.webp" width="504" height="504" loading="lazy" decoding="async" alt="Commerçante préparant des colis de commande dans sa boutique" style="object-position:50% 30%"><div class="ico" aria-hidden="true">🛒</div></div><div class="cb"><h3>Boutique en ligne</h3><ul><li>Commandes directement sur WhatsApp</li><li>Catalogue et produits</li><li>Adaptée au mobile</li></ul><a href="#contact" data-s="Boutique en ligne">Demander un devis</a></div></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/marketing-digital.webp" width="504" height="504" loading="lazy" decoding="async" alt="Femme analysant des statistiques sur un grand écran dans un bureau lumineux" class="crop-l" style="object-position:0% 22%"><div class="ico" aria-hidden="true">📱</div></div><div class="cb"><h3>Gestion des réseaux sociaux</h3><ul><li>Facebook, Instagram, TikTok</li><li>Création de publications</li><li>Réponse aux messages</li></ul><a href="#contact" data-s="Gestion des réseaux sociaux">Demander un devis</a></div></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/marketing-digital.webp" width="504" height="504" loading="lazy" decoding="async" alt="Graphiques de performance de campagnes affichés sur un écran" class="crop-r" style="object-position:100% 52%"><div class="ico" aria-hidden="true">🚀</div></div><div class="cb"><h3>Publicité Facebook &amp; Instagram</h3><ul><li>Trouver des clients</li><li>Booster une page</li><li>Créer des campagnes</li></ul><a href="#contact" data-s="Publicité Facebook et Instagram">Demander un devis</a></div></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/photo-produit.webp" width="504" height="504" loading="lazy" decoding="async" alt="Homme photographiant une paire de baskets avec un smartphone sur trépied" style="object-position:50% 35%"><div class="ico" aria-hidden="true">🎨</div></div><div class="cb"><h3>Création graphique</h3><p>Logos, affiches, flyers, cartes de visite et bannières.</p><a href="#contact" data-s="Création graphique">Demander un devis</a></div></article>
+      <article class="card svc rv"><div class="thumb"><img src="img/accompagnement-client.webp" width="504" height="504" loading="lazy" decoding="async" alt="Conseiller et cliente discutant d’un projet devant un ordinateur portable" style="object-position:50% 35%"><div class="ico" aria-hidden="true">💻</div></div><div class="cb"><h3>Maintenance</h3><ul><li>Mises à jour et ajout de produits</li><li>Sauvegarde et sécurité</li><li>Support</li></ul><a href="#contact" data-s="Maintenance">Demander un devis</a></div></article>
+      <article class="card svc rv wide"><div class="thumb"><img src="img/gestion-analytics.webp" width="504" height="504" loading="lazy" decoding="async" alt="Homme consultant un tableau de bord de gestion sur un ordinateur portable et un téléphone" style="object-position:50% 30%"><div class="ico" aria-hidden="true">⚙️</div></div><div class="cb"><h3>Application web de gestion sur mesure</h3><ul><li>Gestion de stock, ventes et achats</li><li>Suivi des tâches du personnel</li><li>Tableaux de bord adaptés à votre activité</li></ul><a href="#contact" data-s="Application web de gestion sur mesure">Demander un devis</a></div></article>
     </div>
   </div>
 </section>
@@ -112,7 +119,7 @@
 <section class="soft" id="tarifs">
   <div class="wrap">
     <div class="head"><h2 data-t="tarifs.titre">Nos tarifs</h2><p data-t="tarifs.sous">Prix de départ en dollars US (USD), ajustés selon votre projet. Le prix final et le mode de paiement sont convenus avec vous sur WhatsApp, selon ce qui vous est possible.</p></div>
-    <div class="tw"><table><thead><tr><th>Service</th><th>Ce qui est inclus</th><th>Prix</th></tr></thead><tbody id="tbody"><!--T--><tr><td><b>Site vitrine</b></td><td>Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an</td><td class="px">À partir de 100 USD</td></tr><tr><td><b>Boutique en ligne</b></td><td>Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an</td><td class="px">À partir de 200 USD</td></tr><tr><td><b>Gestion des réseaux sociaux</b></td><td>Publications, réponses aux messages, calendrier éditorial</td><td class="px">À partir de 80 USD / mois</td></tr><tr><td><b>Publicité Facebook &amp; Instagram</b></td><td>Création et suivi des campagnes (budget publicitaire en plus)</td><td class="px">À partir de 50 USD / mois</td></tr><tr><td><b>Création graphique</b></td><td>Logo, affiche, flyer, carte de visite ou bannière</td><td class="px">À partir de 25 USD</td></tr><tr><td><b>Application web de gestion sur mesure</b></td><td>Gestion de stock, ventes et achats, suivi du personnel, tableaux de bord adaptés à votre activité</td><td class="px">Sur devis</td></tr><tr><td><b>Maintenance et support</b></td><td>Mises à jour, ajout de produits, sauvegarde, assistance</td><td class="px">À partir de 15 USD / mois</td></tr><!--/T--></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Service</th><th>Ce qui est inclus</th><th>Prix</th></tr></thead><tbody id="tbody"><!--T--><tr><td><b>Site vitrine</b></td><td>Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an</td><td class="px"><span>À partir de 100 USD</span><a class="rowcta" href="#contact" data-s="Création de site vitrine">Demander un devis</a></td></tr><tr><td><b>Boutique en ligne</b></td><td>Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an</td><td class="px"><span>À partir de 200 USD</span><a class="rowcta" href="#contact" data-s="Boutique en ligne">Demander un devis</a></td></tr><tr><td><b>Gestion des réseaux sociaux</b></td><td>Publications, réponses aux messages, calendrier éditorial</td><td class="px"><span>À partir de 80 USD / mois</span><a class="rowcta" href="#contact" data-s="Gestion des réseaux sociaux">Demander un devis</a></td></tr><tr><td><b>Publicité Facebook &amp; Instagram</b></td><td>Création et suivi des campagnes (budget publicitaire en plus)</td><td class="px"><span>À partir de 50 USD / mois</span><a class="rowcta" href="#contact" data-s="Publicité Facebook et Instagram">Demander un devis</a></td></tr><tr><td><b>Création graphique</b></td><td>Logo, affiche, flyer, carte de visite ou bannière</td><td class="px"><span>À partir de 25 USD</span><a class="rowcta" href="#contact" data-s="Création graphique">Demander un devis</a></td></tr><tr><td><b>Application web de gestion sur mesure</b></td><td>Gestion de stock, ventes et achats, suivi du personnel, tableaux de bord adaptés à votre activité</td><td class="px"><span>Sur devis</span><a class="rowcta" href="#contact" data-s="Application web de gestion sur mesure">Demander un devis</a></td></tr><tr><td><b>Maintenance et support</b></td><td>Mises à jour, ajout de produits, sauvegarde, assistance</td><td class="px"><span>À partir de 15 USD / mois</span><a class="rowcta" href="#contact" data-s="Maintenance">Demander un devis</a></td></tr><!--/T--></tbody></table></div>
   </div>
 </section>
 
@@ -141,6 +148,8 @@
   </div>
 </section>
 
+<!--E--><section class="soft" id="equipe"><div class="wrap"><div class="head"><h2>Notre équipe</h2></div><figure class="group"><img src="img/equipe-groupe.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Trois membres de l’équipe Siminkotech devant un ordinateur, un appareil photo à la main"><figcaption>Illustration de l’équipe Siminkotech</figcaption></figure></div></section><!--/E-->
+
 <section id="blog">
   <div class="wrap">
     <div class="head"><h2>Le blog</h2><p>Des conseils simples pour développer votre activité en ligne.</p></div>
@@ -159,6 +168,14 @@
       <li><b>Livraison</b><span>En ligne en 5 jours maximum.</span></li>
       <li><b>Support</b><span>Suivi et mises à jour.</span></li>
     </ol>
+  </div>
+</section>
+
+<section class="band" id="projet">
+  <div class="wrap">
+    <h2>Prêt à lancer votre projet ?</h2>
+    <p>Écrivez-nous sur WhatsApp : le devis est gratuit et le mode de paiement est convenu ensemble.</p>
+    <div class="cta" style="justify-content:center"><a class="btn btn-wa" data-wa="Bonjour, je voudrais lancer mon projet avec Siminkotech." href="https://wa.me/21651555603?text=Bonjour%2C%20je%20voudrais%20lancer%20mon%20projet%20avec%20Siminkotech." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp <span class="ar" aria-hidden="true">→</span></a><a class="btn btn-line" href="#tarifs">Voir les tarifs</a></div>
   </div>
 </section>
 
@@ -182,6 +199,8 @@
       <h2 data-t="contact.titre">Parlons de votre projet</h2>
       <p data-t="contact.texte">Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement.</p>
       <a class="btn btn-wa" data-wa="Bonjour, j’ai une question sur vos services." href="https://wa.me/21651555603?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20vos%20services." target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a>
+      <ul class="assure"><li>Devis gratuit</li><li>Réponse sur WhatsApp</li><li>Paiement convenu ensemble selon vos possibilités</li></ul>
+      <figure class="contact-fig"><img src="img/accompagnement-client.webp" width="504" height="504" loading="lazy" decoding="async" alt="Conseiller et cliente discutant d’un projet devant un ordinateur portable" style="object-position:50% 35%"></figure>
       <p class="mail">Email : <a id="mailLink" href="mailto:santeviatunis216@gmail.com">santeviatunis216@gmail.com</a></p>
     </div>
     <form id="form" class="rv" novalidate>
@@ -216,6 +235,7 @@
     <div><a href="#services">Services</a><a href="#application">Application</a><a href="#realisations">Réalisations</a><a href="#blog">Blog</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="mailto:santeviatunis216@gmail.com">Email</a></div>
     <div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a></div>
     <small>© <span id="an"></span> Siminkotech. Tous droits réservés.</small>
+    <small class="ia">Les photographies du site sont des images illustratives générées par IA ; elles ne représentent pas des clients ou des projets réels.</small>
   </div>
 </footer>
 
@@ -253,8 +273,9 @@ d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList"
 document.head.appendChild(d);})();
 
 // Tableau des tarifs
+var SVC={"Publicité Facebook & Instagram":"Publicité Facebook et Instagram","Maintenance et support":"Maintenance","Site vitrine":"Création de site vitrine"};
 document.getElementById("tbody").textContent="";
-C.tarifs.forEach(function(t){var tr=el("tr"),a=el("td");a.appendChild(el("b",null,t.nom));tr.appendChild(a);tr.appendChild(el("td",null,t.inclus));tr.appendChild(el("td","px",t.surDevis?"Sur devis":"À partir de "+fmt(t.prix)+" "+t.unite));document.getElementById("tbody").appendChild(tr);});
+C.tarifs.forEach(function(t){var tr=el("tr"),a=el("td");a.appendChild(el("b",null,t.nom));tr.appendChild(a);tr.appendChild(el("td",null,t.inclus));var px=el("td","px");px.appendChild(el("span",null,t.surDevis?"Sur devis":"À partir de "+fmt(t.prix)+" "+t.unite));var rc=el("a","rowcta","Demander un devis");rc.href="#contact";rc.setAttribute("data-s",SVC[t.nom]||t.nom);px.appendChild(rc);tr.appendChild(px);document.getElementById("tbody").appendChild(tr);});
 
 // Calculateur de devis
 function cases(liste,g,box){liste.forEach(function(it,i){var l=el("label","ck"),c=document.createElement("input");c.type="checkbox";c.dataset.g=g;c.dataset.i=i;l.appendChild(c);l.appendChild(el("span",null,it.nom));l.appendChild(el("em",null,it.surDevis?"Sur devis":fmt(it.prix)+" "+(it.unite||"USD")));document.getElementById(box).appendChild(l);c.addEventListener("change",calc);});}
@@ -332,13 +353,13 @@ bb.addEventListener("click",function(){
 document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = lien(a.getAttribute("data-wa")); });
 document.getElementById("an").textContent = new Date().getFullYear();
 
-// Menu mobile
+// Menu mobile animé
 var burger = document.getElementById("burger"), menu = document.getElementById("menu");
-burger.addEventListener("click", function(){
-  var o = menu.classList.toggle("open");
-  burger.setAttribute("aria-expanded", o);
-});
-menu.addEventListener("click", function(e){ if(e.target.tagName === "A"){ menu.classList.remove("open"); burger.setAttribute("aria-expanded", false); } });
+function setMenu(o){ menu.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); }
+burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+menu.addEventListener("click", function(e){ if(e.target.tagName === "A") setMenu(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false); });
+document.addEventListener("click", function(e){ if(!menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); });
 
 // "Demander un devis" présélectionne le service
 document.querySelectorAll("[data-s]").forEach(function(a){
@@ -352,16 +373,45 @@ function actif(){
   liens.forEach(function(a){ var t = document.querySelector(a.getAttribute("href")); if(t && t.offsetTop <= y) cur = a; });
   liens.forEach(function(a){ a.classList.toggle("act", a === cur); });
 }
-window.addEventListener("scroll", actif, {passive:true}); actif();
+var hd = document.querySelector("header");
+function ombre(){ hd.classList.toggle("sc", window.scrollY > 8); }
+window.addEventListener("scroll", function(){ actif(); ombre(); }, {passive:true}); actif(); ombre();
 
-// Apparition au défilement
+// Apparition progressive au défilement (désactivée si l’appareil demande moins d’animations)
+var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".card,.work .item,.post,.member,.tw,.dv,.steps li,.faq details,.group,.band .wrap").forEach(function(n){
+  if(!n.classList.contains("rv") && !(n.parentElement && n.parentElement.closest(".rv"))) n.classList.add("rv");
+});
+document.querySelectorAll(".cards,.work,.posts,.team,.steps").forEach(function(g){ var i = 0; [].forEach.call(g.children, function(c){ c.style.setProperty("--d", (Math.min(i++, 5) * 0.08) + "s"); }); });
 var rv = document.querySelectorAll(".rv");
-if("IntersectionObserver" in window){
+function fini(n){ setTimeout(function(){ n.classList.remove("rv", "on"); n.style.removeProperty("--d"); }, 1000); }
+if(calme || !("IntersectionObserver" in window)){ rv.forEach(function(n){ n.classList.add("on"); fini(n); }); }
+else {
   var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } });
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); fini(e.target); io.unobserve(e.target); } });
   }, {threshold: .12});
-  rv.forEach(function(el){ io.observe(el); });
-} else { rv.forEach(function(el){ el.classList.add("on"); }); }
+  rv.forEach(function(n){ io.observe(n); });
+}
+
+// FAQ animée (le comportement natif reste actif sans JavaScript)
+document.querySelectorAll(".faq details").forEach(function(d){
+  var s = d.querySelector("summary"), an = null;
+  s.addEventListener("click", function(e){
+    if(calme || !d.animate) return;
+    e.preventDefault();
+    if(an) an.cancel();
+    var h0 = d.offsetHeight;
+    d.style.overflow = "hidden";
+    if(d.open){
+      an = d.animate({height: [h0 + "px", (s.offsetHeight + 2) + "px"]}, {duration: 300, easing: "ease"});
+      an.onfinish = function(){ d.open = false; d.style.overflow = ""; an = null; };
+    } else {
+      d.open = true;
+      an = d.animate({height: [h0 + "px", d.offsetHeight + "px"]}, {duration: 300, easing: "ease"});
+      an.onfinish = function(){ d.style.overflow = ""; an = null; };
+    }
+  });
+});
 
 // Formulaire avec validation, envoi vers WhatsApp
 var t0=Date.now(),tsId=null;

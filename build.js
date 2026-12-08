@@ -11,7 +11,27 @@ const fmt = (n) => Number(n).toLocaleString('fr-FR'), day = (d) => new Date(d).t
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 let h = fs.readFileSync('index.html', 'utf8');
 const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
-mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px">' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</td></tr>').join(''));
+const SVC = { 'Publicité Facebook & Instagram': 'Publicité Facebook et Instagram', 'Maintenance et support': 'Maintenance', 'Site vitrine': 'Création de site vitrine' };
+mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">Demander un devis</a></td></tr>').join(''));
+// section équipe : n'apparaît que si au moins un membre a un nom dans content.js > equipe (rien n'est inventé)
+const EQ = C.equipe || {}, okImg = (u) => /^[\w\-\/.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u), eqWarn = [];
+const membres = (EQ.membres || []).filter((m) => m && String(m.nom || '').trim());
+const initiales = (n) => String(n).trim().split(/\s+/).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+let eqHtml = '', eqNav = '';
+const g = EQ.groupe || {}, gOk = okImg(g.photo);
+if (membres.length || gOk) {
+  const cartes = membres.map((m) => {
+    const img = okImg(m.photo); if (!img) eqWarn.push('photo introuvable pour ' + m.nom + ' (' + (m.photo || 'champ vide') + ')');
+    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + '</article>';
+  }).join('');
+  if (g.photo && !gOk) eqWarn.push('photo collective introuvable (' + g.photo + ')');
+  eqHtml = '<section class="soft" id="equipe"><div class="wrap"><div class="head"><h2>' + esc(EQ.titre || 'Notre équipe') + '</h2>' + (EQ.sous ? '<p>' + esc(EQ.sous) + '</p>' : '') + '</div>' + (membres.length ? '<div class="team">' + cartes + '</div>' : '') + (gOk ? '<figure class="group"><img src="' + esc(g.photo) + '" width="1200" height="675" loading="lazy" decoding="async" alt="' + esc(g.alt || "L’équipe Siminkotech") + '">' + (g.legende ? '<figcaption>' + esc(g.legende) + '</figcaption>' : '') + '</figure>' : '') + '</div></section>';
+  eqNav = '<li><a href="#equipe">Équipe</a></li>';
+}
+mark('E', eqHtml);
+mark('EN', eqNav);
+if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
+eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
 mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + esc(g.emoji || '🌐') + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
 mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="blog/' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
 mark('APP', (C.application.points || []).map((p) => '<article class="card"><div class="ico">' + esc(p.emoji) + '</div><h3>' + esc(p.titre) + '</h3><p>' + esc(p.texte) + '</p></article>').join(''));
@@ -34,7 +54,7 @@ const page = (p) => { const url = BASE + 'blog/' + p.slug + '.html', paras = Str
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0A2E73">
 <link rel="canonical" href="${url}">
-<link rel="icon" href="../logo-header.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(p.titre)}"><meta property="og:description" content="${esc(p.resume)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">

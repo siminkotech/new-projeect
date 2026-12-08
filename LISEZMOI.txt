@@ -1,6 +1,9 @@
-SIMINKOTECH - mode d'emploi rapide
-1. Déposez TOUT ce dossier à la racine du dépôt GitHub (en gardant vos images).
+SIMINKOTECH V5 - mode d'emploi rapide
+1. Déposez TOUT ce dossier à la racine du dépôt GitHub (en gardant vos images : logo-header.png, logo.png, og-image.jpg).
+   Le dossier img/ contient les nouvelles images, les fichiers favicon*.png/.ico/.svg et site.webmanifest sont à la racine.
+   L'ancien fichier hero.webp n'est plus utilisé : vous pouvez le supprimer du dépôt.
 2. Après chaque changement de content.js ou pages.js : node build.js  puis  node verifier.js
-3. Application : content.js > "application" > "url" le jour du lancement.
-4. Nouvel article avec sa page : ajoutez un "slug" dans content.js, puis node build.js.
-5. Tout le reste (légal, Cloudflare, formulaire protégé, Google) : GUIDE-LANCEMENT.md
+3. Équipe : content.js > "equipe". La section n'apparaît que lorsqu'un nom est renseigné (voir RAPPORT-V5.md).
+4. Application : content.js > "application" > "url" le jour du lancement.
+5. Nouvel article avec sa page : ajoutez un "slug" dans content.js, puis node build.js.
+6. Tout le reste (légal, Cloudflare, formulaire protégé, Google) : GUIDE-LANCEMENT.md

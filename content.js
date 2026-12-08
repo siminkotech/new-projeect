@@ -22,6 +22,16 @@ window.CONTENT = {
     "contact.titre": "Parlons de votre projet",
     "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement."
   },
+  "equipe": {
+    "titre": "Notre équipe",
+    "sous": "",
+    "membres": [
+      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-1.webp", "alt": ""},
+      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-2.webp", "alt": ""},
+      {"nom": "", "role": "", "bio": "", "photo": "img/equipe-3.webp", "alt": ""}
+    ],
+    "groupe": {"photo": "img/equipe-groupe.webp", "alt": "Trois membres de l’équipe Siminkotech devant un ordinateur, un appareil photo à la main", "legende": "Illustration de l’équipe Siminkotech"}
+  },
   "tarifs": [
     {
       "nom": "Site vitrine",
