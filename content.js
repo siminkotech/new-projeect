@@ -2,6 +2,8 @@
 window.CONTENT = {
   "numero": "21651555603",
   "email": "santeviatunis216@gmail.com",
+  "formEndpoint": "",
+  "turnstileSiteKey": "",
   "textes": {
     "hero.tag": "Votre partenaire digital en Tunisie",
     "hero.titre": "Créez votre présence digitale avec ",
@@ -128,14 +130,14 @@ window.CONTENT = {
       "titre": "Site vitrine ou boutique en ligne : que choisir ?",
       "slug": "site-vitrine-ou-boutique-en-ligne",
       "date": "2026-12-05",
-      "resume": "Comment choisir selon votre activité.",
+      "resume": "Comment choisir entre un site vitrine et une boutique en ligne selon votre activité et vos produits.",
       "texte": "Un site vitrine présente votre activité, vos horaires et vos contacts : idéal pour un médecin, un artisan ou un restaurant. Une boutique en ligne ajoute un catalogue et un panier : elle convient si vous vendez des produits. Vous pouvez commencer par un site vitrine, puis passer à la boutique quand votre activité grandit."
     },
     {
       "titre": "Bien préparer les photos de vos produits",
       "slug": "photos-de-vos-produits",
       "date": "2026-12-05",
-      "resume": "Des photos simples qui donnent envie d’acheter.",
+      "resume": "Des conseils simples pour des photos de produits qui donnent envie d’acheter et inspirent confiance.",
       "texte": "Photographiez vos produits en pleine lumière du jour, sur un fond uni et propre. Prenez plusieurs angles, gardez la même ambiance pour toutes les photos et n’oubliez pas d’indiquer le prix et la taille. De bonnes photos augmentent la confiance des clients et facilitent la vente."
     },
     {

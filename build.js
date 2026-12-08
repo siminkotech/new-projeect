@@ -55,6 +55,9 @@ ${paras}
 </html>
 `; };
 posts.forEach((p) => fs.writeFileSync('blog/' + p.slug + '.html', page(p)));
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(posts.map((p) => [BASE + 'blog/' + p.slug + '.html', p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+const extra = require('./pages')({ C, esc, wa, BASE }); let todo = 0;
+Object.keys(extra).forEach((f) => { fs.writeFileSync(f, extra[f]); todo += (extra[f].match(/À COMPLÉTER/g) || []).length; });
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(['a-propos.html', 'realisations.html', 'mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [BASE + f, new Date().toISOString().slice(0, 10)])).concat(posts.map((p) => [BASE + 'blog/' + p.slug + '.html', p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
+if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
 console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');

@@ -1,0 +1,18 @@
+import w from './contact-worker.js'; import assert from 'node:assert';
+const env = { ALLOWED_ORIGIN: 'https://siminkotech.github.io', TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_FROM: 'a@b.c', MAIL_TO: 'd@e.f' };
+let calls = [], tsOk = true; globalThis.fetch = async (u, o) => { calls.push({ u, o }); return u.includes('siteverify') ? new Response(JSON.stringify({ success: tsOk })) : new Response('{}', { status: 200 }); };
+const post = (body, origin = env.ALLOWED_ORIGIN, method = 'POST') => w.fetch(new Request('https://w.test/', { method, headers: { Origin: origin, 'Content-Type': 'application/json' }, body: method === 'POST' ? JSON.stringify(body) : undefined }), env);
+const good = { nom: 'Sami', tel: '+216 20 000 000', svc: 'Boutique en ligne', msg: 'Bonjour', token: 't', site: '' };
+let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
+let r = await post(good); ok(r.status === 200 && calls.length === 2, 'demande valide : Turnstile puis email');
+calls = []; r = await post(Object.assign({}, good, { nom: '<script>alert(1)</script>', msg: 'a\n<b>x</b>' })); const html = JSON.parse(calls[1].o.body).html; ok(!html.includes('<script>') && html.includes('&lt;script&gt;'), 'HTML échappé dans l’email');
+calls = []; r = await post(Object.assign({}, good, { svc: 'X\r\nBcc: a@a.a' })); ok(!/[\r\n]/.test(JSON.parse(calls[1].o.body).subject), 'pas d’injection dans le sujet');
+calls = []; r = await post(Object.assign({}, good, { site: 'robot' })); ok(r.status === 200 && calls.length === 0, 'champ piège : rien n’est envoyé');
+calls = []; r = await post(good, 'https://autre-site.com'); ok(r.status === 403 && calls.length === 0, 'origine inconnue refusée');
+calls = []; tsOk = false; r = await post(good); ok(r.status === 403 && calls.length === 1, 'Turnstile refusé : aucun email'); tsOk = true;
+r = await post(Object.assign({}, good, { tel: '12' })); ok(r.status === 400, 'téléphone invalide refusé');
+r = await post(Object.assign({}, good, { mail: 'pas-un-email' })); ok(r.status === 400, 'email invalide refusé');
+r = await post(null, env.ALLOWED_ORIGIN, 'GET'); ok(r.status === 405, 'GET refusé');
+r = await post(null, env.ALLOWED_ORIGIN, 'OPTIONS'); ok(r.status === 204 && r.headers.get('Access-Control-Allow-Origin') === env.ALLOWED_ORIGIN, 'CORS limité au site');
+calls = []; await post(Object.assign({}, good, { msg: 'x'.repeat(5000) })); ok(JSON.parse(calls[1].o.body).html.length < 3000, 'message tronqué à 2000 caractères');
+console.log('Worker : ' + n + ' contrôles OK');

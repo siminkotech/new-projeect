@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Site web et boutique en ligne en Tunisie | Siminkotech</title>
 <meta name="description" content="Siminkotech crée votre site web, votre boutique en ligne et votre application de gestion en Tunisie. Commandes sur WhatsApp, site prêt en 5 jours. Devis gratuit.">
@@ -47,6 +47,8 @@
         <li><a href="#services">Services</a></li>
         <li><a href="#application">Application</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="realisations.html">Portfolio</a></li>
+        <li><a href="a-propos.html">À propos</a></li>
         <li><a href="#realisations">Réalisations</a></li>
         <li><a href="#blog">Blog</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -143,7 +145,7 @@
 <section id="blog">
   <div class="wrap">
     <div class="head"><h2>Le blog</h2><p>Des conseils simples pour développer votre activité en ligne.</p></div>
-    <div class="posts" id="posts"><!--P--><article class="post"><small>5 décembre 2026</small><h3>Vendre sur WhatsApp : par où commencer ?</h3><p>Les bases pour recevoir vos commandes directement sur WhatsApp.</p><a href="blog/vendre-sur-whatsapp.html">Lire l’article</a></article><article class="post"><small>5 décembre 2026</small><h3>Site vitrine ou boutique en ligne : que choisir ?</h3><p>Comment choisir selon votre activité.</p><a href="blog/site-vitrine-ou-boutique-en-ligne.html">Lire l’article</a></article><article class="post"><small>5 décembre 2026</small><h3>Bien préparer les photos de vos produits</h3><p>Des photos simples qui donnent envie d’acheter.</p><a href="blog/photos-de-vos-produits.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Combien coûte un site web en Tunisie ?</h3><p>Ce qui fait varier le prix d’un site, et nos tarifs de départ.</p><a href="blog/prix-site-web-tunisie.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Pourquoi utiliser une application de gestion pour votre commerce ?</h3><p>Stock, ventes, factures : ce qu’une application change au quotidien.</p><a href="blog/application-de-gestion-commerce.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Comment apparaître sur Google quand on est un commerce à Tunis</h3><p>Les bases du référencement local pour attirer des clients proches de vous.</p><a href="blog/apparaitre-sur-google-tunis.html">Lire l’article</a></article><!--/P--></div>
+    <div class="posts" id="posts"><!--P--><article class="post"><small>5 décembre 2026</small><h3>Vendre sur WhatsApp : par où commencer ?</h3><p>Les bases pour recevoir vos commandes directement sur WhatsApp.</p><a href="blog/vendre-sur-whatsapp.html">Lire l’article</a></article><article class="post"><small>5 décembre 2026</small><h3>Site vitrine ou boutique en ligne : que choisir ?</h3><p>Comment choisir entre un site vitrine et une boutique en ligne selon votre activité et vos produits.</p><a href="blog/site-vitrine-ou-boutique-en-ligne.html">Lire l’article</a></article><article class="post"><small>5 décembre 2026</small><h3>Bien préparer les photos de vos produits</h3><p>Des conseils simples pour des photos de produits qui donnent envie d’acheter et inspirent confiance.</p><a href="blog/photos-de-vos-produits.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Combien coûte un site web en Tunisie ?</h3><p>Ce qui fait varier le prix d’un site, et nos tarifs de départ.</p><a href="blog/prix-site-web-tunisie.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Pourquoi utiliser une application de gestion pour votre commerce ?</h3><p>Stock, ventes, factures : ce qu’une application change au quotidien.</p><a href="blog/application-de-gestion-commerce.html">Lire l’article</a></article><article class="post"><small>8 décembre 2026</small><h3>Comment apparaître sur Google quand on est un commerce à Tunis</h3><p>Les bases du référencement local pour attirer des clients proches de vous.</p><a href="blog/apparaitre-sur-google-tunis.html">Lire l’article</a></article><!--/P--></div>
   </div>
 </section>
 <dialog id="dlg"><h3 id="dT"></h3><small id="dD"></small><p id="dP"></p><button class="btn btn-line" id="dX" type="button">Fermer</button></dialog>
@@ -200,6 +202,8 @@
       </select>
       <label for="bud">Budget (facultatif)</label><input id="bud" placeholder="Ex. 500 DT">
       <label for="msg">Message</label><textarea id="msg"></textarea>
+      <div class="hp" aria-hidden="true"><label for="site">Ne pas remplir ce champ</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <div id="ts"></div>
       <p class="err" id="err" role="alert"></p>
       <button class="btn btn-wa" type="submit">Envoyer sur WhatsApp</button>
     </form>
@@ -210,7 +214,8 @@
 <footer>
   <div class="wrap">
     <img class="flogo" src="logo.png" alt="Siminkotech – Créez, gérez, boostez votre boutique en ligne" style="height:120px;width:auto;max-width:100%" loading="lazy">
-    <div><a href="#services">Services</a><a href="#application">Application</a><a href="#realisations">Réalisations</a><a href="#blog">Blog</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="mailto:santeviatunis216@gmail.com">Email</a></div>
+    <div><a href="#services">Services</a><a href="#application">Application</a><a href="#realisations">Réalisations</a><a href="#blog">Blog</a><a href="a-propos.html">À propos</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="mailto:santeviatunis216@gmail.com">Email</a></div>
+    <div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a></div>
     <small>© <span id="an"></span> Siminkotech. Tous droits réservés.</small>
   </div>
 </footer>
@@ -360,6 +365,9 @@ if("IntersectionObserver" in window){
 } else { rv.forEach(function(el){ el.classList.add("on"); }); }
 
 // Formulaire avec validation, envoi vers WhatsApp
+var t0=Date.now(),tsId=null;
+// Cloudflare Turnstile : activé seulement si content.js contient formEndpoint et turnstileSiteKey
+if(sur(C.formEndpoint)&&C.turnstileSiteKey){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(s);}
 document.getElementById("form").addEventListener("submit", function(e){
   e.preventDefault();
   var nom = document.getElementById("nom"), tel = document.getElementById("tel"), err = document.getElementById("err");
@@ -374,7 +382,17 @@ document.getElementById("form").addEventListener("submit", function(e){
   if(v("mail")) t += "\nEmail : " + v("mail") + ".";
   if(v("bud")) t += "\nBudget : " + v("bud") + ".";
   if(v("msg")) t += "\nMessage : " + v("msg");
-  window.open(lien(t), "_blank", "noopener");
+  // Anti-spam : champ piège, délai minimal, une demande toutes les 30 s
+  if(document.getElementById("site").value) return;
+  if(Date.now()-t0<3000){ err.textContent = "Un instant, puis réessayez."; return; }
+  try{ var last = +sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent = "Votre message vient d’être envoyé. Patientez quelques secondes."; return; } sessionStorage.setItem("sk_last", Date.now()); }catch(x){}
+  if(!sur(C.formEndpoint)){ window.open(lien(t), "_blank", "noopener"); return; }
+  var tok = tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
+  if(C.turnstileSiteKey && !tok){ err.textContent = "Validez la vérification anti-robot, puis renvoyez."; return; }
+  err.textContent = "Envoi en cours…";
+  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:v("mail"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
+    .then(function(r){ if(!r.ok) throw 0; err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); if(window.turnstile&&tsId!==null) window.turnstile.reset(tsId); })
+    .catch(function(){ err.textContent = "L’envoi direct a échoué : ouverture de WhatsApp."; window.open(lien(t), "_blank", "noopener"); });
 });
 </script>
 </body>
