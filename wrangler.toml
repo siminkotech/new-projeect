@@ -1,17 +1,17 @@
-# Configuration du Worker de contact Siminkotech.
-# Déploiement : cd worker && npx wrangler deploy
-# Doit être IDENTIQUE au nom du Worker déjà déployé (dans l'URL : new-projeect.<compte>.workers.dev), sinon wrangler en crée un second.
+# Worker de contact Siminkotech. Déploiement : cd worker && npx wrangler deploy
+# Le nom doit être IDENTIQUE à celui du Worker déjà en ligne (new-projeect.<compte>.workers.dev), sinon un second Worker est créé.
 name = "new-projeect"
 main = "contact-worker.js"
 compatibility_date = "2025-01-01"
+workers_dev = true
 
 [vars]
-# Adresses EXACTES des sites autorisés à appeler le Worker, séparées par des virgules (sans chemin ni slash final).
-# Gardez l'ancienne adresse GitHub Pages tant qu'elle reste en ligne ; ajoutez votre domaine personnalisé le moment venu.
+# Sites autorisés à appeler le Worker, séparés par des virgules, sans chemin ni slash final.
+# Avec un domaine à vous : ajoutez-le ici (aucun changement de code).
 ALLOWED_ORIGIN = "https://siminkotech.pages.dev,https://siminkotech.github.io"
-MAIL_FROM = "Siminkotech <contact@VOTRE-DOMAINE>"   # domaine à valider dans Resend
+# Sans domaine : MAIL_TO doit être l'adresse email de votre compte Resend, et MAIL_FROM l'adresse de test Resend.
+MAIL_FROM = "Siminkotech <onboarding@resend.dev>"
 MAIL_TO = "santeviatunis216@gmail.com"
 
-# Secrets : NE PAS les écrire ici. Les ajouter avec :
-#   npx wrangler secret put TURNSTILE_SECRET
-#   npx wrangler secret put RESEND_API_KEY
+# Secrets : à ajouter dans Cloudflare (ou npx wrangler secret put NOM), jamais dans ce fichier :
+#   TURNSTILE_SECRET   RESEND_API_KEY

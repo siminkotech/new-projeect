@@ -2,7 +2,7 @@
 // Pages supplémentaires générées par build.js : Mentions légales, Confidentialité, Cookies.
 // Les champs [À COMPLÉTER : …] sont des informations légales que seul le propriétaire connaît : build.js les signale.
 module.exports = function (X) {
-  const { C, esc, wa, BASE, U, HOST } = X, TEL = '+216 51 555 603', MAIL = C.email, ph = (t) => '<mark>[À COMPLÉTER : ' + t + ']</mark>', today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const { C, esc, wa, BASE, U, HOST } = X, TEL = '+216 51 555 603', MAIL = C.email, today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
   const shell = (file, title, desc, inner) => `<!DOCTYPE html>
 <html lang="fr">
 <head>

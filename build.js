@@ -93,6 +93,14 @@ if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter 
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT + '/blog', { recursive: true });
   const cp = (f) => fs.copyFileSync(f, OUT + '/' + f);
   fs.readdirSync('.').filter((f) => fs.statSync(f).isFile() && !SKIP.has(f) && (KEEP.test(f) || f === 'content.js' || f === '_headers')).forEach(cp);
+  // Réglages du formulaire modifiables sans toucher au code : variables FORM_ENDPOINT et TURNSTILE_SITE_KEY (Cloudflare Pages > Variables)
+  let cj = fs.readFileSync(OUT + '/content.js', 'utf8');
+  const setKey = (k, v) => { if (!v) return; if (k === 'formEndpoint' && !/^https:\/\/[^\s"']+$/.test(v)) throw new Error('FORM_ENDPOINT doit commencer par https://'); if (k === 'turnstileSiteKey' && !/^[\w-]{8,60}$/.test(v)) throw new Error('TURNSTILE_SITE_KEY invalide'); const re = new RegExp('("' + k + '"\\s*:\\s*)"[^"]*"'); if (!re.test(cj)) throw new Error(k + ' introuvable dans content.js'); cj = cj.replace(re, (m, a) => a + JSON.stringify(v)); };
+  setKey('formEndpoint', process.env.FORM_ENDPOINT); setKey('turnstileSiteKey', process.env.TURNSTILE_SITE_KEY);
+  fs.writeFileSync(OUT + '/content.js', cj);
+  // Si le Worker est sur votre propre domaine (hors workers.dev), sa première adresse est ajoutée aux règles de sécurité (connect-src).
+  { const ep = (cj.match(/"formEndpoint"\s*:\s*"(https:\/\/[^"]+)"/) || [])[1]; let o = ''; try { o = ep ? new URL(ep).origin : ''; } catch (e) { }
+    if (o && !/\.workers\.dev$/.test(new URL(o).hostname)) for (const f of ['index.html', '_headers']) fs.writeFileSync(OUT + '/' + f, fs.readFileSync(OUT + '/' + f, 'utf8').replace(/connect-src 'self' https:\/\/\*\.workers\.dev/g, "connect-src 'self' https://*.workers.dev " + o)); }
   fs.readdirSync('blog').filter((f) => /\.html$/.test(f)).forEach((f) => cp('blog/' + f));
   console.log('dist/ : ' + fs.readdirSync(OUT).length + ' fichiers à la racine + blog/ (' + HOST + ', ' + BASE + ')');
 }
