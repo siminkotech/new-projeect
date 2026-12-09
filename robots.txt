@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siminkotech.pages.dev/sitemap.xml
+Sitemap: https://new-projeect.santeviatunis216.workers.dev/sitemap.xml
