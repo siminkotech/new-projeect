@@ -2,7 +2,7 @@
 window.CONTENT = {
   "numero": "21651555603",
   "email": "santeviatunis216@gmail.com",
-  "formEndpoint": "https://new-projeect.santeviatunis216.workers.dev",
+  "formEndpoint": "https://siminkotech-contact.santeviatunis216.workers.dev",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
     "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
