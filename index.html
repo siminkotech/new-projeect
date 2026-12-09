@@ -445,8 +445,8 @@ document.getElementById("form").addEventListener("submit", function(e){
   fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:v("mail"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
     .then(function(x){
-      rearm();
-      if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; .err.ok{color:#14532d;font-weight:600}; document.getElementById("form").reset(); return; }
+     rearm();
+     if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
       // Erreur de saisie ou anti-robot : on l'explique ; panne du service : repli WhatsApp
       if(x.s===400||x.s===403){ err.textContent = (x.d.error ? x.d.error + ". " : "") + (x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
       whatsapp();
