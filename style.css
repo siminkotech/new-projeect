@@ -98,6 +98,7 @@ textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus,summary:focus-visible,.btn:focus-visible,a:focus-visible,.burger:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .bad{border-color:#c62828}
 .err{color:#c62828;font-size:.88rem;min-height:1.3em;margin:8px 0 0}
+.err.ok{color:#14532d;font-weight:600}
 form .btn{width:100%;justify-content:center;margin-top:10px}
 /* footer */
 footer{background:var(--navy);color:#c5d6f2;padding:36px 0 90px}
