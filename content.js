@@ -3,7 +3,7 @@ window.CONTENT = {
   "numero": "21651555603",
   "email": "santeviatunis216@gmail.com",
   "formEndpoint": "https://siminkotech-contact.santeviatunis216.workers.dev",
-  "turnstileSiteKey": "0x4AAAAAAGmo7ok6GbFrTKwr",
+  "turnstileSiteKey": "0x4AAAAAAGm823z36fJWnuiJ",
   "textes": {
     "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
     "hero.titre": "Transformez votre activité avec ",
