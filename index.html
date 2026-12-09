@@ -420,6 +420,7 @@ document.getElementById("form").addEventListener("submit", function(e){
   e.preventDefault();
   var nom = document.getElementById("nom"), tel = document.getElementById("tel"), err = document.getElementById("err");
   [nom, tel].forEach(function(c){ c.classList.remove("bad"); });
+  err.classList.remove("ok");
   var chiffres = tel.value.replace(/\D/g, "");
   if(!nom.value.trim()){ nom.classList.add("bad"); err.textContent = "Indiquez votre nom."; nom.focus(); return; }
   if(chiffres.length < 8){ tel.classList.add("bad"); err.textContent = "Indiquez un numéro de téléphone valide (8 chiffres minimum)."; tel.focus(); return; }
@@ -446,7 +447,7 @@ document.getElementById("form").addEventListener("submit", function(e){
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
     .then(function(x){
      rearm();
-     if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
+     if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite.";err.classList.add("ok"); document.getElementById("form").reset(); return; }
       // Erreur de saisie ou anti-robot : on l'explique ; panne du service : repli WhatsApp
       if(x.s===400||x.s===403){ err.textContent = (x.d.error ? x.d.error + ". " : "") + (x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
       whatsapp();
