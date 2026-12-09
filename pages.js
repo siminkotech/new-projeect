@@ -26,7 +26,7 @@ module.exports = function (X) {
 <main><article class="art">
 ${inner}
 </article></main>
-<footer><div class="wrap"><div><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cookies.html">Cookies</a><a href="mailto:${esc(MAIL)}">Email</a></div><small>© ${new Date().getFullYear()} Siminkotech. Tous droits réservés.</small></div></footer>
+<footer><div class="wrap"><div><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a><a href="cookies">Cookies</a><a href="mailto:${esc(MAIL)}">Email</a></div><small>© ${new Date().getFullYear()} Siminkotech. Tous droits réservés.</small></div></footer>
 </body>
 </html>
 `;
@@ -36,12 +36,12 @@ ${inner}
 <p>Siminkotech<br>Activité : prestataire indépendant de services numériques<br>Adresse : communiquée sur demande par email<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="mailto:${esc(MAIL)}">${esc(MAIL)}</a></p>
 <p>Directeur de la publication : Amadou Sadjo Diallo</p>
 <h2>Hébergement</h2>
-<p>${HOST === 'cloudflare' ? 'Le site est hébergé par Cloudflare, Inc. (Cloudflare Pages), 101 Townsend Street, San Francisco, CA 94107, États-Unis.' : 'Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).'}</p>
+<p>${HOST === 'cloudflare' ? 'Le site est hébergé par Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, États-Unis.' : 'Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).'}</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans nos réalisations appartiennent à leurs propriétaires.</p>
 <h2>Responsabilité</h2>
 <p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix sont indiqués en dollars US (USD) et sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
-<h2>Données personnelles</h2><p>Voir la <a href="confidentialite.html">politique de confidentialité</a> et la <a href="cookies.html">politique des cookies</a>.</p>
+<h2>Données personnelles</h2><p>Voir la <a href="confidentialite">politique de confidentialité</a> et la <a href="cookies">politique des cookies</a>.</p>
 <h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>
 <h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp ou par email. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
   pages['confidentialite.html'] = shell('confidentialite.html', 'Politique de confidentialité', 'Comment Siminkotech utilise les informations envoyées via le formulaire de contact et WhatsApp, et comment exercer vos droits.', `<h1>Politique de confidentialité</h1><small>Dernière mise à jour : ${today}</small>
@@ -61,8 +61,8 @@ ${inner}
 <h2>Services tiers</h2>
 <ul><li><b>Google Fonts</b> : les polices sont chargées depuis les serveurs de Google, qui reçoivent votre adresse IP.</li><li><b>Cloudflare</b> : si le site est protégé par Cloudflare, des cookies techniques de sécurité peuvent être déposés pour distinguer les visiteurs réels des robots. Ils ne servent pas à vous suivre.</li><li><b>WhatsApp, Facebook, Instagram, TikTok</b> : si vous cliquez sur un lien vers ces services, leurs propres règles s’appliquent.</li></ul>
 <h2>Si nous ajoutons une mesure d’audience</h2><p>Nous mettrons cette page à jour et, si cela est nécessaire, nous demanderons votre accord avant tout dépôt de cookie.</p>
-<p>Voir aussi la <a href="confidentialite.html">politique de confidentialité</a>.</p>`);
-  // Page 404 (Cloudflare Pages la sert pour toute adresse inconnue ; sans elle, il renverrait l'accueil avec un code 200)
+<p>Voir aussi la <a href="confidentialite">politique de confidentialité</a>.</p>`);
+  // Page 404 (Cloudflare Workers la sert pour toute adresse inconnue ; sans elle, il renverrait l'accueil avec un code 200)
   pages['404.html'] = shell('404.html', 'Page introuvable', 'Cette page n’existe pas ou a été déplacée. Retournez à l’accueil Siminkotech.', `<h1>Page introuvable</h1><p>Cette adresse n’existe pas ou a été déplacée.</p><p><a class="btn btn-wa" href="${BASE}">Retour à l’accueil</a></p>`)
     .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"').replace('<link rel="canonical" href="' + U('404.html') + '">', '').replace('<head>', '<head>\n<base href="' + BASE + '">');
   return pages;

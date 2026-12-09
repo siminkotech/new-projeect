@@ -2,8 +2,8 @@
 window.CONTENT = {
   "numero": "21651555603",
   "email": "santeviatunis216@gmail.com",
-  "formEndpoint": "https://siminkotech-contact.santeviatunis216.workers.dev",
-  "turnstileSiteKey": "0x4AAAAAAGm823z36fJWnuiJ",
+  "formEndpoint": "",
+  "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
     "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
     "hero.titre": "Transformez votre activité avec ",
@@ -21,16 +21,6 @@ window.CONTENT = {
     "application.sous": "Clients, produits, stock, commandes, factures et paiements dans une seule application, sur téléphone comme sur ordinateur.",
     "contact.titre": "Parlons de votre projet",
     "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement."
-  },
-  "equipe": {
-    "titre": "Notre équipe",
-    "sous": "",
-    "membres": [
-      {"nom": "", "role": "", "bio": "", "photo": "equipe-1.webp", "alt": ""},
-      {"nom": "", "role": "", "bio": "", "photo": "equipe-2.webp", "alt": ""},
-      {"nom": "", "role": "", "bio": "", "photo": "equipe-3.webp", "alt": ""}
-    ],
-    "groupe": {"photo": "equipe-groupe.webp", "alt": "Trois membres de l’équipe Siminkotech devant un ordinateur, un appareil photo à la main", "legende": "Illustration de l’équipe Siminkotech"}
   },
   "tarifs": [
     {
