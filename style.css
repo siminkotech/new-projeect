@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:16px}
-a{color:inherit}
+a{color:inherit} 
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em}
 section{padding:72px 0}
