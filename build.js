@@ -58,18 +58,18 @@ const page = (p) => { const url = U('blog/' + p.slug + '.html'), paras = String(
 <title>${esc(p.titre)} | Siminkotech</title>
 <meta name="description" content="${esc(p.resume)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0A2E73">
+<meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(p.titre)}"><meta property="og:description" content="${esc(p.resume)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(p.titre)}"><meta name="twitter:description" content="${esc(p.resume)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
 <script type="application/ld+json">${ld}</script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="../"><img src="../logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
+<header><div class="wrap"><a class="brand" href="../"><img src="../logo-header.png" alt="Siminkotech" width="312" height="161"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
 <main><article class="art">
 <a class="back" href="../#blog">← Tous les articles</a>
 <h1>${esc(p.titre)}</h1><small>${day(p.date)}</small>
@@ -77,6 +77,7 @@ ${paras}
 <div class="cta"><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="../#tarifs">Voir nos tarifs</a></div>
 <h2>À lire aussi</h2><ul>${posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('')}</ul>
 </article></main>
+<footer><div class="wrap"><div><a href="../mentions-legales${GH ? '.html' : ''}">Mentions légales</a><a href="../confidentialite${GH ? '.html' : ''}">Confidentialité</a><a href="../cookies${GH ? '.html' : ''}">Cookies</a></div><small>© ${new Date().getFullYear()} Siminkotech. Tous droits réservés.</small></div></footer>
 </body>
 </html>
 `; };
@@ -84,12 +85,13 @@ posts.forEach((p) => fs.writeFileSync('blog/' + p.slug + '.html', page(p)));
 ['a-propos.html', 'realisations.html'].forEach((f) => { if (fs.existsSync(f)) fs.unlinkSync(f); }); // pages supprimées (fusionnées dans l'accueil)
 const extra = require('./pages')({ C, esc, wa, BASE, U, HOST }); let todo = 0;
 Object.keys(extra).forEach((f) => { fs.writeFileSync(f, extra[f]); todo += (extra[f].match(/À COMPLÉTER/g) || []).length; });
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), new Date().toISOString().slice(0, 10)])).concat(posts.map((p) => [U('blog/' + p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+const LAST = posts.map((p) => p.date).sort().pop();
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, LAST]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), LAST])).concat(posts.map((p) => [U('blog/' + p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
 if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
 // Dossier publié (Cloudflare Pages : « Build output directory » = dist) : uniquement les fichiers du site, jamais build.js, worker/, notes ni brouillons.
 {
-  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech.webp', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
+  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT + '/blog', { recursive: true });
   const cp = (f) => fs.copyFileSync(f, OUT + '/' + f);
   fs.readdirSync('.').filter((f) => fs.statSync(f).isFile() && !SKIP.has(f) && (KEEP.test(f) || f === 'content.js' || f === '_headers')).forEach(cp);

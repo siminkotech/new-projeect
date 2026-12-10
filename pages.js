@@ -11,7 +11,7 @@ module.exports = function (X) {
 <title>${esc(title)} | Siminkotech</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0A2E73">
+<meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="${U(file)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
@@ -21,7 +21,7 @@ module.exports = function (X) {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
+<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="312" height="161"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
 <nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#application">Application</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#contact">Contact</a></nav>
 <main><article class="art">
 ${inner}

@@ -12,20 +12,20 @@
 
 ## 2. Mise en ligne
 1. `node build.js` puis `node verifier.js` (doit afficher « Aucun lien cassé »). Le message « Images attendues » liste les fichiers qui doivent exister dans votre dépôt (logo, og-image).
-2. Déposez tout le dossier à la racine du dépôt GitHub (gardez vos images : logo-header.png, logo.png, hero.webp, og-image.jpg).
+2. Déposez tout le dossier à la racine du dépôt (gardez vos images : logo-header.png, logo.png, hero-visuel.webp, og-image.jpg).
 
 ## 3. Domaine et Cloudflare (quand vous aurez un domaine)
 1. Achetez le domaine, ajoutez-le dans Cloudflare (offre gratuite) et changez les serveurs de noms chez le registrar.
 2. SSL/TLS : mode « Full (strict) », « Always Use HTTPS » activé. Ensuite seulement, activez HSTS.
 3. Sécurité : « Bot Fight Mode » activé, règles WAF gérées si votre offre les inclut, DDoS actif par défaut.
-4. Remplacez `https://siminkotech.github.io/new-projeect/` par votre domaine dans `build.js` (BASE), `index.html` (canonical, og:url, JSON-LD) puis relancez `node build.js`.
+4. Définissez la variable `SITE_URL` (votre domaine) puis relancez `node build.js` : canonical, og:url, JSON-LD, sitemap et robots.txt suivent automatiquement.
 5. En-têtes : le fichier `_headers` s'applique sur Cloudflare Pages ; sur GitHub Pages + Cloudflare, ajoutez les mêmes en-têtes avec « Rules > Transform Rules > Modify Response Header ».
 
 ## 4. Formulaire protégé (facultatif, l'envoi par WhatsApp marche déjà)
 1. Cloudflare > Turnstile : créez un widget pour votre domaine (clé de site + clé secrète).
-2. Cloudflare > Workers : créez un Worker avec `worker/contact-worker.js`. Variables : `ALLOWED_ORIGIN` (ex. https://votre-domaine.com), `TURNSTILE_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO` (les deux clés en « secret »).
+2. Déployez le Worker de contact avec `npx wrangler deploy -c contact-worker.wrangler.toml` (voir DEPLOIEMENT-CLOUDFLARE.md). Variables : `ALLOWED_ORIGIN` (ex. https://votre-domaine.com), `TURNSTILE_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `MAIL_TO` (les deux clés en « secret »).
 3. Dans `content.js` : `"formEndpoint": "https://votre-worker.workers.dev/"` et `"turnstileSiteKey": "clé de site"`. Si le Worker a un autre domaine que `workers.dev`, ajoutez-le dans la balise CSP de `index.html` (`connect-src`).
-4. Testez : `node worker/test.mjs` (11 contrôles, services simulés).
+4. Testez : `node test.mjs` (31 contrôles, services simulés).
 
 ## 5. Google
 - Search Console : ajoutez votre site (méthode « Domaine » avec Cloudflare), envoyez `sitemap.xml`.

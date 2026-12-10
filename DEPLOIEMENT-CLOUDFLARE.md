@@ -1,41 +1,27 @@
-# Déploiement sans domaine : GitHub Pages / Cloudflare Pages + Worker (workers.dev)
+# Déploiement : Cloudflare Workers (site) + Worker de contact séparé
 
-## 1. Où régler quoi (aucun changement de code, jamais)
-| Où | Variable | Valeur maintenant | Avec un domaine plus tard |
-|---|---|---|---|
-| Pages > Settings > Variables | `SITE_URL` | `https://siminkotech.pages.dev` | `https://votre-domaine` |
-| Pages > Settings > Variables | `NODE_VERSION` | `20` | idem |
-| Pages > Settings > Variables (facultatif) | `FORM_ENDPOINT` | (vide : `content.js` fait foi) | URL du Worker si elle change |
-| Pages > Settings > Variables (facultatif) | `TURNSTILE_SITE_KEY` | (vide : `content.js` fait foi) | idem |
-| Worker > Settings > Variables | `ALLOWED_ORIGIN` | `https://siminkotech.pages.dev,https://siminkotech.github.io` | ajouter `https://votre-domaine` |
-| Worker > Settings > Variables | `MAIL_TO` | l'email de votre compte Resend | n'importe quelle adresse |
-| Worker > Settings > Variables | `MAIL_FROM` | (vide : `onboarding@resend.dev`) | `Siminkotech <contact@votre-domaine>` (domaine validé dans Resend) |
-| Worker > Settings > Secrets | `TURNSTILE_SECRET` | secret du widget Turnstile | idem |
-| Worker > Settings > Secrets | `RESEND_API_KEY` | clé API Resend | idem |
-| Turnstile > widget > Hostnames | | `siminkotech.pages.dev`, `siminkotech.github.io` | ajouter votre domaine |
+Le dépôt est configuré pour **un Worker « new-projeect » qui sert le dossier `dist/`** (voir `wrangler.jsonc`).
+Adresse actuelle : `https://new-projeect.santeviatunis216.workers.dev/`.
 
-Si le nom de votre projet Pages n'est pas `siminkotech`, remplacez-le partout (SITE_URL, ALLOWED_ORIGIN, Turnstile).
+## 1. Le site (Worker « new-projeect »)
+- Workers & Pages > `new-projeect` > Settings > Build : **Build command** `npm run build`, **Deploy command** `npx wrangler deploy`.
+- Variable facultative `SITE_URL` (ex. `https://votre-domaine.com`). Sans elle, `build.js` utilise l'adresse workers.dev ci-dessus.
+- En local : `npm run build` puis `npm run verify` (doit afficher « Aucun lien cassé »).
+- `_headers` (sécurité, cache) est copié dans `dist/` et appliqué par Cloudflare.
+- Les fichiers du dépôt doivent rester en fins de ligne LF (`_headers` en CRLF peut produire des en-têtes invalides).
 
-## 2. Cloudflare Pages
-Create > Pages > Connect to Git > dépôt `siminkotech/new-projeect`, branche `main`.
-Framework preset `None` · Build command `node build.js` · Build output directory `dist` · Root directory vide.
-`SITE_URL` est obligatoire sur Cloudflare (le build s'arrête sans elle).
+## 2. Le Worker de contact (SÉPARÉ du site)
+**Ne jamais coller `contact-worker.js` dans le Worker `new-projeect` : cela remplacerait le site.**
+1. `npx wrangler deploy -c contact-worker.wrangler.toml` : crée le Worker `siminkotech-contact`.
+2. Ajoutez les secrets : `npx wrangler secret put TURNSTILE_SECRET -c contact-worker.wrangler.toml` et `RESEND_API_KEY`.
+3. Copiez son adresse (`https://siminkotech-contact.<compte>.workers.dev/`) dans `content.js > formEndpoint` (ou variable `FORM_ENDPOINT` au build).
+4. Variables du Worker : `ALLOWED_ORIGIN` = adresse du site (sans slash final), `MAIL_TO`, `MAIL_FROM`.
+5. Contrôle : ouvrir l'adresse du Worker (« API Siminkotech opérationnelle »), `/health` indique si les clés sont présentes.
+6. Tant que `formEndpoint` est vide, le formulaire ouvre WhatsApp : rien ne se casse.
+7. Sans domaine validé dans Resend, l'email n'est envoyé qu'à l'adresse du compte Resend (`MAIL_TO`).
 
-## 3. GitHub Pages (continue de fonctionner tel quel)
-Sans `SITE_URL`, `node build.js` génère pour `https://siminkotech.github.io/new-projeect/`. Publiez le contenu du dossier (ou `dist/`) sur GitHub Pages ; le formulaire, le Worker et Turnstile fonctionnent depuis les deux adresses.
+## 3. Tests
+`npm test` (31 contrôles du Worker) · `npm run verify` (liens, ancres, images, sitemap).
 
-## 4. Worker (workers.dev)
-1. Workers & Pages > `new-projeect` > Edit code : collez `worker/contact-worker.js`, Deploy (ou `cd worker && npx wrangler deploy`).
-2. Ajoutez les variables et secrets du tableau ci-dessus.
-3. Contrôle : ouvrez l'adresse du Worker dans le navigateur : « API Siminkotech opérationnelle ». `/health` indique en JSON si les clés Turnstile et Resend sont présentes (sans les montrer).
-4. Sans domaine, Resend envoie uniquement vers l'adresse email de **votre compte Resend** (expéditeur de test `onboarding@resend.dev`) : mettez cette adresse dans `MAIL_TO`.
-5. Tant qu'une clé manque, le Worker répond 503 « Service non configuré » et le site ouvre WhatsApp à la place : rien ne se casse. Ajoutez la clé, c'est actif immédiatement.
-
-## 5. Tests
-`node worker/test.mjs` (31 contrôles), `node verifier.js` (liens, ancres, images, sitemap).
-
-## 6. Fichiers à supprimer à la racine du dépôt GitHub
-`admin.html`, les articles de blog placés à la racine (`apparaitre-sur-google*.html`, `application-de-gestion-commerce.html`, `photos-de-vos-produits.html`, `prix-site-web*.html`, `site-vitrine-ou-boutique-en-ligne.html`, `vendre-sur-whatsapp.html`), `contact-worker.js`, `test.mjs`, `wrangler.toml` (ils sont maintenant dans `blog/` et `worker/`), `hero.webp`, `equipe.png`. Un `wrangler.toml` à la racine perturbe Cloudflare Pages.
-
-## 7. Domaine personnalisé (plus tard)
-Pages > Custom domains > ajoutez le domaine, puis changez uniquement : `SITE_URL`, `ALLOWED_ORIGIN`, les hôtes Turnstile et, pour l'email, `MAIL_FROM` + domaine validé dans Resend. Search Console : envoyez `/sitemap.xml`.
+## 4. Domaine personnalisé (recommandé pour le référencement)
+Workers & Pages > `new-projeect` > Settings > Domains & Routes > ajoutez le domaine, puis changez uniquement : `SITE_URL`, `ALLOWED_ORIGIN` du Worker de contact, les hôtes Turnstile, `MAIL_FROM` (+ domaine validé dans Resend). Relancez le build, puis envoyez `/sitemap.xml` dans Search Console.

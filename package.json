@@ -1,1 +1,12 @@
-{"private":true,"scripts":{"build":"node build.js"}}
+{
+  "name": "siminkotech",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "verify": "node verifier.js",
+    "test": "node test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

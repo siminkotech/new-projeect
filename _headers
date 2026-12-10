@@ -1,4 +1,4 @@
-# Appliqué par Cloudflare Pages (GitHub Pages l'ignore).
+# Appliqué par Cloudflare (Workers Static Assets / Pages). GitHub Pages l'ignore.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -19,8 +19,8 @@
   Cache-Control: public, max-age=604800
 /*.svg
   Cache-Control: public, max-age=604800
-/*.mp4
-  Cache-Control: public, max-age=2592000
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
 /style.css
   Cache-Control: public, max-age=3600
 /content.js

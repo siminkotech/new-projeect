@@ -1,5 +1,7 @@
-# Worker de contact Siminkotech. Déploiement : cd worker && npx wrangler deploy
-# Le nom doit être IDENTIQUE à celui du Worker déjà en ligne (new-projeect.<compte>.workers.dev), sinon un second Worker est créé.
+# Worker de contact Siminkotech (SÉPARÉ du Worker du site « new-projeect »).
+# Déploiement : npx wrangler deploy -c contact-worker.wrangler.toml
+# Adresse obtenue : https://siminkotech-contact.<compte>.workers.dev  -> à copier dans content.js > formEndpoint.
+# Ne jamais déployer ce fichier sous le nom « new-projeect » : cela remplacerait le site.
 name = "siminkotech-contact"
 main = "contact-worker.js"
 compatibility_date = "2025-01-01"

@@ -7,9 +7,9 @@ window.CONTENT = {
   "textes": {
     "hero.titre": "Votre vision. ",
     "hero.marque": "Notre technologie.",
-    "hero.sous": "Des solutions digitales innovantes pour développer votre activité et booster votre présence en ligne.",
+    "hero.sous": "Création de site web, de boutique en ligne et d’application de gestion pour développer votre activité et booster votre présence en ligne.",
     "services.titre": "Des solutions digitales complètes",
-    "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
+    "apropos.texte": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
     "realisations.cta": "Vous avez une activité à présenter ou des produits à vendre ? Parlons-en : le devis est gratuit.",
