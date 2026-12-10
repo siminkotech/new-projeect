@@ -1,0 +1,7 @@
+{
+  "name": "new-projeect",
+  "compatibility_date": "2025-09-01",
+  // dist/ n'est pas dans le dépôt : il est généré ici, avant chaque déploiement.
+  "build": { "command": "node build.js" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}
