@@ -4,7 +4,8 @@ Le dépôt est configuré pour **un Worker « new-projeect » qui sert le dossie
 Adresse actuelle : `https://new-projeect.santeviatunis216.workers.dev/`.
 
 ## 1. Le site (Worker « new-projeect »)
-- `wrangler.jsonc` contient `build.command = node build.js` : `dist/` est généré automatiquement au déploiement. Si l'erreur « assets.directory … dist does not exist » revient, renseignez aussi Settings > Build > **Build command** : `node build.js` (Deploy command : `npx wrangler deploy`).
+- **`dist/` est versionné dans le dépôt** : Wrangler exige que ce dossier existe avant tout build (erreur « assets.directory … dist does not exist » sinon). Après chaque modification : `node build.js`, puis commit/push du dossier `dist/` avec le reste.
+- Facultatif : Settings > Build > **Build command** `node build.js` (Deploy command `npx wrangler deploy`) pour régénérer `dist/` à chaque déploiement.
 - Variable facultative `SITE_URL` (ex. `https://votre-domaine.com`). Sans elle, `build.js` utilise l'adresse workers.dev ci-dessus.
 - En local : `npm run build` puis `npm run verify` (doit afficher « Aucun lien cassé »).
 - `_headers` (sécurité, cache) est copié dans `dist/` et appliqué par Cloudflare.

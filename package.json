@@ -1,0 +1,13 @@
+{
+  "name": "siminkotech",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "verify": "node verifier.js",
+    "test": "node test.mjs",
+    "deploy": "node build.js && npx wrangler deploy"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
