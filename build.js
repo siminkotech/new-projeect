@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm');
 // Adresse publique du site : SITE_URL (ex. https://siminkotech.pages.dev) ; sinon l'adresse GitHub Pages historique.
 if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajoutez la variable SITE_URL dans Cloudflare Pages (Settings > Variables), ex. https://siminkotech.pages.dev'); process.exit(1); }
 if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
-const BASE = (process.env.SITE_URL || 'https://siminkotech.github.io/new-projeect/').replace(/\/*$/, '/');
+const BASE = (process.env.SITE_URL || 'https://new-projeect.santeviatunis216.workers.dev/').replace(/\/*$/, '/');
 const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
 const U = (f) => BASE + (GH ? f : f.replace(/\.html$/, '')); // Cloudflare Pages retire « .html » : l'adresse canonique est celle sans extension
 const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
@@ -18,7 +18,7 @@ let h = fs.readFileSync('index.html', 'utf8');
 { const prev = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; if (prev && prev !== BASE) h = h.split(prev).join(BASE); } // canonical, og:url, og:image, JSON-LD suivent SITE_URL
 const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
 const SVC = { 'Publicité Facebook & Instagram': 'Publicité Facebook et Instagram', 'Maintenance et support': 'Maintenance', 'Site vitrine': 'Création de site vitrine' };
-mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">Demander un devis</a></td></tr>').join(''));
+mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : '<small>À partir de</small><b>' + fmt(t.prix) + ' ' + esc(t.unite) + '</b>') + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">' + esc(t.cta || 'Demander un devis') + '</a></td></tr>').join(''));
 // section équipe : n'apparaît que si au moins un membre a un nom dans content.js > equipe (rien n'est inventé)
 const EQ = C.equipe || {}, okImg = (u) => /^[\w\-\/.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u), eqWarn = [];
 const membres = (EQ.membres || []).filter((m) => m && String(m.nom || '').trim());
@@ -38,7 +38,7 @@ mark('E', eqHtml);
 mark('EN', eqNav);
 if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
-mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + esc(g.emoji || '🌐') + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
+mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (/^[\w\-]+\.(webp|jpe?g|png)$/i.test(g.image || '') ? '<img src=\"' + esc(g.image) + '\" alt=\"' + esc(g.titre) + '\" width=\"300\" height=\"140\" loading=\"lazy\">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
 mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="blog/' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
 mark('APP', (C.application.points || []).map((p) => '<article class="card"><div class="ico">' + esc(p.emoji) + '</div><h3>' + esc(p.titre) + '</h3><p>' + esc(p.texte) + '</p></article>').join(''));
 // textes éditables (data-t) et liens WhatsApp visibles sans JavaScript

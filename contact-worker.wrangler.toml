@@ -1,0 +1,17 @@
+# Worker de contact Siminkotech. Déploiement : cd worker && npx wrangler deploy
+# Le nom doit être IDENTIQUE à celui du Worker déjà en ligne (new-projeect.<compte>.workers.dev), sinon un second Worker est créé.
+name = "siminkotech-contact"
+main = "contact-worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+# Sites autorisés à appeler le Worker, séparés par des virgules, sans chemin ni slash final.
+# Avec un domaine à vous : ajoutez-le ici (aucun changement de code).
+ALLOWED_ORIGIN = "https://new-projeect.santeviatunis216.workers.dev"
+# Sans domaine : MAIL_TO doit être l'adresse email de votre compte Resend, et MAIL_FROM l'adresse de test Resend.
+MAIL_FROM = "Siminkotech <onboarding@resend.dev>"
+MAIL_TO = "santeviatunis216@gmail.com"
+
+# Secrets : à ajouter dans Cloudflare (ou npx wrangler secret put NOM), jamais dans ce fichier :
+#   TURNSTILE_SECRET   RESEND_API_KEY

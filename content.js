@@ -5,10 +5,9 @@ window.CONTENT = {
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
-    "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
-    "hero.titre": "Transformez votre activité avec ",
-    "hero.marque": "le digital",
-    "hero.sous": "Sites web, boutiques en ligne, applications et marketing digital… Nous vous accompagnons de A à Z pour réussir sur internet.",
+    "hero.titre": "Votre vision. ",
+    "hero.marque": "Notre technologie.",
+    "hero.sous": "Des solutions digitales innovantes pour développer votre activité et booster votre présence en ligne.",
     "services.titre": "Des solutions digitales complètes",
     "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
@@ -27,31 +26,43 @@ window.CONTENT = {
       "nom": "Site vitrine",
       "inclus": "Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an",
       "prix": 100,
-      "unite": "USD"
+      "unite": "USD",
+      "cta": "Créer votre site →"
     },
     {
       "nom": "Boutique en ligne",
       "inclus": "Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an",
       "prix": 200,
-      "unite": "USD"
+      "unite": "USD",
+      "cta": "Lancer votre boutique →"
     },
     {
       "nom": "Gestion des réseaux sociaux",
       "inclus": "Publications, réponses aux messages, calendrier éditorial",
       "prix": 80,
-      "unite": "USD / mois"
+      "unite": "USD / mois",
+      "cta": "Booster votre présence →"
     },
     {
       "nom": "Publicité Facebook & Instagram",
       "inclus": "Création et suivi des campagnes (budget publicitaire en plus)",
       "prix": 50,
-      "unite": "USD / mois"
+      "unite": "USD / mois",
+      "cta": "Accroître vos ventes →"
     },
     {
       "nom": "Création graphique",
       "inclus": "Logo, affiche, flyer, carte de visite ou bannière",
       "prix": 25,
-      "unite": "USD"
+      "unite": "USD",
+      "cta": "Commander →"
+    },
+    {
+      "nom": "Maintenance et support",
+      "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
+      "prix": 15,
+      "unite": "USD / mois",
+      "cta": "Assurer votre site →"
     },
     {
       "nom": "Application web de gestion sur mesure",
@@ -59,12 +70,6 @@ window.CONTENT = {
       "prix": 0,
       "unite": "USD",
       "surDevis": true
-    },
-    {
-      "nom": "Maintenance et support",
-      "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
-      "prix": 15,
-      "unite": "USD / mois"
     }
   ],
   "options": [
@@ -83,43 +88,70 @@ window.CONTENT = {
   ],
   "application": {
     "url": "",
-    "ctaAttente": "Être prévenu du lancement",
+    "ctaAttente": "En savoir plus →",
     "ctaLien": "Installer l’application",
     "tagDispo": "Disponible maintenant",
     "points": [
-      {"emoji": "👥", "titre": "Clients et ventes", "texte": "Suivez vos clients, leurs commandes et leurs paiements au même endroit."},
-      {"emoji": "📦", "titre": "Produits et stock", "texte": "Gérez votre catalogue et vos quantités sans tableur."},
-      {"emoji": "🧾", "titre": "Commandes et factures", "texte": "Suivez chaque commande de la demande à la livraison et éditez vos factures."},
-      {"emoji": "💳", "titre": "Paiements", "texte": "Encaissez par Mobile Money ou par carte bancaire."},
-      {"emoji": "💬", "titre": "WhatsApp", "texte": "Recevez et suivez les commandes qui arrivent sur WhatsApp."},
-      {"emoji": "🤖", "titre": "Assistant intelligent", "texte": "Un assistant pour résumer votre activité et vous faire gagner du temps."}
+      {
+        "emoji": "👥",
+        "titre": "Clients et ventes",
+        "texte": "Suivez vos clients, leurs commandes et leurs paiements au même endroit."
+      },
+      {
+        "emoji": "📦",
+        "titre": "Produits et stock",
+        "texte": "Gérez votre catalogue et vos quantités sans tableur."
+      },
+      {
+        "emoji": "🧾",
+        "titre": "Commandes et factures",
+        "texte": "Suivez chaque commande de la demande à la livraison et éditez vos factures."
+      },
+      {
+        "emoji": "💳",
+        "titre": "Paiements",
+        "texte": "Encaissez par Mobile Money ou par carte bancaire."
+      },
+      {
+        "emoji": "💬",
+        "titre": "WhatsApp",
+        "texte": "Recevez et suivez les commandes qui arrivent sur WhatsApp."
+      },
+      {
+        "emoji": "🤖",
+        "titre": "Assistant intelligent",
+        "texte": "Un assistant pour résumer votre activité et vous faire gagner du temps."
+      }
     ]
   },
   "galerie": [
-      {
-          "titre": "PC Confiance",
-          "cat": "Boutiques",
-          "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
-          "emoji": "💻",
-          "lien": "https://siminkotech.github.io/pc-excellent-/",
-          "bientot": false
-      },
-      {
-          "titre": "Alika – Maison de thé",
-          "cat": "Boutiques",
-          "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
-          "emoji": "🍵",
-          "lien": "https://siminkotech.github.io/projet-alvine/",
-          "bientot": false
-      },
-      {
-          "titre": "Santévia",
-          "cat": "Sites",
-          "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
-          "emoji": "🏥",
-          "lien": "https://siminkotech.github.io/sant-via-Assistance/",
-          "bientot": false
-      }
+    {
+      "titre": "PC Confiance",
+      "cat": "Boutiques",
+      "texte": "Site vitrine professionnel",
+      "emoji": "💻",
+      "lien": "https://siminkotech.github.io/pc-excellent-/",
+      "bientot": false,
+      "image": "real-pc.webp"
+    },
+    {
+      "titre": "Alika – Maison de thé",
+      "cat": "Boutiques",
+      "texte": "Boutique en ligne élégante",
+      "emoji": "🍵",
+      "lien": "https://siminkotech.github.io/projet-alvine/",
+      "bientot": false,
+      "image": "real-alika.webp"
+    },
+    {
+      "titre": "Santévia",
+      "cat": "Sites",
+      "texte": "Solution santé innovante",
+      "emoji": "🏥",
+      "lien": "https://siminkotech.github.io/sant-via-Assistance/",
+      "bientot": false,
+      "image": "real-santevia.webp"
+    }
   ],
   "blog": [
     {
@@ -164,5 +196,12 @@ window.CONTENT = {
       "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
       "texte": "Quand quelqu’un cherche « restaurant près de moi » ou « couturier dans ma ville », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."
     }
-  ]
+  ],
+  "social": {
+    "facebook": "",
+    "x": "",
+    "linkedin": "",
+    "youtube": "",
+    "instagram": ""
+  }
 };
