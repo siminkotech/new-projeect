@@ -38,7 +38,7 @@ mark('E', eqHtml);
 mark('EN', eqNav);
 if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
-mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + esc(g.emoji || '🌐') + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
+mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
 mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="blog/' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
 mark('APP', (C.application.points || []).map((p) => '<article class="card"><div class="ico">' + esc(p.emoji) + '</div><h3>' + esc(p.titre) + '</h3><p>' + esc(p.texte) + '</p></article>').join(''));
 // textes éditables (data-t) et liens WhatsApp visibles sans JavaScript
@@ -58,18 +58,18 @@ const page = (p) => { const url = U('blog/' + p.slug + '.html'), paras = String(
 <title>${esc(p.titre)} | Siminkotech</title>
 <meta name="description" content="${esc(p.resume)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0A2E73">
+<meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(p.titre)}"><meta property="og:description" content="${esc(p.resume)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${ld}</script>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="../"><img src="../logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
+<header><div class="wrap"><a class="brand" href="../"><img src="../logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
 <main><article class="art">
 <a class="back" href="../#blog">← Tous les articles</a>
 <h1>${esc(p.titre)}</h1><small>${day(p.date)}</small>
