@@ -3,8 +3,8 @@
  "short_name": "Siminkotech",
  "start_url": "./",
  "display": "browser",
- "theme_color": "#0B1220",
- "background_color": "#0B1220",
+ "theme_color": "#0A2E73",
+ "background_color": "#F1F5FA",
  "icons": [
   {
    "src": "icon-192.png",
