@@ -1,7 +1,7 @@
 'use strict';
 // Siminkotech : vérifie les liens, ancres, images, alt, titres/descriptions et le sitemap. Usage : node verifier.js
 const fs = require('fs'), path = require('path');
-const files = ['index.html'].concat(fs.readdirSync('.').filter((f) => /\.html$/.test(f) && f !== 'index.html' && f !== 'admin.html'), fs.existsSync('blog') ? fs.readdirSync('blog').map((f) => 'blog/' + f) : []);
+const files = ['index.html'].concat(fs.readdirSync('.').filter((f) => /\.html$/.test(f) && f !== 'index.html'), []);
 const probs = [], miss = new Set(); let links = 0;
 const ids = (h) => new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const f of files) {
@@ -15,7 +15,7 @@ for (const f of files) {
     const u = m[1]; if (!u || /^(https?:|mailto:|tel:|data:|javascript:)/.test(u)) continue; links++;
     if (u[0] === '#') { if (u.length > 1 && !mine.has(u.slice(1))) probs.push(f + ' : ancre introuvable ' + u); continue; }
     const [p, a] = u.split('#'), t = path.normalize(path.join(dir, p || '.'));
-    let real = fs.existsSync(t) && fs.statSync(t).isDirectory() ? path.join(t, 'index.html') : t; if (!fs.existsSync(real) && fs.existsSync(real + '.html')) real += '.html';
+    const real = fs.existsSync(t) && fs.statSync(t).isDirectory() ? path.join(t, 'index.html') : t;
     if (!fs.existsSync(real)) { (/\.(png|jpe?g|webp|svg|ico)$/i.test(p) ? miss : { add: (x) => probs.push(f + ' : lien cassé ' + u) }).add(p); continue; }
     if (a && /\.html$/.test(real) && !ids(fs.readFileSync(real, 'utf8')).has(a)) probs.push(f + ' : ancre introuvable ' + u);
   }

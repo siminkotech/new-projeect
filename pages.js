@@ -17,12 +17,12 @@ module.exports = function (X) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U(file)}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="312" height="161"></a><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
-<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#application">Application</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#contact">Contact</a></nav>
+<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
+<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#contact">Contact</a></nav>
 <main><article class="art">
 ${inner}
 </article></main>

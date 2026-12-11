@@ -5,19 +5,17 @@ window.CONTENT = {
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
-    "hero.titre": "Votre vision. ",
-    "hero.marque": "Notre technologie.",
-    "hero.sous": "Création de site web, de boutique en ligne et d’application de gestion pour développer votre activité et booster votre présence en ligne.",
+    "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
+    "hero.titre": "Transformez votre activité avec ",
+    "hero.marque": "le digital",
+    "hero.sous": "Sites web, boutiques en ligne, applications et marketing digital… Nous vous accompagnons de A à Z pour réussir sur internet.",
     "services.titre": "Des solutions digitales complètes",
-    "apropos.texte": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
+    "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
     "realisations.cta": "Vous avez une activité à présenter ou des produits à vendre ? Parlons-en : le devis est gratuit.",
     "tarifs.titre": "Nos tarifs",
     "tarifs.sous": "Prix de départ en dollars US (USD), ajustés selon votre projet. Le prix final et le mode de paiement sont convenus avec vous sur WhatsApp, selon ce qui vous est possible.",
-    "application.tag": "Bientôt disponible",
-    "application.titre": "Siminko-Tech : l’application pour gérer votre commerce",
-    "application.sous": "Clients, produits, stock, commandes, factures et paiements dans une seule application, sur téléphone comme sur ordinateur.",
     "contact.titre": "Parlons de votre projet",
     "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement."
   },
@@ -26,43 +24,31 @@ window.CONTENT = {
       "nom": "Site vitrine",
       "inclus": "Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an",
       "prix": 100,
-      "unite": "USD",
-      "cta": "Créer votre site →"
+      "unite": "USD"
     },
     {
       "nom": "Boutique en ligne",
       "inclus": "Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an",
       "prix": 200,
-      "unite": "USD",
-      "cta": "Lancer votre boutique →"
+      "unite": "USD"
     },
     {
       "nom": "Gestion des réseaux sociaux",
       "inclus": "Publications, réponses aux messages, calendrier éditorial",
       "prix": 80,
-      "unite": "USD / mois",
-      "cta": "Booster votre présence →"
+      "unite": "USD / mois"
     },
     {
       "nom": "Publicité Facebook & Instagram",
       "inclus": "Création et suivi des campagnes (budget publicitaire en plus)",
       "prix": 50,
-      "unite": "USD / mois",
-      "cta": "Accroître vos ventes →"
+      "unite": "USD / mois"
     },
     {
       "nom": "Création graphique",
       "inclus": "Logo, affiche, flyer, carte de visite ou bannière",
       "prix": 25,
-      "unite": "USD",
-      "cta": "Commander →"
-    },
-    {
-      "nom": "Maintenance et support",
-      "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
-      "prix": 15,
-      "unite": "USD / mois",
-      "cta": "Assurer votre site →"
+      "unite": "USD"
     },
     {
       "nom": "Application web de gestion sur mesure",
@@ -70,6 +56,12 @@ window.CONTENT = {
       "prix": 0,
       "unite": "USD",
       "surDevis": true
+    },
+    {
+      "nom": "Maintenance et support",
+      "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
+      "prix": 15,
+      "unite": "USD / mois"
     }
   ],
   "options": [
@@ -86,72 +78,31 @@ window.CONTENT = {
       "prix": 15
     }
   ],
-  "application": {
-    "url": "",
-    "ctaAttente": "En savoir plus →",
-    "ctaLien": "Installer l’application",
-    "tagDispo": "Disponible maintenant",
-    "points": [
-      {
-        "emoji": "👥",
-        "titre": "Clients et ventes",
-        "texte": "Suivez vos clients, leurs commandes et leurs paiements au même endroit."
-      },
-      {
-        "emoji": "📦",
-        "titre": "Produits et stock",
-        "texte": "Gérez votre catalogue et vos quantités sans tableur."
-      },
-      {
-        "emoji": "🧾",
-        "titre": "Commandes et factures",
-        "texte": "Suivez chaque commande de la demande à la livraison et éditez vos factures."
-      },
-      {
-        "emoji": "💳",
-        "titre": "Paiements",
-        "texte": "Encaissez par Mobile Money ou par carte bancaire."
-      },
-      {
-        "emoji": "💬",
-        "titre": "WhatsApp",
-        "texte": "Recevez et suivez les commandes qui arrivent sur WhatsApp."
-      },
-      {
-        "emoji": "🤖",
-        "titre": "Assistant intelligent",
-        "texte": "Un assistant pour résumer votre activité et vous faire gagner du temps."
-      }
-    ]
-  },
   "galerie": [
-    {
-      "titre": "PC Confiance",
-      "cat": "Boutiques",
-      "texte": "Site vitrine professionnel",
-      "emoji": "💻",
-      "lien": "https://siminkotech.github.io/pc-excellent-/",
-      "bientot": false,
-      "image": "real-pc.webp"
-    },
-    {
-      "titre": "Alika – Maison de thé",
-      "cat": "Boutiques",
-      "texte": "Boutique en ligne élégante",
-      "emoji": "🍵",
-      "lien": "https://siminkotech.github.io/projet-alvine/",
-      "bientot": false,
-      "image": "real-alika.webp"
-    },
-    {
-      "titre": "Santévia",
-      "cat": "Sites",
-      "texte": "Solution santé innovante",
-      "emoji": "🏥",
-      "lien": "https://siminkotech.github.io/sant-via-Assistance/",
-      "bientot": false,
-      "image": "real-santevia.webp"
-    }
+      {
+          "titre": "PC Confiance",
+          "cat": "Boutiques",
+          "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
+          "emoji": "💻",
+          "lien": "https://siminkotech.github.io/pc-excellent-/",
+          "bientot": false
+      },
+      {
+          "titre": "Alika – Maison de thé",
+          "cat": "Boutiques",
+          "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
+          "emoji": "🍵",
+          "lien": "https://siminkotech.github.io/projet-alvine/",
+          "bientot": false
+      },
+      {
+          "titre": "Santévia",
+          "cat": "Sites",
+          "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
+          "emoji": "🏥",
+          "lien": "https://siminkotech.github.io/sant-via-Assistance/",
+          "bientot": false
+      }
   ],
   "blog": [
     {
@@ -196,12 +147,5 @@ window.CONTENT = {
       "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
       "texte": "Quand quelqu’un cherche « restaurant près de moi » ou « couturier dans ma ville », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."
     }
-  ],
-  "social": {
-    "facebook": "",
-    "x": "",
-    "linkedin": "",
-    "youtube": "",
-    "instagram": ""
-  }
+  ]
 };

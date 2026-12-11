@@ -1,0 +1,215 @@
+// Numéro WhatsApp au format international, sans + ni espaces
+var C = CONTENT, NUMERO = String(C.numero||"").replace(/\D/g,"");
+// Sécurité : seuls les liens http(s) sont acceptés
+function sur(u){return /^https:\/\//i.test(u||"")||/^http:\/\//i.test(u||"")?u:"";}
+function surImg(u){u=u||"";return /^data:image\/(webp|jpeg|png);base64,/i.test(u)||/^(?!\w+:|\/\/)[\w\-\/.]+$/.test(u)||/^https:\/\//i.test(u)?u:"";}
+function lien(t){ return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(t); }
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+document.querySelectorAll("[data-t]").forEach(function(n){var v=C.textes[n.getAttribute("data-t")];if(v!=null)n.textContent=v;});
+var mois=function(u){return /mois/.test(u||"");};
+var fmt=function(n){return n.toLocaleString("fr-FR");};
+
+// Email principal (content.js), sinon celui écrit dans la page
+(function(){
+  var m = String(C.email||"").trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return;
+  var a = document.getElementById("mailLink");
+  if(a){ a.href = "mailto:" + m; a.textContent = m; }
+  document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(x){ x.href = "mailto:" + m; });
+})();
+
+// Données structurées : offres (SEO)
+(function(){var d=document.createElement("script");d.type="application/ld+json";
+d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":"https://new-projeect.santeviatunis216.workers.dev/#entreprise"},"areaServed":"Worldwide","offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":"https://new-projeect.santeviatunis216.workers.dev/#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":"https://new-projeect.santeviatunis216.workers.dev/#tarifs"}}};})});
+document.head.appendChild(d);})();
+
+// Tableau des tarifs
+var SVC={"Publicité Facebook & Instagram":"Publicité Facebook et Instagram","Maintenance et support":"Maintenance","Site vitrine":"Création de site vitrine"};
+document.getElementById("tbody").textContent="";
+C.tarifs.forEach(function(t){var tr=el("tr"),a=el("td");a.appendChild(el("b",null,t.nom));tr.appendChild(a);tr.appendChild(el("td",null,t.inclus));var px=el("td","px");px.appendChild(el("span",null,t.surDevis?"Sur devis":"À partir de "+fmt(t.prix)+" "+t.unite));var rc=el("a","rowcta","Demander un devis");rc.href="#contact";rc.setAttribute("data-s",SVC[t.nom]||t.nom);px.appendChild(rc);tr.appendChild(px);document.getElementById("tbody").appendChild(tr);});
+
+// Calculateur de devis
+function cases(liste,g,box){liste.forEach(function(it,i){var l=el("label","ck"),c=document.createElement("input");c.type="checkbox";c.dataset.g=g;c.dataset.i=i;l.appendChild(c);l.appendChild(el("span",null,it.nom));l.appendChild(el("em",null,it.surDevis?"Sur devis":fmt(it.prix)+" "+(it.unite||"USD")));document.getElementById(box).appendChild(l);c.addEventListener("change",calc);});}
+cases(C.tarifs,"s","dvS");cases(C.options,"o","dvO");
+function calc(){
+  var u=0,m=0,lg=[];
+  document.querySelectorAll("#devis input:checked").forEach(function(c){
+    var it=(c.dataset.g==="s"?C.tarifs:C.options)[c.dataset.i];
+    if(!it.surDevis){if(mois(it.unite))m+=it.prix;else u+=it.prix;}
+    lg.push("- "+it.nom+" : "+(it.surDevis?"sur devis":fmt(it.prix)+" "+(it.unite||"USD")));
+  });
+  document.getElementById("rU").textContent=fmt(u)+" USD";
+  document.getElementById("rM").textContent=m?"+ "+fmt(m)+" USD par mois":"";
+  var b=document.getElementById("rB");
+  if(!lg.length){b.setAttribute("aria-disabled","true");b.href="#devis";return;}
+  b.removeAttribute("aria-disabled");
+  b.href=lien("Bonjour, voici mon estimation de devis :\n"+lg.join("\n")+"\nTotal : "+fmt(u)+" USD"+(m?" + "+fmt(m)+" USD par mois":"")+"\nJe voudrais en discuter.");
+}
+calc();
+
+// Galerie filtrable
+var cats=["Tous"];C.galerie.forEach(function(g){if(cats.indexOf(g.cat)<0)cats.push(g.cat);});
+function galerie(cat){
+  var box=document.getElementById("gal");box.textContent="";
+  C.galerie.filter(function(g){return cat==="Tous"||g.cat===cat;}).forEach(function(g){
+    var it=el("div","item"+(g.bientot?" soon":"")),tx=el("div","txt");
+    var pic=el("div","pic"),src=surImg(g.image);
+    if(src){var im=document.createElement("img");im.src=src;im.alt=g.titre||"Réalisation Siminkotech";im.loading="lazy";im.decoding="async";pic.appendChild(im);}else pic.textContent=g.emoji||"🌐";
+    it.appendChild(pic);tx.appendChild(el("h3",null,g.titre));tx.appendChild(el("p",null,g.texte));
+    if(sur(g.lien)){var a=el("a",null,"Voir le projet");a.href=sur(g.lien);a.target="_blank";a.rel="noopener noreferrer";tx.appendChild(a);}
+    else{var a2=el("a",null,"Me contacter");a2.href="#contact";tx.appendChild(a2);}
+    it.appendChild(tx);box.appendChild(it);
+  });
+}
+cats.forEach(function(c,i){var b=el("button",null,c);b.type="button";b.setAttribute("aria-pressed",i===0);b.addEventListener("click",function(){document.querySelectorAll("#chips button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});galerie(c);});document.getElementById("chips").appendChild(b);});
+galerie("Tous");
+
+// Blog (les articles vides sont ignorés)
+var dlg=document.getElementById("dlg");
+document.getElementById("posts").textContent="";
+C.blog.filter(function(p){return p.titre&&p.titre.trim();}).forEach(function(p){
+  var a=el("article","post");a.appendChild(el("small",null,new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})));
+  a.appendChild(el("h3",null,p.titre));a.appendChild(el("p",null,p.resume));
+  var b;
+  if(p.slug){b=el("a",null,"Lire l’article");b.href=p.slug;}
+  else{b=el("button",null,"Lire l’article");b.type="button";
+  b.addEventListener("click",function(){document.getElementById("dT").textContent=p.titre;document.getElementById("dD").textContent=a.firstChild.textContent;document.getElementById("dP").textContent=p.texte;dlg.showModal();});}
+  a.appendChild(b);document.getElementById("posts").appendChild(a);
+});
+document.getElementById("dX").addEventListener("click",function(){dlg.close();});
+
+// Assistant
+var bb=document.getElementById("botbtn"),bot=document.getElementById("bot"),bl=document.getElementById("botlog"),bq=document.getElementById("botq");
+function dire(t,moi){bl.appendChild(el("div","m "+(moi?"me":"bt"),t));bl.scrollTop=bl.scrollHeight;}
+var QR=[
+  ["Vos services",function(){return "Nous proposons : "+C.tarifs.map(function(t){return t.nom;}).join(", ")+".";}],
+  ["Les prix",function(){return "Nos prix de départ : "+C.tarifs.map(function(t){return t.nom+" "+fmt(t.prix)+" "+t.unite;}).join(" ; ")+". Utilisez le calculateur de devis pour une estimation.";}],
+  ["Délai",function(){return "Votre site est prêt en 5 jours maximum après la validation de votre projet.";}],
+  ["Hébergement",function(){return "L’hébergement est gratuit pendant 1 an. Le nom de domaine est proposé en option.";}]
+];
+QR.forEach(function(q){var b=el("button",null,q[0]);b.type="button";b.addEventListener("click",function(){dire(q[0],true);setTimeout(function(){dire(q[1]());},250);});bq.appendChild(b);});
+var w=el("a",null,"Parler sur WhatsApp");w.href=lien("Bonjour, j’ai une question sur vos services.");w.target="_blank";w.rel="noopener";bq.appendChild(w);
+bb.addEventListener("click",function(){
+  var o=bot.hidden;bot.hidden=!o;bb.setAttribute("aria-expanded",o);
+  if(o&&!bl.childNodes.length)dire("Bonjour ! Je peux répondre à vos questions sur nos services, nos prix et nos délais. Pour une demande précise, écrivez-nous sur WhatsApp.");
+});
+
+// Boutons WhatsApp
+document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = lien(a.getAttribute("data-wa")); });
+document.getElementById("an").textContent = new Date().getFullYear();
+
+// Menu mobile animé
+var burger = document.getElementById("burger"), menu = document.getElementById("menu");
+function setMenu(o){ menu.classList.toggle("open", o); burger.setAttribute("aria-expanded", o); burger.setAttribute("aria-label", o ? "Fermer le menu" : "Ouvrir le menu"); }
+burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+menu.addEventListener("click", function(e){ if(e.target.tagName === "A") setMenu(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false); });
+document.addEventListener("click", function(e){ if(!menu.contains(e.target) && !burger.contains(e.target)) setMenu(false); });
+
+// "Demander un devis" présélectionne le service
+document.querySelectorAll("[data-s]").forEach(function(a){
+  a.addEventListener("click", function(){ document.getElementById("svc").value = a.getAttribute("data-s"); });
+});
+
+// Lien actif du menu selon la section visible
+var liens = document.querySelectorAll("nav a");
+function actif(){
+  var y = window.scrollY + 120, cur = liens[0];
+  liens.forEach(function(a){ var t = document.querySelector(a.getAttribute("href")); if(t && t.offsetTop <= y) cur = a; });
+  liens.forEach(function(a){ a.classList.toggle("act", a === cur); });
+}
+var hd = document.querySelector("header");
+function ombre(){ hd.classList.toggle("sc", window.scrollY > 8); }
+window.addEventListener("scroll", function(){ actif(); ombre(); }, {passive:true}); actif(); ombre();
+
+// Apparition progressive au défilement (désactivée si l’appareil demande moins d’animations)
+var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".card,.work .item,.post,.member,.tw,.dv,.steps li,.faq details,.group,.band .wrap").forEach(function(n){
+  if(!n.classList.contains("rv") && !(n.parentElement && n.parentElement.closest(".rv"))) n.classList.add("rv");
+});
+document.querySelectorAll(".cards,.work,.posts,.team,.steps").forEach(function(g){ var i = 0; [].forEach.call(g.children, function(c){ c.style.setProperty("--d", (Math.min(i++, 5) * 0.08) + "s"); }); });
+var rv = document.querySelectorAll(".rv");
+function fini(n){ setTimeout(function(){ n.classList.remove("rv", "on"); n.style.removeProperty("--d"); }, 1000); }
+if(calme || !("IntersectionObserver" in window)){ rv.forEach(function(n){ n.classList.add("on"); fini(n); }); }
+else {
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); fini(e.target); io.unobserve(e.target); } });
+  }, {threshold: .12});
+  rv.forEach(function(n){ io.observe(n); });
+}
+
+// FAQ animée (le comportement natif reste actif sans JavaScript)
+document.querySelectorAll(".faq details").forEach(function(d){
+  var s = d.querySelector("summary"), an = null;
+  s.addEventListener("click", function(e){
+    if(calme || !d.animate) return;
+    e.preventDefault();
+    if(an) an.cancel();
+    var h0 = d.offsetHeight;
+    d.style.overflow = "hidden";
+    if(d.open){
+      an = d.animate({height: [h0 + "px", (s.offsetHeight + 2) + "px"]}, {duration: 300, easing: "ease"});
+      an.onfinish = function(){ d.open = false; d.style.overflow = ""; an = null; };
+    } else {
+      d.open = true;
+      an = d.animate({height: [h0 + "px", d.offsetHeight + "px"]}, {duration: 300, easing: "ease"});
+      an.onfinish = function(){ d.style.overflow = ""; an = null; };
+    }
+  });
+});
+
+// Formulaire avec validation, envoi vers WhatsApp
+var t0=Date.now(),tsId=null;
+// Cloudflare Turnstile : activé seulement si content.js contient formEndpoint et turnstileSiteKey
+if(sur(C.formEndpoint)&&C.turnstileSiteKey){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(s);}
+document.getElementById("form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nom = document.getElementById("nom"), tel = document.getElementById("tel"), err = document.getElementById("err");
+  [nom, tel].forEach(function(c){ c.classList.remove("bad"); });
+  var chiffres = tel.value.replace(/\D/g, "");
+  if(!nom.value.trim()){ nom.classList.add("bad"); err.textContent = "Indiquez votre nom."; nom.focus(); return; }
+  if(chiffres.length < 8){ tel.classList.add("bad"); err.textContent = "Indiquez un numéro de téléphone valide (8 chiffres minimum)."; tel.focus(); return; }
+  err.textContent = "";
+  var v = function(id){ return document.getElementById(id).value.trim(); };
+  var t = "Bonjour, je m’appelle " + v("nom") + ".\nService souhaité : " + v("svc") + ".\nMon téléphone : " + v("tel") + ".";
+  if(v("ent")) t += "\nEntreprise : " + v("ent") + ".";
+  if(v("mail")) t += "\nEmail : " + v("mail") + ".";
+  if(v("bud")) t += "\nBudget : " + v("bud") + ".";
+  if(v("msg")) t += "\nMessage : " + v("msg");
+  // Anti-spam : champ piège, délai minimal, une demande toutes les 30 s
+  if(document.getElementById("site").value) return;
+  if(Date.now()-t0<3000){ err.textContent = "Un instant, puis réessayez."; return; }
+  try{ var last = +sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent = "Votre message vient d’être envoyé. Patientez quelques secondes."; return; } sessionStorage.setItem("sk_last", Date.now()); }catch(x){}
+  if(!sur(C.formEndpoint)||!C.turnstileSiteKey){ window.open(lien(t), "_blank", "noopener"); return; }
+  var tok = tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
+  if(C.turnstileSiteKey && !tok){ err.textContent = "Validez la vérification anti-robot, puis renvoyez."; return; }
+  err.textContent = "Envoi en cours…";
+  var btn = document.querySelector("#form button[type=submit]"); if(btn) btn.disabled = true;
+  var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 12000);
+  var rearm = function(){ clearTimeout(to); if(btn) btn.disabled = false; if(window.turnstile&&tsId!==null) try{ window.turnstile.reset(tsId); }catch(x){} };
+  var whatsapp = function(){ err.textContent = "L’envoi direct a échoué : ouverture de WhatsApp."; window.open(lien(t), "_blank", "noopener"); };
+  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:v("mail"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
+    .then(function(x){
+      rearm();
+      if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
+      // Erreur de saisie ou anti-robot : on l'explique ; panne du service : repli WhatsApp
+      if(x.s===400||x.s===403){ err.textContent = (x.d.error ? x.d.error + ". " : "") + (x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
+      whatsapp();
+    })
+    .catch(function(){ rearm(); whatsapp(); });
+});
+
+(function(){
+  var t=document.getElementById("toast"),h;
+  function hide(){if(!t)return;t.classList.remove("show");clearTimeout(h);setTimeout(function(){t.hidden=true},300)}
+  function show(){if(!t)return;t.hidden=false;void t.offsetWidth;t.classList.add("show");clearTimeout(h);h=setTimeout(hide,5000)}
+  document.querySelectorAll("[data-soon]").forEach(function(b){b.addEventListener("click",show)});
+  if(t){t.querySelector(".to-x").addEventListener("click",hide);document.addEventListener("keydown",function(e){if(e.key==="Escape")hide()})}
+  var box=document.querySelector(".ap-video");
+  if(box){var v=box.querySelector("video"),pb=box.querySelector(".ap-play");
+    pb.addEventListener("click",function(){v.play()});
+    v.addEventListener("play",function(){box.classList.add("on")});
+    v.addEventListener("ended",function(){box.classList.remove("on");v.load()});}
+})();

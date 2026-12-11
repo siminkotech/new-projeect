@@ -1,4 +1,4 @@
-// Tests du Worker sans réseau : « node worker/test.mjs »
+// Tests du Worker sans réseau : « node test.mjs »
 import w from './contact-worker.js'; import assert from 'node:assert';
 const O1 = 'https://siminkotech.pages.dev', O2 = 'https://siminkotech.github.io';
 const env = { ALLOWED_ORIGIN: O1 + ', ' + O2 + '/', TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_TO: 'd@e.f' };

@@ -1,4 +1,4 @@
-# Appliqué par Cloudflare (Workers Static Assets / Pages). GitHub Pages l'ignore.
+# Appliqué par Cloudflare Pages (GitHub Pages l'ignore).
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -6,7 +6,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://*.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; upgrade-insecure-requests; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
 
 # Les fichiers n'ont pas d'empreinte dans leur nom : durées modérées pour que vos modifications apparaissent vite.
 /*.webp
@@ -19,8 +19,12 @@
   Cache-Control: public, max-age=604800
 /*.svg
   Cache-Control: public, max-age=604800
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
+/*.mp4
+  Cache-Control: public, max-age=2592000
+/site.js
+  Cache-Control: public, max-age=3600
+/js-flag.js
+  Cache-Control: public, max-age=3600
 /style.css
   Cache-Control: public, max-age=3600
 /content.js
