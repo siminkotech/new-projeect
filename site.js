@@ -162,7 +162,7 @@ document.querySelectorAll(".faq details").forEach(function(d){
 // Formulaire avec validation, envoi vers WhatsApp
 var t0=Date.now(),tsId=null;
 // Cloudflare Turnstile : activé seulement si content.js contient formEndpoint et turnstileSiteKey
-if(sur(C.formEndpoint)&&C.turnstileSiteKey){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(s);}
+if(false){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(s);}
 document.getElementById("form").addEventListener("submit", function(e){
   e.preventDefault();
   var nom = document.getElementById("nom"), tel = document.getElementById("tel"), err = document.getElementById("err");
@@ -174,14 +174,14 @@ document.getElementById("form").addEventListener("submit", function(e){
   var v = function(id){ return document.getElementById(id).value.trim(); };
   var t = "Bonjour, je m’appelle " + v("nom") + ".\nService souhaité : " + v("svc") + ".\nMon téléphone : " + v("tel") + ".";
   if(v("ent")) t += "\nEntreprise : " + v("ent") + ".";
-  if(v("mail")) t += "\nEmail : " + v("mail") + ".";
+  if("") t += "\nEmail : " + "" + ".";
   if(v("bud")) t += "\nBudget : " + v("bud") + ".";
   if(v("msg")) t += "\nMessage : " + v("msg");
   // Anti-spam : champ piège, délai minimal, une demande toutes les 30 s
   if(document.getElementById("site").value) return;
   if(Date.now()-t0<3000){ err.textContent = "Un instant, puis réessayez."; return; }
   try{ var last = +sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent = "Votre message vient d’être envoyé. Patientez quelques secondes."; return; } sessionStorage.setItem("sk_last", Date.now()); }catch(x){}
-  if(!sur(C.formEndpoint)||!C.turnstileSiteKey){ window.open(lien(t), "_blank", "noopener"); return; }
+  if(true){ window.open(lien(t), "_blank", "noopener"); return; }
   var tok = tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
   if(C.turnstileSiteKey && !tok){ err.textContent = "Validez la vérification anti-robot, puis renvoyez."; return; }
   err.textContent = "Envoi en cours…";
@@ -189,7 +189,7 @@ document.getElementById("form").addEventListener("submit", function(e){
   var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 12000);
   var rearm = function(){ clearTimeout(to); if(btn) btn.disabled = false; if(window.turnstile&&tsId!==null) try{ window.turnstile.reset(tsId); }catch(x){} };
   var whatsapp = function(){ err.textContent = "L’envoi direct a échoué : ouverture de WhatsApp."; window.open(lien(t), "_blank", "noopener"); };
-  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:v("mail"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
+  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:"",svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
     .then(function(x){
       rearm();

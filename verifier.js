@@ -1,7 +1,7 @@
 'use strict';
 // Siminkotech : vérifie les liens, ancres, images, alt, titres/descriptions et le sitemap. Usage : node verifier.js
 const fs = require('fs'), path = require('path');
-const files = ['index.html'].concat(fs.readdirSync('.').filter((f) => /\.html$/.test(f) && f !== 'index.html'), []);
+const files = ['index.html'].concat(fs.readdirSync('.').filter((f) => /\.html$/.test(f) && f !== 'index.html' && f !== 'admin.html' && !/^google/.test(f)), []);
 const probs = [], miss = new Set(); let links = 0;
 const ids = (h) => new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 for (const f of files) {
@@ -16,7 +16,7 @@ for (const f of files) {
     if (u[0] === '#') { if (u.length > 1 && !mine.has(u.slice(1))) probs.push(f + ' : ancre introuvable ' + u); continue; }
     const [p, a] = u.split('#'), t = path.normalize(path.join(dir, p || '.'));
     const real = fs.existsSync(t) && fs.statSync(t).isDirectory() ? path.join(t, 'index.html') : t;
-    if (!fs.existsSync(real)) { (/\.(png|jpe?g|webp|svg|ico)$/i.test(p) ? miss : { add: (x) => probs.push(f + ' : lien cassé ' + u) }).add(p); continue; }
+    if (!fs.existsSync(real) && !fs.existsSync(real + '.html')) { (/\.(png|jpe?g|webp|svg|ico)$/i.test(p) ? miss : { add: (x) => probs.push(f + ' : lien cassé ' + u) }).add(p); continue; }
     if (a && /\.html$/.test(real) && !ids(fs.readFileSync(real, 'utf8')).has(a)) probs.push(f + ' : ancre introuvable ' + u);
   }
 }

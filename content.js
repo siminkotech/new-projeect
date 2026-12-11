@@ -1,14 +1,14 @@
 /* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
 window.CONTENT = {
   "numero": "21651555603",
-  "email": "santeviatunis216@gmail.com",
+  "email": "",
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
     "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
     "hero.titre": "Transformez votre activité avec ",
     "hero.marque": "le digital",
-    "hero.sous": "Sites web, boutiques en ligne, applications et marketing digital… Nous vous accompagnons de A à Z pour réussir sur internet.",
+    "hero.sous": "Des solutions digitales innovantes pour développer votre activité et booster votre présence en ligne.",
     "services.titre": "Des solutions digitales complètes",
     "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
@@ -83,7 +83,7 @@ window.CONTENT = {
           "titre": "PC Confiance",
           "cat": "Boutiques",
           "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
-          "emoji": "💻",
+          "emoji": "💻", "image": "real-pc.webp",
           "lien": "https://siminkotech.github.io/pc-excellent-/",
           "bientot": false
       },
@@ -91,7 +91,7 @@ window.CONTENT = {
           "titre": "Alika – Maison de thé",
           "cat": "Boutiques",
           "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
-          "emoji": "🍵",
+          "emoji": "🍵", "image": "real-alika.webp",
           "lien": "https://siminkotech.github.io/projet-alvine/",
           "bientot": false
       },
@@ -99,7 +99,7 @@ window.CONTENT = {
           "titre": "Santévia",
           "cat": "Sites",
           "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
-          "emoji": "🏥",
+          "emoji": "🏥", "image": "real-santevia.webp",
           "lien": "https://siminkotech.github.io/sant-via-Assistance/",
           "bientot": false
       }

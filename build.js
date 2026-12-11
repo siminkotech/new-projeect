@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm');
 // Adresse publique du site : SITE_URL (ex. https://siminkotech.pages.dev) ; sinon l'adresse GitHub Pages historique.
 if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajoutez la variable SITE_URL dans Cloudflare Pages (Settings > Variables), ex. https://siminkotech.pages.dev'); process.exit(1); }
 if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
-const BASE = (process.env.SITE_URL || 'https://siminkotech.github.io/new-projeect/').replace(/\/*$/, '/');
+const BASE = (process.env.SITE_URL || 'https://new-projeect.santeviatunis216.workers.dev/').replace(/\/*$/, '/');
 const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
 const U = (f) => BASE + (GH ? f : f.replace(/\.html$/, '')); // Cloudflare Pages retire « .html » : l'adresse canonique est celle sans extension
 const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
@@ -18,6 +18,9 @@ let h = fs.readFileSync('index.html', 'utf8');
 { const prev = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; if (prev && prev !== BASE) h = h.split(prev).join(BASE); } // canonical, og:url, og:image, JSON-LD suivent SITE_URL
 const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
 const SVC = { 'Publicité Facebook & Instagram': 'Publicité Facebook et Instagram', 'Maintenance et support': 'Maintenance', 'Site vitrine': 'Création de site vitrine' };
+const IC = [...h.matchAll(/<a class="mt"[^>]*>(<svg[\s\S]*?<\/svg>)/g)].map((m) => m[1]);
+const K = [['Site Vitrine','Créer votre site'],['Boutique en Ligne','Lancer votre boutique'],['Réseaux Sociaux','Booster votre présence'],['Publicité Digitale','Accroître vos ventes'],['Création Graphique','Commander'],['Maintenance','Assurer votre site']];
+mark('K', C.tarifs.filter((t) => !t.surDevis).map((t, i) => '<article>' + (IC[i] || '') + '<h3>' + esc((K[i] || [t.nom])[0]) + '</h3><small>À partir de</small><p><b>' + fmt(t.prix) + '</b> ' + esc(t.unite.replace(' / ', '/')) + '</p><a href="#contact">' + esc((K[i] || [0, 'Commander'])[1]) + ' →</a></article>').join(''));
 mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">Demander un devis</a></td></tr>').join(''));
 // section équipe : n'apparaît que si au moins un membre a un nom dans content.js > equipe (rien n'est inventé)
 const EQ = C.equipe || {}, okImg = (u) => /^[\w\-\/.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u), eqWarn = [];
