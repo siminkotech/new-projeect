@@ -657,9 +657,28 @@ main .art{margin-bottom:24px}
   .botbtn{bottom:78px}
 }
 
-/* Correctif : la grille des services ne déborde plus (3 colonnes sur ordinateur, mots longs coupés proprement) */
-.mts{grid-template-columns:repeat(3,minmax(0,1fr))}
-.mt{min-width:0;padding:18px 8px}
-.mt b{overflow-wrap:anywhere;hyphens:auto}
-@media(max-width:999px){.mts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:520px){.mts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ===== Correctif Services : aucun débordement, de 320 px à très grand écran ===== */
+#services .svc2{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
+#services .svc2>*{min-width:0}
+#services .mts{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+#services .mt{min-width:0;min-height:112px;padding:16px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .22s var(--ease),box-shadow .22s}
+#services .mt:hover{transform:translateY(-3px)}
+#services .mt svg{flex:none;margin:0 auto 10px}
+#services .mt b{max-width:100%;overflow-wrap:anywhere;hyphens:auto}
+#services .mini{min-width:0}
+#services .mini>div{min-width:0}
+#services .mini h3,#services .mini p,#services .mini li{overflow-wrap:anywhere}
+#services .mini img{min-width:0;height:auto;align-self:stretch}
+@media(max-width:999px){
+  #services .svc2{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  #services .mts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #services .mt{min-height:100px}
+  #services .mini{flex-direction:column}
+  #services .mini img{width:100%;height:220px}
+}
+/* Pages d'articles : textes longs et boutons qui s'adaptent */
+.art,.art h1,.art h2,.art p,.art li{overflow-wrap:anywhere}
+.art .cta .btn{white-space:normal;text-align:center}
+img,video{max-width:100%}
