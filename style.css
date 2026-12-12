@@ -656,3 +656,10 @@ main .art{margin-bottom:24px}
   #devis{padding-bottom:96px}
   .botbtn{bottom:78px}
 }
+
+/* Correctif : la grille des services ne déborde plus (3 colonnes sur ordinateur, mots longs coupés proprement) */
+.mts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt{min-width:0;padding:18px 8px}
+.mt b{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:999px){.mts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.mts{grid-template-columns:repeat(2,minmax(0,1fr))}}
