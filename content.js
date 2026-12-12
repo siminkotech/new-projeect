@@ -76,7 +76,7 @@ window.CONTENT = {
           "titre": "PC Confiance",
           "cat": "Boutiques",
           "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
-          "emoji": "💻", "image": "real-pc-v2.webp",
+          "emoji": "💻", "image": "real-pc-v3.webp",
           "lien": "https://siminkotech.github.io/pc-excellent-/",
           "bientot": false
       },
@@ -84,7 +84,7 @@ window.CONTENT = {
           "titre": "Alika – Maison de thé",
           "cat": "Boutiques",
           "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
-          "emoji": "🍵", "image": "real-alika.webp",
+          "emoji": "🍵", "image": "real-alika-v3.webp",
           "lien": "https://siminkotech.github.io/projet-alvine/",
           "bientot": false
       },
@@ -92,7 +92,7 @@ window.CONTENT = {
           "titre": "Santévia",
           "cat": "Sites",
           "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
-          "emoji": "🏥", "image": "real-santevia-v2.webp",
+          "emoji": "🏥", "image": "real-santevia-v3.webp",
           "lien": "https://siminkotech.github.io/sant-via-Assistance/",
           "bientot": false
       }

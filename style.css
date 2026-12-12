@@ -682,3 +682,7 @@ main .art{margin-bottom:24px}
 .art,.art h1,.art h2,.art p,.art li{overflow-wrap:anywhere}
 .art .cta .btn{white-space:normal;text-align:center}
 img,video{max-width:100%}
+
+/* Réalisations : vraies captures nettes + photo du bloc contact */
+#realisations .item .pic img{object-position:center top}
+.cta2>img,.rg .cta2>img{object-position:60% 25%}
