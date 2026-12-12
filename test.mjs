@@ -2,9 +2,9 @@
 import w from './contact-worker.js'; import assert from 'node:assert';
 const O1 = 'https://siminkotech.pages.dev', O2 = 'https://siminkotech.github.io';
 const env = { ALLOWED_ORIGIN: O1 + ', ' + O2 + '/', TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', MAIL_TO: 'd@e.f' };
-let calls = [], ts = { success: true, hostname: 'siminkotech.pages.dev' }, resend = 200, resendThrows = false;
+let seq = 0, calls = [], ts = { success: true, hostname: 'siminkotech.pages.dev' }, resend = 200, resendThrows = false;
 globalThis.fetch = async (u, o) => { calls.push({ u, o }); if (u.includes('siteverify')) return new Response(JSON.stringify(ts)); if (resendThrows) throw new Error('réseau'); return new Response('{}', { status: resend }); };
-const req = (method, o = {}) => w.fetch(new Request('https://w.test' + (o.path || '/'), { method, headers: Object.assign({ 'Content-Type': 'application/json' }, o.origin === null ? {} : { Origin: o.origin || O1 }, o.headers), body: method === 'POST' ? (typeof o.body === 'string' ? o.body : JSON.stringify(o.body)) : undefined }), o.env || env);
+const req = (method, o = {}) => w.fetch(new Request('https://w.test' + (o.path || '/'), { method, headers: Object.assign({ 'Content-Type': 'application/json', 'CF-Connecting-IP': o.ip || '10.0.0.' + (++seq) }, o.origin === null ? {} : { Origin: o.origin || O1 }, o.headers), body: method === 'POST' ? (typeof o.body === 'string' ? o.body : JSON.stringify(o.body)) : undefined }), o.env || env);
 const good = { nom: 'Sami', tel: '+216 20 000 000', svc: 'Boutique en ligne', msg: 'Bonjour', token: 't', site: '' };
 let n = 0; const ok = (c, m) => { assert.ok(c, m); n++; };
 const j = async (r) => JSON.parse(await r.text());
@@ -48,4 +48,8 @@ r = await req('POST', { body: good, env: Object.assign({}, env, { TURNSTILE_SECR
 resend = 403; r = await req('POST', { body: good }); ok(r.status === 502 && (await j(r)).code === 'email_failed', 'Resend refuse : 502 JSON'); resend = 200;
 resendThrows = true; r = await req('POST', { body: good }); ok(r.status === 502, 'Resend injoignable : 502'); resendThrows = false;
 r = await req('POST', { body: good, env: Object.assign({}, env, { MAIL_FROM: 'Moi <contact@mondomaine.com>' }) }); ok(r.status === 200, 'MAIL_FROM personnalisé (futur domaine) accepté');
+// limite de fréquence : la 6e demande de la même adresse IP est refusée (429), une autre adresse passe
+calls = []; for (let i = 0; i < 5; i++) { r = await req('POST', { body: good, ip: '9.9.9.9' }); ok(r.status === 200, 'demande ' + (i + 1) + '/5 acceptée'); }
+calls = []; r = await req('POST', { body: good, ip: '9.9.9.9' }); ok(r.status === 429 && (await j(r)).code === 'rate_limited' && calls.length === 0, '6e demande de la même IP : 429, aucun appel externe');
+r = await req('POST', { body: good, ip: '8.8.8.8' }); ok(r.status === 200, 'autre IP : acceptée');
 console.log('Worker : ' + n + ' contrôles OK');

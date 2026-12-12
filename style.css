@@ -6,8 +6,8 @@
 :root{
   --night:#0B1220;--deep:#17263D;--cyan:#00C2FF;--ice:#EAF6FC;--white:#fff;--ok:#1ED760;--amber:#F59E0B;--gray:#6B7280;--mist:#F8FAFC;
   --ink:var(--night);--body:var(--deep);--muted:var(--gray);--line:rgba(23,38,61,.12);
-  --fh:Manrope,"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --fb:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --fh:"Plus Jakarta Sans",Arial,sans-serif;
+  --fb:"Plus Jakarta Sans",Arial,sans-serif;
   --ease:cubic-bezier(.22,.61,.36,1);
   --sh:0 14px 34px rgba(11,18,32,.12);
   --glow:0 0 0 1px rgba(0,194,255,.45),0 10px 34px rgba(0,194,255,.2);
@@ -77,7 +77,7 @@ header .btn{white-space:nowrap;padding:11px 20px;font-size:.9rem}
 .dark .btn-line:hover,.btn-white:hover{background:var(--white);color:var(--night);border-color:var(--white)}
 
 /* --- étiquette --- */
-.tag{display:inline-block;background:rgba(0,194,255,.1);color:var(--cyan);border:1px solid rgba(0,194,255,.38);font-weight:600;font-size:.86rem;padding:6px 16px;border-radius:999px;margin-bottom:20px;line-height:1.4}
+.tag{display:inline-block;background:rgba(0,194,255,.1);color:var(--cyan);border:1px solid rgba(0,194,255,.38);font-weight:500;font-size:.86rem;padding:6px 16px;border-radius:999px;margin-bottom:20px;line-height:1.4}
 .tint .tag,.soft .tag{color:var(--deep)}
 
 /* --- hero --- */
@@ -146,7 +146,7 @@ section.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heig
 /* --- pourquoi nous --- */
 .why{background:var(--ice);--muted:#4B5563}
 .why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.why li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 14px;text-align:center;font-weight:600;font-size:.97rem;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.why li{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 14px;text-align:center;font-weight:500;font-size:.97rem;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
 .why li:hover{transform:translateY(-4px);box-shadow:var(--glow);border-color:rgba(0,194,255,.55)}
 .why li span{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 10px;border-radius:14px;background:var(--night);border:1px solid rgba(0,194,255,.5);font-size:1.4rem}
 
@@ -187,7 +187,7 @@ tbody tr:hover{background:var(--mist)}
 /* --- réalisations --- */
 #realisations{background:radial-gradient(ellipse 60% 40% at 15% 0,rgba(0,194,255,.12),transparent 70%),var(--night)}
 .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
-.chips button{border:1.5px solid rgba(0,194,255,.4);background:rgba(23,38,61,.7);border-radius:999px;padding:8px 20px;font:600 .92rem var(--fb);cursor:pointer;color:var(--ice);transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
+.chips button{border:1.5px solid rgba(0,194,255,.4);background:rgba(23,38,61,.7);border-radius:999px;padding:8px 20px;font:500 .92rem var(--fb);cursor:pointer;color:var(--ice);transition:background .2s,color .2s,border-color .2s,transform .2s var(--ease)}
 .chips button:hover{border-color:var(--cyan);transform:translateY(-1px)}
 .chips button[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:var(--night)}
 .work{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -276,7 +276,7 @@ details p{margin:0 0 18px;color:var(--muted)}
 .contact-fig:hover img{transform:scale(1.05)}
 form{background:linear-gradient(170deg,var(--deep),rgba(23,38,61,.7));border:1px solid rgba(0,194,255,.3);border-radius:20px;padding:28px;box-shadow:0 22px 56px rgba(0,0,0,.4);color-scheme:dark}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:var(--ice)}
+label{display:block;font-weight:500;font-size:.9rem;margin:14px 0 6px;color:var(--ice)}
 input,select,textarea{width:100%;font:inherit;color:var(--white);background:var(--night);border:1.5px solid rgba(234,246,252,.25);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
 input::placeholder,textarea::placeholder{color:rgba(234,246,252,.5)}
 option{background:var(--night);color:var(--white)}
@@ -310,7 +310,7 @@ footer .ia{flex-basis:100%;font-size:.84rem;opacity:.85}
 .m.bt{background:var(--deep);color:var(--ice);align-self:flex-start}
 .m.me{background:var(--cyan);color:var(--night);align-self:flex-end;font-weight:500}
 .bq{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--night);border-top:1px solid rgba(0,194,255,.2)}
-.bq button,.bq a{border:1.5px solid rgba(0,194,255,.55);background:transparent;color:var(--ice);border-radius:999px;padding:7px 14px;font:600 .85rem var(--fb);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.bq button,.bq a{border:1.5px solid rgba(0,194,255,.55);background:transparent;color:var(--ice);border-radius:999px;padding:7px 14px;font:500 .85rem var(--fb);cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
 .bq button:hover{background:var(--cyan);color:var(--night)}
 .bq a{background:var(--ok);border-color:var(--ok);color:var(--night)}
 
@@ -439,7 +439,7 @@ footer .wrap>small.ia{grid-column:1/-1;padding-top:0;border:0;margin-top:-18px}
 .hero-txt>p{margin-top:10px}
 .hero .cta .btn svg{flex:none}
 .trust{gap:0;margin-top:38px}
-.trust li{padding:0 24px;border-left:1px solid rgba(0,194,255,.28);font-weight:600;line-height:1.3;max-width:200px}
+.trust li{padding:0 24px;border-left:1px solid rgba(0,194,255,.28);font-weight:500;line-height:1.3;max-width:200px}
 .trust li:first-child{padding-left:0;border-left:0}
 .trust li::before{content:none}
 .trust i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(0,194,255,.6);background:rgba(0,194,255,.1);color:var(--cyan)}
@@ -506,7 +506,7 @@ footer .wrap>small.ia{grid-column:1/-1;padding-top:0;border:0;margin-top:-18px}
 .ap-badge{display:inline-block;background:var(--amber);color:var(--night);font:800 .8rem var(--fb);padding:5px 14px;border-radius:999px;margin-bottom:12px}
 .app-panel h3{font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.05;font-weight:800;color:var(--white)}
 .app-panel h3 small{display:block;font:700 1.05rem var(--fh);margin-bottom:2px;color:var(--ice)}
-.ap-slogan{margin:10px 0 0;font:600 1rem/1.35 var(--fb);color:var(--ice)}
+.ap-slogan{margin:10px 0 0;font:500 1rem/1.35 var(--fb);color:var(--ice)}
 .ap-slogan em{font-style:normal;color:var(--cyan)}
 .ap-phone{position:absolute;right:-4px;top:-8px;width:34%;max-width:150px;height:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.55)) drop-shadow(0 0 22px rgba(0,194,255,.3));transform:rotate(4deg);z-index:1}
 .ap-desc{margin:0;font-size:.95rem;line-height:1.6;color:rgba(234,246,252,.88)}
@@ -638,3 +638,21 @@ footer .fbrand img{background:#fff;border-radius:12px;padding:6px;height:auto;wi
 #tarifs summary::after,#tarifs summary::before{display:none!important}
 #realisations .rl [class*=filter],#realisations .rl .head+div:not(#gal):has(button){display:none!important}
 .rg{position:relative;z-index:3}
+
+/* =====================================================================
+   V9 : police Plus Jakarta Sans partout, WhatsApp flottant sur toutes les pages, accessibilité
+   ===================================================================== */
+input,select,textarea,button{font-family:inherit}
+/* Mot-clé principal du H1 : ligne d'introduction au-dessus du slogan */
+.hero h1 .h1k{display:block;margin:0 0 14px;font-size:clamp(.9rem,1.5vw,1.05rem);font-weight:700;letter-spacing:.02em;line-height:1.35;color:var(--cyan)}
+/* Bouton WhatsApp flottant : zone tactile ≥ 48 px, identique sur toutes les pages */
+.fab{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
+.fab:focus-visible,.botbtn:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+.bot:focus{outline:none}
+/* Marge en bas de page : le bouton flottant ne masque jamais « Envoyer », « Commander » ni les liens du pied de page */
+main .art{margin-bottom:24px}
+@media (max-width:640px){
+  #contact{padding-bottom:96px}
+  #devis{padding-bottom:96px}
+  .botbtn{bottom:78px}
+}

@@ -19,9 +19,9 @@ var fmt=function(n){return n.toLocaleString("fr-FR");};
   document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(x){ x.href = "mailto:" + m; });
 })();
 
-// Données structurées : offres (SEO)
-(function(){var d=document.createElement("script");d.type="application/ld+json";
-d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":"https://new-projeect.santeviatunis216.workers.dev/#entreprise"},"areaServed":"Worldwide","offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":"https://new-projeect.santeviatunis216.workers.dev/#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":"https://new-projeect.santeviatunis216.workers.dev/#tarifs"}}};})});
+// Données structurées : offres (SEO). L'adresse du site vient de la balise canonical de la page.
+(function(){var cn=document.querySelector('link[rel="canonical"]'),SITE=cn?cn.href:location.origin+"/";var d=document.createElement("script");d.type="application/ld+json";
+d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":SITE+"#entreprise"},"areaServed":"Worldwide","offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":SITE+"#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":SITE+"#tarifs"}}};})});
 document.head.appendChild(d);})();
 
 // Tableau des tarifs
@@ -42,8 +42,8 @@ function calc(){
   document.getElementById("rU").textContent=fmt(u)+" USD";
   document.getElementById("rM").textContent=m?"+ "+fmt(m)+" USD par mois":"";
   var b=document.getElementById("rB");
-  if(!lg.length){b.setAttribute("aria-disabled","true");b.href="#devis";return;}
-  b.removeAttribute("aria-disabled");
+  if(!lg.length){b.setAttribute("aria-disabled","true");b.removeAttribute("href");b.removeAttribute("target");b.removeAttribute("rel");return;}
+  b.removeAttribute("aria-disabled");b.target="_blank";b.rel="noopener noreferrer";
   b.href=lien("Bonjour, voici mon estimation de devis :\n"+lg.join("\n")+"\nTotal : "+fmt(u)+" USD"+(m?" + "+fmt(m)+" USD par mois":"")+"\nJe voudrais en discuter.");
 }
 calc();
@@ -66,18 +66,13 @@ cats.forEach(function(c,i){var b=el("button",null,c);b.type="button";b.setAttrib
 galerie("Tous");
 
 // Blog (les articles vides sont ignorés)
-var dlg=document.getElementById("dlg");
 document.getElementById("posts").textContent="";
 C.blog.filter(function(p){return p.titre&&p.titre.trim();}).forEach(function(p){
   var a=el("article","post");a.appendChild(el("small",null,new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})));
   a.appendChild(el("h3",null,p.titre));a.appendChild(el("p",null,p.resume));
-  var b;
-  if(p.slug){b=el("a",null,"Lire l’article");b.href=p.slug;}
-  else{b=el("button",null,"Lire l’article");b.type="button";
-  b.addEventListener("click",function(){document.getElementById("dT").textContent=p.titre;document.getElementById("dD").textContent=a.firstChild.textContent;document.getElementById("dP").textContent=p.texte;dlg.showModal();});}
+  var b=el("a",null,"Lire l’article");b.href=p.slug+".html";
   a.appendChild(b);document.getElementById("posts").appendChild(a);
 });
-document.getElementById("dX").addEventListener("click",function(){dlg.close();});
 
 // Assistant
 var bb=document.getElementById("botbtn"),bot=document.getElementById("bot"),bl=document.getElementById("botlog"),bq=document.getElementById("botq");
@@ -89,11 +84,16 @@ var QR=[
   ["Hébergement",function(){return "L’hébergement est gratuit pendant 1 an. Le nom de domaine est proposé en option.";}]
 ];
 QR.forEach(function(q){var b=el("button",null,q[0]);b.type="button";b.addEventListener("click",function(){dire(q[0],true);setTimeout(function(){dire(q[1]());},250);});bq.appendChild(b);});
-var w=el("a",null,"Parler sur WhatsApp");w.href=lien("Bonjour, j’ai une question sur vos services.");w.target="_blank";w.rel="noopener";bq.appendChild(w);
-bb.addEventListener("click",function(){
-  var o=bot.hidden;bot.hidden=!o;bb.setAttribute("aria-expanded",o);
-  if(o&&!bl.childNodes.length)dire("Bonjour ! Je peux répondre à vos questions sur nos services, nos prix et nos délais. Pour une demande précise, écrivez-nous sur WhatsApp.");
-});
+var w=el("a",null,"Parler sur WhatsApp");w.href=lien("Bonjour, j’ai une question sur vos services.");w.target="_blank";bq.appendChild(w);
+// Ouvre/ferme l'assistant : le focus entre dans la fenêtre à l'ouverture, revient au bouton à la fermeture, Échap ferme.
+function ouvrirBot(o){
+  bot.hidden=!o; bb.setAttribute("aria-expanded",o);
+  if(o){ if(!bl.childNodes.length)dire("Bonjour ! Je peux répondre à vos questions sur nos services, nos prix et nos délais. Pour une demande précise, écrivez-nous sur WhatsApp."); bot.setAttribute("tabindex","-1"); bot.focus(); }
+  else bb.focus();
+}
+bb.addEventListener("click",function(){ ouvrirBot(bot.hidden); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!bot.hidden) ouvrirBot(false); });
+w.rel="noopener noreferrer";
 
 // Boutons WhatsApp
 document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = lien(a.getAttribute("data-wa")); });
@@ -159,46 +159,59 @@ document.querySelectorAll(".faq details").forEach(function(d){
   });
 });
 
-// Formulaire avec validation, envoi vers WhatsApp
+// Formulaire : validation, puis envoi par e-mail (Worker Cloudflare) si content.js > formEndpoint est renseigné ; sinon WhatsApp.
+// Si l'envoi par e-mail échoue, la demande n'est jamais perdue : WhatsApp s'ouvre avec le message déjà rédigé.
 var t0=Date.now(),tsId=null;
-// Cloudflare Turnstile : activé seulement si content.js contient formEndpoint et turnstileSiteKey
-if(false){var s=document.createElement("script");s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;s.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(s);}
+var MAIL_OK=/^https:\/\//.test(C.formEndpoint||""), TS_OK=MAIL_OK&&!!C.turnstileSiteKey;
+var envoi=document.getElementById("envoi");
+if(MAIL_OK){
+  envoi.textContent="Envoyer";
+  var ct=document.querySelector('[data-t="contact.texte"]');
+  if(ct)ct.textContent=C.textes["contact.texteMail"]||"Remplissez le formulaire : votre demande nous parvient directement par e-mail. Vous pouvez aussi nous écrire sur WhatsApp.";
+}
+// Cloudflare Turnstile (anti-robot) : chargé seulement si formEndpoint et turnstileSiteKey sont renseignés
+if(TS_OK){var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(sc);}
 document.getElementById("form").addEventListener("submit", function(e){
   e.preventDefault();
-  var nom = document.getElementById("nom"), tel = document.getElementById("tel"), err = document.getElementById("err");
-  [nom, tel].forEach(function(c){ c.classList.remove("bad"); });
-  var chiffres = tel.value.replace(/\D/g, "");
-  if(!nom.value.trim()){ nom.classList.add("bad"); err.textContent = "Indiquez votre nom."; nom.focus(); return; }
-  if(chiffres.length < 8){ tel.classList.add("bad"); err.textContent = "Indiquez un numéro de téléphone valide (8 chiffres minimum)."; tel.focus(); return; }
-  err.textContent = "";
-  var v = function(id){ return document.getElementById(id).value.trim(); };
-  var t = "Bonjour, je m’appelle " + v("nom") + ".\nService souhaité : " + v("svc") + ".\nMon téléphone : " + v("tel") + ".";
-  if(v("ent")) t += "\nEntreprise : " + v("ent") + ".";
-  if("") t += "\nEmail : " + "" + ".";
-  if(v("bud")) t += "\nBudget : " + v("bud") + ".";
-  if(v("msg")) t += "\nMessage : " + v("msg");
+  var nom=document.getElementById("nom"), tel=document.getElementById("tel"), err=document.getElementById("err");
+  [nom,tel].forEach(function(c){ c.classList.remove("bad"); c.removeAttribute("aria-invalid"); });
+  var erreur=function(c,m){ c.classList.add("bad"); c.setAttribute("aria-invalid","true"); err.textContent=m; c.focus(); };
+  if(!nom.value.trim()){ erreur(nom,"Indiquez votre nom."); return; }
+  if(tel.value.replace(/\D/g,"").length<8){ erreur(tel,"Indiquez un numéro de téléphone valide (8 chiffres minimum)."); return; }
+  err.textContent="";
+  var v=function(id){ return document.getElementById(id).value.trim(); };
+  var t="Bonjour, je m’appelle "+v("nom")+".\nService souhaité : "+v("svc")+".\nMon téléphone : "+v("tel")+".";
+  if(v("ent")) t+="\nEntreprise : "+v("ent")+".";
+  if(v("bud")) t+="\nBudget : "+v("bud")+".";
+  if(v("msg")) t+="\nMessage : "+v("msg");
   // Anti-spam : champ piège, délai minimal, une demande toutes les 30 s
   if(document.getElementById("site").value) return;
-  if(Date.now()-t0<3000){ err.textContent = "Un instant, puis réessayez."; return; }
-  try{ var last = +sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent = "Votre message vient d’être envoyé. Patientez quelques secondes."; return; } sessionStorage.setItem("sk_last", Date.now()); }catch(x){}
-  if(true){ window.open(lien(t), "_blank", "noopener"); return; }
-  var tok = tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
-  if(C.turnstileSiteKey && !tok){ err.textContent = "Validez la vérification anti-robot, puis renvoyez."; return; }
-  err.textContent = "Envoi en cours…";
-  var btn = document.querySelector("#form button[type=submit]"); if(btn) btn.disabled = true;
-  var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 12000);
-  var rearm = function(){ clearTimeout(to); if(btn) btn.disabled = false; if(window.turnstile&&tsId!==null) try{ window.turnstile.reset(tsId); }catch(x){} };
-  var whatsapp = function(){ err.textContent = "L’envoi direct a échoué : ouverture de WhatsApp."; window.open(lien(t), "_blank", "noopener"); };
-  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),mail:"",svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
+  if(Date.now()-t0<3000){ err.textContent="Un instant, puis réessayez."; return; }
+  try{ var last=+sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent="Votre message vient d’être envoyé. Patientez quelques secondes."; return; } }catch(x){}
+  var marque=function(){ try{ sessionStorage.setItem("sk_last",Date.now()); }catch(x){} };
+  // Pas de Worker configuré : WhatsApp directement
+  if(!MAIL_OK){ marque(); window.open(lien(t),"_blank","noopener,noreferrer"); return; }
+  var tok=tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
+  if(TS_OK&&!tok){ err.textContent="Validez la vérification anti-robot, puis renvoyez."; return; }
+  err.textContent="Envoi en cours…"; envoi.disabled=true;
+  var ctl=window.AbortController ? new AbortController() : null, to=setTimeout(function(){ if(ctl) ctl.abort(); },12000);
+  var fin=function(){ clearTimeout(to); envoi.disabled=false; if(window.turnstile&&tsId!==null) try{ window.turnstile.reset(tsId); }catch(x){} };
+  // Plan de secours : lien WhatsApp visible (les navigateurs bloquent souvent une fenêtre ouverte après un envoi réseau) + tentative d'ouverture
+  var whatsapp=function(){
+    err.textContent="L’envoi par e-mail a échoué. Envoyez plutôt votre message sur WhatsApp : ";
+    var a=el("a","btn btn-wa","Ouvrir WhatsApp avec mon message"); a.href=lien(t); a.target="_blank"; a.rel="noopener noreferrer"; err.appendChild(a);
+    window.open(lien(t),"_blank","noopener,noreferrer");
+  };
+  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
     .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
     .then(function(x){
-      rearm();
-      if(x.ok){ err.textContent = "Merci ! Votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
-      // Erreur de saisie ou anti-robot : on l'explique ; panne du service : repli WhatsApp
-      if(x.s===400||x.s===403){ err.textContent = (x.d.error ? x.d.error + ". " : "") + (x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
+      fin();
+      if(x.ok){ marque(); err.textContent="Merci, votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
+      // Erreur de saisie ou anti-robot : on l'explique ; panne du service : plan de secours WhatsApp
+      if(x.s===400||x.s===403){ err.textContent=(x.d.error ? x.d.error+". " : "")+(x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
       whatsapp();
     })
-    .catch(function(){ rearm(); whatsapp(); });
+    .catch(function(){ fin(); whatsapp(); });
 });
 
 (function(){
