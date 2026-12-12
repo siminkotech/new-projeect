@@ -1,23 +1,16 @@
 /* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
 window.CONTENT = {
   "numero": "21651555603",
-  "email": "",
+  "email": "santeviatunis216@gmail.com",
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
-    "hero.tag": "Votre partenaire digital en Afrique et dans le monde",
-    "hero.titre": "Transformez votre activité avec ",
-    "hero.marque": "le digital",
     "hero.sous": "Des solutions digitales innovantes pour développer votre activité et booster votre présence en ligne.",
-    "services.titre": "Des solutions digitales complètes",
-    "services.sous": "Siminkotech est un studio digital qui accompagne les commerçants, les artisans, les médecins et les entreprises en Afrique de l’Ouest et à l’international : se faire connaître et vendre en ligne, avec des outils simples à utiliser sur téléphone comme sur ordinateur. Chaque projet est adapté à votre activité, vos couleurs et vos articles.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
-    "realisations.cta": "Vous avez une activité à présenter ou des produits à vendre ? Parlons-en : le devis est gratuit.",
-    "tarifs.titre": "Nos tarifs",
-    "tarifs.sous": "Prix de départ en dollars US (USD), ajustés selon votre projet. Le prix final et le mode de paiement sont convenus avec vous sur WhatsApp, selon ce qui vous est possible.",
     "contact.titre": "Parlons de votre projet",
-    "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement."
+    "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement.",
+    "contact.texteMail": "Remplissez le formulaire : votre demande nous parvient directement par e-mail. Vous pouvez aussi nous écrire sur WhatsApp."
   },
   "tarifs": [
     {

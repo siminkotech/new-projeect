@@ -7,6 +7,8 @@ const fs = require('fs'), vm = require('vm');
 if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajoutez la variable SITE_URL dans Cloudflare Pages (Settings > Variables), ex. https://siminkotech.pages.dev'); process.exit(1); }
 if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
 const BASE = (process.env.SITE_URL || 'https://new-projeect.santeviatunis216.workers.dev/').replace(/\/*$/, '/');
+// Date de dernière modification réelle du site (AAAA-MM-JJ) : sert au sitemap et aux pages légales. À changer quand le contenu change vraiment.
+const MAJ = '2026-12-12';
 const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
 const U = (f) => BASE + (GH ? f : f.replace(/\.html$/, '')); // Cloudflare Pages retire « .html » : l'adresse canonique est celle sans extension
 const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
@@ -16,6 +18,8 @@ const fmt = (n) => Number(n).toLocaleString('fr-FR'), day = (d) => new Date(d).t
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 let h = fs.readFileSync('index.html', 'utf8');
 { const prev = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; if (prev && prev !== BASE) h = h.split(prev).join(BASE); } // canonical, og:url, og:image, JSON-LD suivent SITE_URL
+// Données structurées de l'entreprise : e-mail ajouté seulement s'il existe dans content.js ; téléphone synchronisé ; l'adresse n'est JAMAIS inventée.
+h = h.replace(/(<script type="application\/ld\+json">)(\{"@context":\s*"https:\/\/schema.org",\s*"@type":\s*"ProfessionalService"[\s\S]*?\})(<\/script>)/, (m, a, json, z) => { const o = JSON.parse(json), tel = '+' + String(C.numero).replace(/\D/g, '').replace(/^(216)(\d{2})(\d{3})(\d{3})$/, '$1 $2 $3 $4'); o.telephone = tel; if (o.contactPoint) o.contactPoint.telephone = tel; if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.email || '')) o.email = C.email; else delete o.email; return a + JSON.stringify(o).replace(/</g, '\\u003c') + z; });
 const mark = (name, html) => { const a = '<!--' + name + '-->', b = '<!--/' + name + '-->', i = h.indexOf(a), j = h.indexOf(b); if (i < 0 || j < 0) throw new Error('Repère manquant : ' + name); h = h.slice(0, i + a.length) + html + h.slice(j); };
 const SVC = { 'Publicité Facebook & Instagram': 'Publicité Facebook et Instagram', 'Maintenance et support': 'Maintenance', 'Site vitrine': 'Création de site vitrine' };
 const IC = [...h.matchAll(/<a class="mt"[^>]*>(<svg[\s\S]*?<\/svg>)/g)].map((m) => m[1]);
@@ -49,48 +53,22 @@ h = h.replace(/(<a [^>]*data-wa="([^"]*)"[^>]*?)href="[^"]*"/g, (m, pre, t) => p
 fs.writeFileSync('index.html', h);
 // pages d'articles
 const posts = C.blog.filter((p) => p.titre && p.slug);
+const X = require('./pages')({ C, esc, wa, BASE, U, HOST, MAJ }); // modèle commun à toutes les pages (articles, pages légales, 404)
 const page = (p) => { const url = U(p.slug + '.html'), paras = String(p.texte).split('\n').filter(Boolean).map((t) => '<p>' + esc(t) + '</p>').join('\n');
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.titre, description: p.resume, datePublished: p.date, dateModified: p.date, inLanguage: 'fr', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Siminkotech' }, publisher: { '@type': 'Organization', name: 'Siminkotech', logo: { '@type': 'ImageObject', url: BASE + 'logo-header.png' } }, image: BASE + 'og-image.jpg' }).replace(/</g, '\\u003c');
-  return `<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.titre)} | Siminkotech</title>
-<meta name="description" content="${esc(p.resume)}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0B1220">
-<link rel="canonical" href="${url}">
-<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="${esc(p.titre)}"><meta property="og:description" content="${esc(p.resume)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${BASE}og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">${ld}</script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa('Bonjour, je viens de lire votre article « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
-<main><article class="art">
-<a class="back" href="./#blog">← Tous les articles</a>
-<h1>${esc(p.titre)}</h1><small>${day(p.date)}</small>
-${paras}
-<div class="cta"><a class="btn btn-wa" href="${esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».'))}" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="./#tarifs">Voir nos tarifs</a></div>
-<h2>À lire aussi</h2><ul>${posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('')}</ul>
-</article></main>
-</body>
-</html>
-`; };
+  const inner = '<a class="back" href="./#blog">← Tous les articles</a>\n<h1>' + esc(p.titre) + '</h1><small>' + day(p.date) + '</small>\n' + paras + '\n<div class="cta"><a class="btn btn-wa" href="' + esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».')) + '" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="./#tarifs">Voir nos tarifs</a></div>\n<h2>À lire aussi</h2><ul>' + posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('') + '</ul>';
+  // le modèle ajoute « | Siminkotech » au titre ; og:type « article » et données structurées Article
+  return X.shell(p.slug + '.html', p.titre, p.resume, inner, { type: 'article', ld, wa: 'Bonjour, je viens de lire votre article « ' + p.titre + ' ».', fab: 'Bonjour, je viens de lire votre article « ' + p.titre + ' ».' }); };
 posts.forEach((p) => fs.writeFileSync(p.slug + '.html', page(p)));
 ['a-propos.html', 'realisations.html'].forEach((f) => { if (fs.existsSync(f)) fs.unlinkSync(f); }); // pages supprimées (fusionnées dans l'accueil)
-const extra = require('./pages')({ C, esc, wa, BASE, U, HOST }); let todo = 0;
+const extra = X.pages; let todo = 0;
 Object.keys(extra).forEach((f) => { fs.writeFileSync(f, extra[f]); todo += (extra[f].match(/À COMPLÉTER/g) || []).length; });
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, new Date().toISOString().slice(0, 10)]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), new Date().toISOString().slice(0, 10)])).concat(posts.map((p) => [U(p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, MAJ]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), MAJ])).concat(posts.map((p) => [U(p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
 if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
 // Dossier publié (Cloudflare Pages : « Build output directory » = dist) : uniquement les fichiers du site, jamais build.js, worker/, notes ni brouillons.
 {
-  const OUT = 'dist', SKIP = new Set(['Siminko-Tech_video.mp4', 'LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech.webp', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
+  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech.webp', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
   const cp = (f) => fs.copyFileSync(f, OUT + '/' + f);
   fs.readdirSync('.').filter((f) => fs.statSync(f).isFile() && !SKIP.has(f) && (KEEP.test(f) || f === 'content.js' || f === 'site.js' || f === 'js-flag.js' || f === '_headers' || f === '_redirects')).forEach(cp);
@@ -99,9 +77,13 @@ if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter 
   const setKey = (k, v) => { if (!v) return; if (k === 'formEndpoint' && !/^https:\/\/[^\s"']+$/.test(v)) throw new Error('FORM_ENDPOINT doit commencer par https://'); if (k === 'turnstileSiteKey' && !/^[\w-]{8,60}$/.test(v)) throw new Error('TURNSTILE_SITE_KEY invalide'); const re = new RegExp('("' + k + '"\\s*:\\s*)"[^"]*"'); if (!re.test(cj)) throw new Error(k + ' introuvable dans content.js'); cj = cj.replace(re, (m, a) => a + JSON.stringify(v)); };
   setKey('formEndpoint', process.env.FORM_ENDPOINT); setKey('turnstileSiteKey', process.env.TURNSTILE_SITE_KEY);
   fs.writeFileSync(OUT + '/content.js', cj);
-  // Si le Worker est sur votre propre domaine (hors workers.dev), sa première adresse est ajoutée aux règles de sécurité (connect-src).
+  // Sécurité : connect-src = uniquement le site et l'adresse EXACTE du Worker de contact (jamais de joker *.workers.dev). Sans Worker : connect-src 'self'.
   { const ep = (cj.match(/"formEndpoint"\s*:\s*"(https:\/\/[^"]+)"/) || [])[1]; let o = ''; try { o = ep ? new URL(ep).origin : ''; } catch (e) { }
-    if (o && !/\.workers\.dev$/.test(new URL(o).hostname)) for (const f of ['index.html', '_headers']) fs.writeFileSync(OUT + '/' + f, fs.readFileSync(OUT + '/' + f, 'utf8').replace(/connect-src 'self' https:\/\/\*\.workers\.dev/g, "connect-src 'self' https://*.workers.dev " + o)); }
+    const CONNECT = "connect-src 'self'" + (o ? ' ' + o : '');
+    for (const f of ['index.html', '_headers']) fs.writeFileSync(OUT + '/' + f, fs.readFileSync(OUT + '/' + f, 'utf8').replace(/connect-src 'self'[^;]*/g, CONNECT)); }
+  // Les pages HTML sont revalidées à chaque visite (les images, elles, restent en cache). Adresses avec et sans « .html ».
+  { const pages = fs.readdirSync(OUT).filter((f) => /\.html$/.test(f) && f !== 'index.html'), rules = ['/'].concat(pages.map((f) => '/' + f), pages.map((f) => '/' + f.replace(/\.html$/, '')));
+    fs.appendFileSync(OUT + '/_headers', '\n# Pages HTML : toujours revalider\n' + rules.map((r) => r + '\n  Cache-Control: public, max-age=0, must-revalidate').join('\n') + '\n'); }
   console.log('dist/ : ' + fs.readdirSync(OUT).length + ' fichiers à la racine (' + HOST + ', ' + BASE + ')');
 }
 console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');

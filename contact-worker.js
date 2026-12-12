@@ -9,6 +9,9 @@
 //   TURNSTILE_SECRET  secret Turnstile (secret)       RESEND_API_KEY  clé Resend (secret)
 const MAX = { nom: 80, ent: 100, tel: 30, mail: 120, svc: 80, bud: 40, msg: 2000 };
 const MAX_BODY = 10000;
+// Limite de fréquence par adresse IP (mémoire du Worker : suffisant contre l'abus simple) : 5 demandes par 10 minutes.
+const RATE = { max: 5, ms: 10 * 60 * 1000, hits: new Map() };
+const tooMany = (ip) => { const now = Date.now(), l = (RATE.hits.get(ip) || []).filter((t) => now - t < RATE.ms); if (l.length >= RATE.max) { RATE.hits.set(ip, l); return true; } l.push(now); RATE.hits.set(ip, l); if (RATE.hits.size > 5000) RATE.hits.clear(); return false; };
 const SERVICE = 'API Siminkotech opérationnelle';
 const BASE_HEADERS = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -44,6 +47,7 @@ export default {
     if (!b || typeof b !== 'object' || Array.isArray(b)) return fail(400, 'invalid_json', 'Requête invalide', cors);
     if (b.site) return json({ ok: true }, 200, cors); // champ piège rempli : robot, on répond « ok » sans rien faire
 
+    if (tooMany(req.headers.get('CF-Connecting-IP') || 'inconnu')) return fail(429, 'rate_limited', 'Trop de demandes, réessayez dans quelques minutes', cors);
     const f = {}; for (const k in MAX) f[k] = String(b[k] == null ? '' : b[k]).trim().slice(0, MAX[k]);
     if (!f.nom || f.tel.replace(/\D/g, '').length < 8) return fail(400, 'invalid_fields', 'Nom ou téléphone invalide', cors);
     if (f.mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.mail)) return fail(400, 'invalid_email', 'Email invalide', cors);

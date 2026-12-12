@@ -2,8 +2,13 @@
 // Pages supplémentaires générées par build.js : Mentions légales, Confidentialité, Cookies.
 // Les champs [À COMPLÉTER : …] sont des informations légales que seul le propriétaire connaît : build.js les signale.
 module.exports = function (X) {
-  const { C, esc, wa, BASE, U, HOST } = X, TEL = '+216 51 555 603', MAIL = C.email, today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const shell = (file, title, desc, inner) => `<!DOCTYPE html>
+  const { C, esc, wa, BASE, U, HOST, MAJ } = X, MAIL = String(C.email || '').trim(), NUM = String(C.numero || '').replace(/\D/g, '');
+  // Numéro affiché : construit depuis content.js (un seul endroit). Format tunisien lisible, sinon format international simple.
+  const TEL = '+' + (/^216\d{8}$/.test(NUM) ? '216 ' + NUM.slice(3, 5) + ' ' + NUM.slice(5, 8) + ' ' + NUM.slice(8) : NUM), WAURL = 'https://wa.me/' + NUM;
+  // Date de dernière mise à jour : fixe (MAJ dans build.js), pas la date du jour à chaque build
+  const today = new Date(MAJ + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const mailLink = MAIL ? '<a href="mailto:' + esc(MAIL) + '">' + esc(MAIL) + '</a>' : '';
+  const shell = (file, title, desc, inner, opt = {}) => `<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -14,26 +19,29 @@ module.exports = function (X) {
 <meta name="theme-color" content="#0B1220">
 <link rel="canonical" href="${U(file)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="${opt.type || 'website'}"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U(file)}"><meta property="og:image" content="${BASE}og-image.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+${opt.ld ? '<script type="application/ld+json">' + opt.ld + '</script>\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa('Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Commander sur WhatsApp</a></div></header>
-<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#contact">Contact</a></nav>
+<header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa(opt.wa || 'Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
+<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#blog">Blog</a><a href="./#contact">Contact</a></nav>
 <main><article class="art">
 ${inner}
 </article></main>
-<footer><div class="wrap"><div><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a><a href="cookies">Cookies</a><a href="https://wa.me/21651555603">WhatsApp (+216 51 555 603)</a></div><small>© ${new Date().getFullYear()} Siminkotech. Tous droits réservés.</small></div></footer>
+<footer><div class="wrap"><div><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a><a href="cookies">Cookies</a><a href="${WAURL}" target="_blank" rel="noopener noreferrer">WhatsApp (${TEL})</a>${MAIL ? '<a href="mailto:' + esc(MAIL) + '">' + esc(MAIL) + '</a>' : ''}</div><small>© ${new Date().getFullYear()} Siminkotech. Tous droits réservés.</small></div></footer>
+<a class="fab" href="${esc(wa(opt.fab || ('Bonjour, je vous écris depuis la page « ' + title + ' » de votre site.')))}" target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp">WhatsApp</a>
 </body>
 </html>
 `;
   const pages = {};
   pages['mentions-legales.html'] = shell('mentions-legales.html', 'Mentions légales', 'Mentions légales du site Siminkotech : éditeur, hébergeur, propriété intellectuelle et responsabilité.', `<h1>Mentions légales</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Éditeur du site</h2>
-<p>Siminkotech<br>Activité : prestataire indépendant de services numériques<br>Adresse : communiquée sur demande par email<br>Téléphone / WhatsApp : ${TEL}<br>Email : <a href="https://wa.me/21651555603">WhatsApp (+216 51 555 603)</a></p>
+<p>Siminkotech<br>Activité : prestataire indépendant de services numériques<br>Adresse : communiquée sur demande par email<br>Téléphone / WhatsApp : ${TEL}${MAIL ? '<br>Email : ' + mailLink : ''}</p>
 <p>Directeur de la publication : Amadou Sadjo Diallo</p>
 <h2>Hébergement</h2>
 <p>${HOST === 'cloudflare' ? 'Le site est hébergé par Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, États-Unis.' : 'Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).'}</p>
@@ -45,14 +53,14 @@ ${inner}
 <h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>
 <h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
   pages['confidentialite.html'] = shell('confidentialite.html', 'Politique de confidentialité', 'Comment Siminkotech utilise les informations envoyées via le formulaire de contact et WhatsApp, et comment exercer vos droits.', `<h1>Politique de confidentialité</h1><small>Dernière mise à jour : ${today}</small>
-<h2>Qui est responsable de vos données ?</h2><p>Siminkotech, joignable à <a href="https://wa.me/21651555603">WhatsApp (+216 51 555 603)</a> ou sur WhatsApp au ${TEL}.</p>
+<h2>Qui est responsable de vos données ?</h2><p>Siminkotech, joignable sur WhatsApp au <a href="${WAURL}">${TEL}</a>${MAIL ? ' ou par email à ' + mailLink : ''}.</p>
 <h2>Quelles données collectons-nous ?</h2>
-<p>Uniquement ce que vous saisissez dans le formulaire de contact ou le calculateur de devis : nom, téléphone (facultatif), entreprise (facultatif), service souhaité, budget (facultatif) et message. Nous ne vous demandons aucune donnée de paiement sur ce site.</p>
+<p>Uniquement ce que vous saisissez dans le formulaire de contact ou le calculateur de devis : nom, téléphone (obligatoire, pour pouvoir vous répondre), entreprise (facultatif), service souhaité, budget (facultatif) et message. Nous ne vous demandons aucune donnée de paiement sur ce site.</p>
 <h2>Pourquoi et comment ?</h2>
 <p>Ces informations servent uniquement à répondre à votre demande et à établir un devis. Par défaut, le formulaire ouvre WhatsApp avec votre message déjà rédigé : c’est vous qui l’envoyez, depuis votre propre compte, et il est alors traité par WhatsApp (Meta) selon ses conditions. Si un envoi direct du formulaire est activé, votre message nous parvient par email et une vérification anti-robot de Cloudflare (Turnstile) peut s’afficher.</p>
 <h2>Combien de temps ?</h2><p>Nous conservons votre demande le temps nécessaire à son traitement, puis jusqu’à 3 ans après le dernier contact, sauf si vous nous demandez de les supprimer plus tôt.</p>
 <h2>Avec qui sont-elles partagées ?</h2><p>Nous ne vendons pas vos données. Elles ne sont partagées qu’avec les services techniques nécessaires : WhatsApp (Meta), l’hébergeur du site, Cloudflare et le service d’envoi d’email si l’envoi direct est activé. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
-<h2>Vos droits</h2><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données en nous écrivant à <a href="https://wa.me/21651555603">WhatsApp (+216 51 555 603)</a>. Si la loi de votre pays vous donne d’autres droits (par exemple le RGPD dans l’Union européenne), nous les respectons aussi.</p>
+<h2>Vos droits</h2><p>Vous pouvez demander l’accès, la correction ou la suppression de vos données en nous écrivant sur WhatsApp au <a href="${WAURL}">${TEL}</a>${MAIL ? ' ou par email à ' + mailLink : ''}. Si la loi de votre pays vous donne d’autres droits (par exemple le RGPD dans l’Union européenne), nous les respectons aussi.</p>
 <h2>Mineurs</h2><p>Ce site s’adresse aux professionnels et n’est pas destiné aux mineurs.</p>
 <h2>Modifications</h2><p>Cette politique peut évoluer ; la date de mise à jour figure en haut de page.</p>`);
   pages['cookies.html'] = shell('cookies.html', 'Politique des cookies', 'Siminkotech ne dépose aucun cookie de suivi ni de publicité sur ce site. Détails sur le stockage technique et les services tiers.', `<h1>Politique des cookies</h1><small>Dernière mise à jour : ${today}</small>
@@ -65,5 +73,5 @@ ${inner}
   // Page 404 (Cloudflare Workers la sert pour toute adresse inconnue ; sans elle, il renverrait l'accueil avec un code 200)
   pages['404.html'] = shell('404.html', 'Page introuvable', 'Cette page n’existe pas ou a été déplacée. Retournez à l’accueil Siminkotech.', `<h1>Page introuvable</h1><p>Cette adresse n’existe pas ou a été déplacée.</p><p><a class="btn btn-wa" href="${BASE}">Retour à l’accueil</a></p>`)
     .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"').replace('<link rel="canonical" href="' + U('404.html') + '">', '').replace('<head>', '<head>\n<base href="' + BASE + '">');
-  return pages;
+  return { pages, shell, TEL };
 };
