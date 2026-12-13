@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://new-projeect.santeviatunis216.workers.dev/sitemap.xml

@@ -71,11 +71,26 @@ window.CONTENT = {
       "prix": 15
     }
   ],
+  "equipe": {
+      "titre": "Qui est derrière Siminkotech",
+      "membres": [
+        {
+          "nom": "Amadou Sadjo Diallo",
+          "role": "Fondateur de Siminkotech",
+          "bio": "Licence en informatique à l’Université Centrale de Tunis (2021–2023). Je crée des sites et des boutiques en ligne avec commandes sur WhatsApp.",
+          "photo": "equipe-1.webp",
+          "lien": "https://github.com/siminkotech"
+        }
+      ]
+  },
   "galerie": [
       {
           "titre": "PC Confiance",
           "cat": "Boutiques",
           "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
+          "besoin": "Présenter des ordinateurs et recevoir les commandes sans paiement en ligne.",
+          "solution": "Catalogue avec panier, paiement à la livraison et commande envoyée sur WhatsApp.",
+          "tech": "HTML, CSS, JavaScript",
           "emoji": "💻", "image": "real-pc-v3.webp",
           "lien": "https://siminkotech.github.io/pc-excellent-/",
           "bientot": false
@@ -84,6 +99,9 @@ window.CONTENT = {
           "titre": "Alika – Maison de thé",
           "cat": "Boutiques",
           "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
+          "besoin": "Vendre des thés et tisanes en ligne, avec des prix en FCFA.",
+          "solution": "Packs, panier, blog et commande envoyée sur WhatsApp.",
+          "tech": "HTML, CSS, JavaScript",
           "emoji": "🍵", "image": "real-alika-v3.webp",
           "lien": "https://siminkotech.github.io/projet-alvine/",
           "bientot": false
@@ -92,6 +110,9 @@ window.CONTENT = {
           "titre": "Santévia",
           "cat": "Sites",
           "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
+          "besoin": "Présenter une offre de tourisme médical et faciliter la prise de contact.",
+          "solution": "Pages par spécialité, demande de devis et contact WhatsApp.",
+          "tech": "HTML, CSS, JavaScript",
           "emoji": "🏥", "image": "real-santevia-v3.webp",
           "lien": "https://siminkotech.github.io/sant-via-Assistance/",
           "bientot": false

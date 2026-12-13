@@ -35,17 +35,17 @@ const g = EQ.groupe || {}, gOk = okImg(g.photo);
 if (membres.length || gOk) {
   const cartes = membres.map((m) => {
     const img = okImg(m.photo); if (!img) eqWarn.push('photo introuvable pour ' + m.nom + ' (' + (m.photo || 'champ vide') + ')');
-    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + '</article>';
+    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + (safeUrl(m.lien) ? '<a href="' + esc(m.lien) + '" target="_blank" rel="noopener noreferrer">Voir mon GitHub</a>' : '') + '</article>';
   }).join('');
   if (g.photo && !gOk) eqWarn.push('photo collective introuvable (' + g.photo + ')');
   eqHtml = '<section class="soft" id="equipe"><div class="wrap"><div class="head"><h2>' + esc(EQ.titre || 'Notre équipe') + '</h2>' + (EQ.sous ? '<p>' + esc(EQ.sous) + '</p>' : '') + '</div>' + (membres.length ? '<div class="team">' + cartes + '</div>' : '') + (gOk ? '<figure class="group"><img src="' + esc(g.photo) + '" width="1200" height="675" loading="lazy" decoding="async" alt="' + esc(g.alt || "L’équipe Siminkotech") + '">' + (g.legende ? '<figcaption>' + esc(g.legende) + '</figcaption>' : '') + '</figure>' : '') + '</div></section>';
-  eqNav = '<li><a href="#equipe">Équipe</a></li>';
+  eqNav = '<li><a href="#equipe">Fondateur</a></li>';
 }
 mark('E', eqHtml);
 mark('EN', eqNav);
 if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
-mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
+mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<p><b>' + x[0] + ' :</b> ' + esc(x[1]) + '</p>').join('') + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
 mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
 // textes éditables (data-t) et liens WhatsApp visibles sans JavaScript
 h = h.replace(/(<(\w+)[^>]*\sdata-t="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, old, close) => (C.textes[key] != null ? open + esc(C.textes[key]) + close : m));

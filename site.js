@@ -57,6 +57,7 @@ function galerie(cat){
     var pic=el("div","pic"),src=surImg(g.image);
     if(src){var im=document.createElement("img");im.src=src;im.alt=g.titre||"Réalisation Siminkotech";im.loading="lazy";im.decoding="async";pic.appendChild(im);}else pic.textContent=g.emoji||"🌐";
     it.appendChild(pic);tx.appendChild(el("h3",null,g.titre));tx.appendChild(el("p",null,g.texte));
+    [["Besoin",g.besoin],["Solution",g.solution],["Technologies",g.tech]].forEach(function(x){if(x[1]){var p=el("p");p.appendChild(el("b",null,x[0]+" : "));p.appendChild(document.createTextNode(x[1]));tx.appendChild(p);}});
     if(sur(g.lien)){var a=el("a",null,"Voir le projet");a.href=sur(g.lien);a.target="_blank";a.rel="noopener noreferrer";tx.appendChild(a);}
     else{var a2=el("a",null,"Me contacter");a2.href="#contact";tx.appendChild(a2);}
     it.appendChild(tx);box.appendChild(it);
