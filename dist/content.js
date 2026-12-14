@@ -5,7 +5,7 @@ window.CONTENT = {
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
-    "hero.sous": "Des solutions digitales innovantes pour développer votre activité et booster votre présence en ligne.",
+    "hero.sous": "Site web ou boutique en ligne adapté au mobile, dès 100 USD. Devis gratuit et hébergement offert 1 an.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
     "contact.titre": "Parlons de votre projet",
@@ -70,6 +70,11 @@ window.CONTENT = {
       "nom": "Ajout de 20 produits",
       "prix": 15
     }
+  ],
+  "temoignages": [
+    /* Ajoutez ici de VRAIS avis de clients (avec leur accord), par exemple :
+       { "nom": "Prénom N.", "role": "Boutique PC Confiance", "texte": "Ce que le client a écrit." }
+       La section « Ce que disent nos clients » apparaît toute seule dès qu’il y a au moins un avis. */
   ],
   "equipe": {
       "titre": "Qui est derrière Siminkotech",
