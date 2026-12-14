@@ -81,7 +81,7 @@ function dire(t,moi){bl.appendChild(el("div","m "+(moi?"me":"bt"),t));bl.scrollT
 var QR=[
   ["Vos services",function(){return "Nous proposons : "+C.tarifs.map(function(t){return t.nom;}).join(", ")+".";}],
   ["Les prix",function(){return "Nos prix de départ : "+C.tarifs.map(function(t){return t.nom+" "+fmt(t.prix)+" "+t.unite;}).join(" ; ")+". Utilisez le calculateur de devis pour une estimation.";}],
-  ["Délai",function(){return "Votre site est prêt en 5 jours maximum après la validation de votre projet.";}],
+  ["Délai",function(){return "Un site vitrine est prêt en 5 jours maximum après validation du projet et réception de vos contenus. Pour le reste, le délai est précisé au devis.";}],
   ["Hébergement",function(){return "L’hébergement est gratuit pendant 1 an. Le nom de domaine est proposé en option.";}]
 ];
 QR.forEach(function(q){var b=el("button",null,q[0]);b.type="button";b.addEventListener("click",function(){dire(q[0],true);setTimeout(function(){dire(q[1]());},250);});bq.appendChild(b);});
