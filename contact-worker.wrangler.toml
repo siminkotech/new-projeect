@@ -10,7 +10,7 @@ workers_dev = true
 [vars]
 # Sites autorisés à appeler le Worker, séparés par des virgules, sans chemin ni slash final.
 # Avec un domaine à vous : ajoutez-le ici (aucun changement de code).
-ALLOWED_ORIGIN = "https://new-projeect.santeviatunis216.workers.dev"
+ALLOWED_ORIGIN = "https://siminkotech.com,https://www.siminkotech.com,https://new-projeect.santeviatunis216.workers.dev"
 # Sans domaine : MAIL_TO doit être l'adresse email de votre compte Resend, et MAIL_FROM l'adresse de test Resend.
 MAIL_FROM = "Siminkotech <onboarding@resend.dev>"
 MAIL_TO = "santeviatunis216@gmail.com"

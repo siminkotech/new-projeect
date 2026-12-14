@@ -1,12 +1,12 @@
 # Déploiement : Cloudflare Workers (site) + Worker de contact séparé
 
 Le dépôt est configuré pour **un Worker « new-projeect » qui sert le dossier `dist/`** (voir `wrangler.jsonc`).
-Adresse actuelle : `https://new-projeect.santeviatunis216.workers.dev/`.
+Adresse actuelle : `https://siminkotech.com/` (l’ancienne adresse `https://new-projeect.santeviatunis216.workers.dev/` fonctionne toujours).
 
 ## 1. Le site (Worker « new-projeect »)
 - **`dist/` est versionné dans le dépôt** : Wrangler exige que ce dossier existe avant tout build (erreur « assets.directory … dist does not exist » sinon). Après chaque modification : `node build.js`, puis commit/push du dossier `dist/` avec le reste.
 - Facultatif : Settings > Build > **Build command** `node build.js` (Deploy command `npx wrangler deploy`) pour régénérer `dist/` à chaque déploiement.
-- Variable facultative `SITE_URL` (ex. `https://votre-domaine.com`). Sans elle, `build.js` utilise l'adresse workers.dev ci-dessus.
+- Variable facultative `SITE_URL` (ex. `https://votre-domaine.com`). Sans elle, `build.js` utilise `https://siminkotech.com/`.
 - En local : `npm run build` puis `npm run verify` (doit afficher « Aucun lien cassé »).
 - `_headers` (sécurité, cache) est copié dans `dist/` et appliqué par Cloudflare.
 - Les fichiers du dépôt doivent rester en fins de ligne LF (`_headers` en CRLF peut produire des en-têtes invalides).

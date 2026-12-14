@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm');
 // Adresse publique du site : SITE_URL (ex. https://siminkotech.pages.dev) ; sinon l'adresse GitHub Pages historique.
 if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajoutez la variable SITE_URL dans Cloudflare Pages (Settings > Variables), ex. https://siminkotech.pages.dev'); process.exit(1); }
 if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
-const BASE = (process.env.SITE_URL || 'https://new-projeect.santeviatunis216.workers.dev/').replace(/\/*$/, '/');
+const BASE = (process.env.SITE_URL || 'https://siminkotech.com/').replace(/\/*$/, '/');
 // Date de dernière modification réelle du site (AAAA-MM-JJ) : sert au sitemap et aux pages légales. À changer quand le contenu change vraiment.
 const MAJ = '2026-12-12';
 const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
@@ -43,6 +43,9 @@ if (membres.length || gOk) {
 }
 mark('E', eqHtml);
 mark('EN', eqNav);
+// avis clients : la section n'apparaît que s'il y a de vrais avis dans content.js > temoignages (rien n'est inventé)
+{ const TM = (C.temoignages || []).filter((t) => t && String(t.nom || '').trim() && String(t.texte || '').trim());
+  mark('TM', TM.length ? '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Ce que disent nos clients</h2></div><div class="tms">' + TM.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div></div></section>' : ''); }
 if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
 mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<p><b>' + x[0] + ' :</b> ' + esc(x[1]) + '</p>').join('') + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
