@@ -420,7 +420,7 @@ mark{background:rgba(245,158,11,.25);padding:0 4px;border-radius:4px}
 .more p{color:var(--white);font:700 1.25rem/1.4 var(--fh);max-width:30em}
 .more .btn{flex:none}
 @media (max-width:700px){.more{flex-direction:column;text-align:center;padding:28px 22px}}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:34px;align-items:start}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr;gap:34px;align-items:start}
 footer .wrap>div{display:block}
 footer .wrap>div.fcol{display:flex;flex-direction:column;gap:9px}
 footer .fcol h3{font-size:1rem;color:var(--white);margin-bottom:4px}
@@ -717,3 +717,10 @@ img,video{max-width:100%}
 .art .offer p{color:var(--ice)}
 .art .offer .pct{color:var(--cyan)}
 .more{text-align:center}
+
+/* --- application en construction, réseaux, lieu --- */
+.mini .soonb{font-size:.78rem;padding:3px 12px;margin-bottom:10px}
+.bnote{margin:10px 0 16px;font-size:.95rem}
+.fbrand .where{margin-top:8px;font-weight:700;color:var(--ice)}
+.member .lk{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 16px 20px;font-size:.9rem;font-weight:700}
+.tmnote{margin:14px 0 0;font-size:.92rem;color:var(--muted);text-align:center}

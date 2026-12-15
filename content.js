@@ -7,7 +7,7 @@ window.CONTENT = {
   "textes": {
     "hero.sous": "Site web ou boutique en ligne adapté au mobile, dès 100 USD. Devis gratuit et hébergement offert 1 an.",
     "realisations.titre": "Nos réalisations",
-    "realisations.sous": "Des projets réels, en ligne aujourd’hui.",
+    "realisations.sous": "Quelques projets réalisés.",
     "contact.titre": "Parlons de votre projet",
     "contact.texte": "Remplissez le formulaire : votre demande s’ouvre sur WhatsApp, prête à envoyer. Vous pouvez aussi nous écrire directement.",
     "contact.texteMail": "Remplissez le formulaire : votre demande nous parvient directement par e-mail. Vous pouvez aussi nous écrire sur WhatsApp."
@@ -76,16 +76,27 @@ window.CONTENT = {
        { "nom": "Prénom N.", "role": "Boutique PC Confiance", "texte": "Ce que le client a écrit." }
        La section « Ce que disent nos clients » apparaît toute seule dès qu’il y a au moins un avis. */
   ],
+  "reseaux": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/siminko-tech-4489a6427" },
+    { "label": "TikTok", "url": "https://www.tiktok.com/@siminkotech" },
+    { "label": "Facebook", "url": "https://www.facebook.com/share/1KprxX7N7k/" }
+  ],
   "equipe": {
       "titre": "L’équipe Siminkotech Group",
-      "sous": "Une équipe dynamique qui conçoit des sites, des boutiques en ligne avec commandes sur WhatsApp et des solutions numériques. Nous vous écoutons, nous avançons avec vous et nous restons disponibles après la mise en ligne.",
+      "sous": "Une équipe dynamique qui conçoit des sites, des boutiques en ligne avec commandes sur WhatsApp et des solutions numériques. Nous vous écoutons, nous avançons avec vous et nous restons disponibles après la mise en ligne. Nous sommes basés en Tunisie.",
       "membres": [
         {
           "nom": "Amadou Sadjo Diallo",
           "role": "Fondateur",
           "bio": "Avec l’équipe Siminkotech Group, il accompagne votre projet, de la première idée à la mise en ligne.",
           "photo": "equipe-1.webp",
-          "signature": "SIMINKOTECH_GROUP"
+          "signature": "SIMINKOTECH_GROUP",
+          "liens": [
+            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/siminko-tech-4489a6427" },
+            { "label": "TikTok", "url": "https://www.tiktok.com/@siminkotech" },
+            { "label": "Facebook", "url": "https://www.facebook.com/share/1KprxX7N7k/" },
+            { "label": "GitHub", "url": "https://github.com/siminkotech" }
+          ]
         }
       ]
   },
@@ -98,7 +109,6 @@ window.CONTENT = {
           "solution": "Catalogue avec panier, paiement à la livraison et commande envoyée sur WhatsApp.",
           "tech": "HTML, CSS, JavaScript",
           "emoji": "💻", "image": "real-pc-v3.webp",
-          "lien": "https://siminkotech.github.io/pc-excellent-/",
           "bientot": false
       },
       {
@@ -109,7 +119,6 @@ window.CONTENT = {
           "solution": "Packs, panier, blog et commande envoyée sur WhatsApp.",
           "tech": "HTML, CSS, JavaScript",
           "emoji": "🍵", "image": "real-alika-v3.webp",
-          "lien": "https://siminkotech.github.io/projet-alvine/",
           "bientot": false
       },
       {
@@ -120,7 +129,6 @@ window.CONTENT = {
           "solution": "Pages par spécialité, demande de devis et contact WhatsApp.",
           "tech": "HTML, CSS, JavaScript",
           "emoji": "🏥", "image": "real-santevia-v3.webp",
-          "lien": "https://siminkotech.github.io/sant-via-Assistance/",
           "bientot": false
       }
   ],
@@ -158,7 +166,7 @@ window.CONTENT = {
       "slug": "application-de-gestion-commerce",
       "date": "2026-12-08",
       "resume": "Stock, ventes, factures : ce qu’une application change au quotidien.",
-      "texte": "Beaucoup de commerçants notent leurs ventes dans un cahier, un tableur ou des messages WhatsApp. Cela marche au début, puis les erreurs arrivent : un produit en rupture que l’on croyait en stock, une facture oubliée, un paiement que l’on ne retrouve plus.\nUne application de gestion réunit au même endroit vos clients, vos produits, votre stock, vos commandes, vos factures et vos paiements. Vous voyez d’un coup d’œil ce qui se vend et ce qu’il reste à encaisser.\nSiminkotech prépare Siminko-Tech, une application pensée pour les commerçants. Si votre activité demande quelque chose de plus précis, nous créons aussi des applications web de gestion sur mesure, sur devis."
+      "texte": "Beaucoup de commerçants notent leurs ventes dans un cahier, un tableur ou des messages WhatsApp. Cela marche au début, puis les erreurs arrivent : un produit en rupture que l’on croyait en stock, une facture oubliée, un paiement que l’on ne retrouve plus.\nUne application de gestion réunit au même endroit vos clients, vos produits, votre stock, vos commandes, vos factures et vos paiements. Vous voyez d’un coup d’œil ce qui se vend et ce qu’il reste à encaisser.\nSiminkotech construit Siminko-Tech, une application pensée pour les commerçants : elle est en construction et n’est pas encore disponible. Si votre activité demande quelque chose de plus précis, nous créons aussi des applications web de gestion sur mesure, sur devis."
     },
     {
       "titre": "Comment apparaître sur Google quand on a un commerce local",

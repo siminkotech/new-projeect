@@ -21,7 +21,7 @@ var fmt=function(n){return n.toLocaleString("fr-FR");};
 
 // Données structurées : offres (SEO). L'adresse du site vient de la balise canonical de la page.
 (function(){var cn=document.querySelector('link[rel="canonical"]'),SITE=cn?cn.href:location.origin+"/";var d=document.createElement("script");d.type="application/ld+json";
-d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":SITE+"#entreprise"},"areaServed":"Worldwide","offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":SITE+"#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":SITE+"#tarifs"}}};})});
+d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":SITE+"#entreprise"},"areaServed":["Afrique de l’Ouest","Afrique","Europe"],"offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":SITE+"#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":SITE+"#tarifs"}}};})});
 document.head.appendChild(d);})();
 
 // Tableau des tarifs
@@ -59,7 +59,6 @@ function galerie(cat){
     it.appendChild(pic);tx.appendChild(el("h3",null,g.titre));tx.appendChild(el("p",null,g.texte));
     [["Besoin",g.besoin],["Solution",g.solution],["Technologies",g.tech]].forEach(function(x){if(x[1]){var p=el("p");p.appendChild(el("b",null,x[0]+" : "));p.appendChild(document.createTextNode(x[1]));tx.appendChild(p);}});
     if(sur(g.lien)){var a=el("a",null,"Voir le projet");a.href=sur(g.lien);a.target="_blank";a.rel="noopener noreferrer";tx.appendChild(a);}
-    else{var a2=el("a",null,"Me contacter");a2.href="#contact";tx.appendChild(a2);}
     it.appendChild(tx);box.appendChild(it);
   });
 }

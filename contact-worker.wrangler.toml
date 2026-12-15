@@ -13,7 +13,8 @@ workers_dev = true
 ALLOWED_ORIGIN = "https://siminkotech.com,https://www.siminkotech.com,https://new-projeect.santeviatunis216.workers.dev"
 # Sans domaine : MAIL_TO doit être l'adresse email de votre compte Resend, et MAIL_FROM l'adresse de test Resend.
 MAIL_FROM = "Siminkotech <onboarding@resend.dev>"
-MAIL_TO = "contact@siminkotech.com"
+# À passer à contact@siminkotech.com seulement après avoir vérifié le domaine siminkotech.com chez Resend (sinon l'envoi est refusé).
+MAIL_TO = "santeviatunis216@gmail.com"
 
 # Secrets : à ajouter dans Cloudflare (ou npx wrangler secret put NOM), jamais dans ce fichier :
 #   TURNSTILE_SECRET   RESEND_API_KEY
