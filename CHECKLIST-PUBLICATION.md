@@ -15,7 +15,7 @@
 - [ ] Directeur de la publication (Amadou Sadjo Diallo) : nom confirmé par l'intéressé.
 - [ ] Statut juridique, adresse, numéro d'immatriculation : renseignés, ou choix assumé de ne pas les publier (à valider avec un juriste tunisien).
 - [ ] Hébergeur cité = hébergeur réel (Cloudflare Workers).
-- [ ] Adresse e-mail publique (santeviatunis216@gmail.com) : bien celle de Siminkotech.
+- [ ] Adresse e-mail publique (contact@siminkotech.com) : bien celle de Siminkotech.
 - [ ] Durée de conservation de 3 ans : conforme à votre pratique réelle.
 - [ ] Droit à l'image : accord écrit des personnes dont la photo est publiée.
 - [ ] Déclaration éventuelle auprès de l'autorité tunisienne de protection des données (INPDP) : à vérifier avec un juriste.

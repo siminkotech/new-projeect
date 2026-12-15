@@ -1,7 +1,7 @@
 /* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
 window.CONTENT = {
   "numero": "21651555603",
-  "email": "santeviatunis216@gmail.com",
+  "email": "contact@siminkotech.com",
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
   "textes": {
@@ -77,14 +77,15 @@ window.CONTENT = {
        La section « Ce que disent nos clients » apparaît toute seule dès qu’il y a au moins un avis. */
   ],
   "equipe": {
-      "titre": "Qui est derrière Siminkotech",
+      "titre": "L’équipe Siminkotech Group",
+      "sous": "Une équipe dynamique qui conçoit des sites, des boutiques en ligne avec commandes sur WhatsApp et des solutions numériques. Nous vous écoutons, nous avançons avec vous et nous restons disponibles après la mise en ligne.",
       "membres": [
         {
           "nom": "Amadou Sadjo Diallo",
-          "role": "Fondateur de Siminkotech",
-          "bio": "Licence en informatique à l’Université Centrale de Tunis (2021–2023). Je crée des sites et des boutiques en ligne avec commandes sur WhatsApp.",
+          "role": "Fondateur",
+          "bio": "Avec l’équipe Siminkotech Group, il accompagne votre projet, de la première idée à la mise en ligne.",
           "photo": "equipe-1.webp",
-          "lien": "https://github.com/siminkotech"
+          "signature": "SIMINKOTECH_GROUP"
         }
       ]
   },

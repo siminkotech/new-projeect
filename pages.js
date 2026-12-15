@@ -29,7 +29,7 @@ ${opt.ld ? '<script type="application/ld+json">' + opt.ld + '</script>\n' : ''}<
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa(opt.wa || 'Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
-<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="./#blog">Blog</a><a href="./#contact">Contact</a></nav>
+<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="temoignages">Témoignages</a><a href="./#blog">Blog</a><a href="./#contact">Contact</a></nav>
 <main><article class="art">
 ${inner}
 </article></main>
@@ -73,5 +73,16 @@ ${inner}
   // Page 404 (Cloudflare Workers la sert pour toute adresse inconnue ; sans elle, il renverrait l'accueil avec un code 200)
   pages['404.html'] = shell('404.html', 'Page introuvable', 'Cette page n’existe pas ou a été déplacée. Retournez à l’accueil Siminkotech.', `<h1>Page introuvable</h1><p>Cette adresse n’existe pas ou a été déplacée.</p><p><a class="btn btn-wa" href="${BASE}">Retour à l’accueil</a></p>`)
     .replace('content="index, follow, max-image-preview:large"', 'content="noindex, follow"').replace('<link rel="canonical" href="' + U('404.html') + '">', '').replace('<head>', '<head>\n<base href="' + BASE + '">');
+  // Page Témoignages : n'affiche que les vrais avis de content.js > temoignages
+  const avis = (C.temoignages || []).filter((t) => t && String(t.nom || '').trim() && String(t.texte || '').trim());
+  const liste = avis.length ? '<div class="tms">' + avis.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div>'
+    : '<p>Aucun témoignage publié pour le moment : Siminkotech est nouveau. Le vôtre peut être le premier.</p>';
+  pages['temoignages.html'] = shell('temoignages.html', 'Témoignages clients', 'Siminkotech est nouveau : les 4 premiers clients bénéficient de 20 % de remise en acceptant de témoigner après leur projet.', `<h1>Témoignages clients</h1>
+<div class="offer"><p class="pct">−20 %</p><div><h2>Pour nos 4 premiers clients</h2><p>Siminkotech est nouveau. Les 4 premiers clients bénéficient d’une remise de 20 % en acceptant de témoigner.</p></div></div>
+<h2>Comment ça marche ?</h2>
+<ol><li>Vous demandez un devis en précisant que vous acceptez de témoigner.</li><li>La remise de 20 % est appliquée à votre devis.</li><li>Une fois le projet livré, vous donnez votre avis, en toute sincérité.</li><li>Nous le publions sur cette page avec votre accord.</li></ol>
+<p><a class="btn btn-wa" href="${esc(wa('Bonjour, je souhaite profiter de la remise de 20 % et j’accepte de témoigner après mon projet.'))}" target="_blank" rel="noopener noreferrer">Demander la remise sur WhatsApp</a></p>
+<h2>Ce que disent nos clients</h2>
+${liste}`);
   return { pages, shell, TEL };
 };

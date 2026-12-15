@@ -8,7 +8,7 @@ if (process.env.CF_PAGES && !process.env.SITE_URL) { console.error('ERREUR : ajo
 if (process.env.SITE_URL && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(process.env.SITE_URL)) { console.error('ERREUR : SITE_URL doit être de la forme https://domaine (sans chemin).'); process.exit(1); }
 const BASE = (process.env.SITE_URL || 'https://siminkotech.com/').replace(/\/*$/, '/');
 // Date de dernière modification réelle du site (AAAA-MM-JJ) : sert au sitemap et aux pages légales. À changer quand le contenu change vraiment.
-const MAJ = '2026-12-12';
+const MAJ = '2026-12-15';
 const GH = /\.github\.io\//.test(BASE), HOST = GH ? 'github' : 'cloudflare';
 const U = (f) => BASE + (GH ? f : f.replace(/\.html$/, '')); // Cloudflare Pages retire « .html » : l'adresse canonique est celle sans extension
 const w = {}; vm.runInNewContext(fs.readFileSync('content.js', 'utf8'), { window: w }); const C = w.CONTENT;
@@ -35,17 +35,17 @@ const g = EQ.groupe || {}, gOk = okImg(g.photo);
 if (membres.length || gOk) {
   const cartes = membres.map((m) => {
     const img = okImg(m.photo); if (!img) eqWarn.push('photo introuvable pour ' + m.nom + ' (' + (m.photo || 'champ vide') + ')');
-    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + (safeUrl(m.lien) ? '<a href="' + esc(m.lien) + '" target="_blank" rel="noopener noreferrer">Voir mon GitHub</a>' : '') + '</article>';
+    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + (m.signature ? '<p class="sig">' + esc(m.signature) + '</p>' : '') + '</article>';
   }).join('');
   if (g.photo && !gOk) eqWarn.push('photo collective introuvable (' + g.photo + ')');
   eqHtml = '<section class="soft" id="equipe"><div class="wrap"><div class="head"><h2>' + esc(EQ.titre || 'Notre équipe') + '</h2>' + (EQ.sous ? '<p>' + esc(EQ.sous) + '</p>' : '') + '</div>' + (membres.length ? '<div class="team">' + cartes + '</div>' : '') + (gOk ? '<figure class="group"><img src="' + esc(g.photo) + '" width="1200" height="675" loading="lazy" decoding="async" alt="' + esc(g.alt || "L’équipe Siminkotech") + '">' + (g.legende ? '<figcaption>' + esc(g.legende) + '</figcaption>' : '') + '</figure>' : '') + '</div></section>';
-  eqNav = '<li><a href="#equipe">Fondateur</a></li>';
+  eqNav = '<li><a href="#equipe">Équipe</a></li>';
 }
 mark('E', eqHtml);
 mark('EN', eqNav);
 // avis clients : la section n'apparaît que s'il y a de vrais avis dans content.js > temoignages (rien n'est inventé)
 { const TM = (C.temoignages || []).filter((t) => t && String(t.nom || '').trim() && String(t.texte || '').trim());
-  mark('TM', TM.length ? '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Ce que disent nos clients</h2></div><div class="tms">' + TM.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div></div></section>' : ''); }
+  mark('TM', TM.length ? '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Ce que disent nos clients</h2></div><div class="tms">' + TM.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div><p class="more"><a href="temoignages.html">Voir la page témoignages</a></p></div></section>' : '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Offre de lancement : 20 % de remise</h2><p>Siminkotech est nouveau : nos 4 premiers clients bénéficient de 20 % de remise en acceptant de témoigner.</p><p><a class="btn btn-cyan" href="temoignages.html">Découvrir l’offre</a></p></div></div></section>'); }
 if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
 mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<p><b>' + x[0] + ' :</b> ' + esc(x[1]) + '</p>').join('') + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '<a href="#contact">Me contacter</a>') + '</div></div>').join(''));
@@ -66,7 +66,7 @@ posts.forEach((p) => fs.writeFileSync(p.slug + '.html', page(p)));
 ['a-propos.html', 'realisations.html'].forEach((f) => { if (fs.existsSync(f)) fs.unlinkSync(f); }); // pages supprimées (fusionnées dans l'accueil)
 const extra = X.pages; let todo = 0;
 Object.keys(extra).forEach((f) => { fs.writeFileSync(f, extra[f]); todo += (extra[f].match(/À COMPLÉTER/g) || []).length; });
-fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, MAJ]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html'].map((f) => [U(f), MAJ])).concat(posts.map((p) => [U(p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
+fs.writeFileSync('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + [[BASE, MAJ]].concat(['mentions-legales.html', 'confidentialite.html', 'cookies.html', 'temoignages.html'].map((f) => [U(f), MAJ])).concat(posts.map((p) => [U(p.slug + '.html'), p.date])).map((u) => '  <url><loc>' + u[0] + '</loc><lastmod>' + u[1] + '</lastmod></url>').join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n');
 if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
 // Dossier publié (Cloudflare Pages : « Build output directory » = dist) : uniquement les fichiers du site, jamais build.js, worker/, notes ni brouillons.
