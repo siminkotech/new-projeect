@@ -82,23 +82,194 @@ window.CONTENT = {
     { "label": "Facebook", "url": "https://www.facebook.com/share/1KprxX7N7k/" }
   ],
   "equipe": {
-      "titre": "L’équipe Siminkotech Group",
-      "sous": "Une équipe dynamique qui conçoit des sites, des boutiques en ligne avec commandes sur WhatsApp et des solutions numériques. Nous vous écoutons, nous avançons avec vous et nous restons disponibles après la mise en ligne. Nous sommes basés en Tunisie.",
-      "membres": [
-        {
-          "nom": "Amadou Sadjo Diallo",
-          "role": "Fondateur",
-          "bio": "Avec l’équipe Siminkotech Group, il accompagne votre projet, de la première idée à la mise en ligne.",
-          "photo": "equipe-1.webp",
-          "signature": "SIMINKOTECH_GROUP",
-          "liens": [
-            { "label": "LinkedIn", "url": "https://www.linkedin.com/in/siminko-tech-4489a6427" },
-            { "label": "TikTok", "url": "https://www.tiktok.com/@siminkotech" },
-            { "label": "Facebook", "url": "https://www.facebook.com/share/1KprxX7N7k/" },
-            { "label": "GitHub", "url": "https://github.com/siminkotech" }
-          ]
-        }
-      ]
+    "badge": "NOTRE ÉQUIPE",
+    "titre": "Quatre talents, une vision commune.",
+    "sous": "Derrière chaque solution innovante, il y a une équipe engagée. Découvrez les personnes qui donnent vie aux projets de Siminkotech.",
+    "membres": [
+      {
+        "id": "amadou",
+        "nom": "Amadou Sadjo Diallo",
+        "affiche": "Amadou Sadjo Diallo",
+        "role": "Responsable technique",
+        "photo": "equipe-amadou-sadjo-diallo.webp",
+        "w": 800,
+        "h": 1000,
+        "pos": "50% 18%",
+        "alt": "Portrait d’Amadou Sadjo Diallo, responsable technique de Siminkotech",
+        "positionnement": "Celui qui transforme les idées en solutions technologiques concrètes.",
+        "bio": "Il conçoit et développe les solutions numériques de Siminkotech, de l’architecture technique jusqu’au produit final.",
+        "resp": [
+          "Conception et développement des solutions numériques",
+          "Architecture technique des projets",
+          "Supervision de la qualité technique"
+        ],
+        "detail": [
+          "Conception et développement des solutions numériques.",
+          "Programmation et développement Front-end / Back-end.",
+          "Architecture technique des projets.",
+          "Intégration des API et des technologies.",
+          "Transformation des idées en produits fonctionnels.",
+          "Supervision de la qualité technique.",
+          "Maintenance et amélioration des solutions."
+        ],
+        "competences": [
+          "Front-end",
+          "Back-end",
+          "Architecture",
+          "API",
+          "Qualité"
+        ],
+        "liens": [
+          {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/siminko-tech-4489a6427"
+          },
+          {
+            "label": "TikTok",
+            "url": "https://www.tiktok.com/@siminkotech"
+          },
+          {
+            "label": "Facebook",
+            "url": "https://www.facebook.com/share/1KprxX7N7k/"
+          },
+          {
+            "label": "GitHub",
+            "url": "https://github.com/siminkotech"
+          }
+        ]
+      },
+      {
+        "id": "rahmatoulaye",
+        "nom": "Rahmatoulaye",
+        "affiche": "Rahmatoulaye",
+        "role": "Responsable stratégie et marketing",
+        "photo": "equipe-rahmatoulaye.webp",
+        "w": 1200,
+        "h": 814,
+        "pos": "52% 12%",
+        "alt": "Portrait de Rahmatoulaye, responsable stratégie et marketing de Siminkotech",
+        "positionnement": "Celle qui construit la stratégie, développe la marque et accompagne la croissance de Siminkotech.",
+        "bio": "Elle définit la stratégie de développement et fait rayonner la marque auprès des clients et des partenaires.",
+        "resp": [
+          "Stratégie de développement et marketing digital",
+          "Positionnement et image de marque",
+          "Acquisition et fidélisation des clients"
+        ],
+        "detail": [
+          "Élaboration de la stratégie de développement.",
+          "Marketing digital.",
+          "Positionnement et image de marque.",
+          "Développement commercial.",
+          "Étude des besoins du marché.",
+          "Acquisition et fidélisation des clients.",
+          "Développement des partenariats."
+        ],
+        "competences": [
+          "Stratégie",
+          "Marketing digital",
+          "Image de marque",
+          "Développement commercial",
+          "Partenariats"
+        ]
+      },
+      {
+        "id": "thierno",
+        "nom": "Thierno Madjou Diallo",
+        "affiche": "Thierno Madjou Diallo",
+        "role": "Responsable RH et communication",
+        "photo": "equipe-thierno-madjou-diallo.webp",
+        "w": 960,
+        "h": 959,
+        "pos": "50% 12%",
+        "alt": "Portrait de Thierno Madjou Diallo, responsable RH et communication de Siminkotech",
+        "positionnement": "Celui qui veille à la cohésion humaine, à l’organisation et à la communication de l’entreprise.",
+        "bio": "Il anime la vie de l’équipe et porte la voix de Siminkotech, en interne comme à l’extérieur.",
+        "resp": [
+          "Gestion des ressources humaines",
+          "Communication institutionnelle et digitale",
+          "Culture d’entreprise et cohésion d’équipe"
+        ],
+        "detail": [
+          "Gestion des ressources humaines.",
+          "Organisation interne et coordination des collaborateurs.",
+          "Communication institutionnelle.",
+          "Communication digitale et relations publiques.",
+          "Développement de la culture d’entreprise.",
+          "Coordination des activités de communication.",
+          "Contribution à la cohésion de l’équipe."
+        ],
+        "competences": [
+          "Ressources humaines",
+          "Communication",
+          "Relations publiques",
+          "Culture d’entreprise",
+          "Coordination"
+        ]
+      },
+      {
+        "id": "mamadou",
+        "nom": "Mamadou Diallo",
+        "affiche": "Mamadou Diallo",
+        "role": "Responsable des projets",
+        "photo": "equipe-mamadou-diallo.webp",
+        "w": 572,
+        "h": 715,
+        "pos": "50% 10%",
+        "alt": "Portrait de Mamadou Diallo, responsable des projets de Siminkotech",
+        "positionnement": "Celui qui transforme les besoins des clients en projets structurés et veille à leur bonne réalisation.",
+        "bio": "Il planifie, coordonne et suit chaque projet pour garantir des livrables dans les délais et des clients satisfaits.",
+        "resp": [
+          "Planification et organisation des étapes",
+          "Suivi des délais et des livrables",
+          "Suivi de la satisfaction client"
+        ],
+        "detail": [
+          "Planification des projets.",
+          "Organisation des différentes étapes.",
+          "Coordination des équipes.",
+          "Suivi des délais et des livrables.",
+          "Gestion des priorités.",
+          "Suivi de la satisfaction client.",
+          "Contrôle de l’avancement des projets."
+        ],
+        "competences": [
+          "Planification",
+          "Gestion de projet",
+          "Coordination",
+          "Suivi des livrables",
+          "Relation client"
+        ]
+      }
+    ],
+    "domainesTitre": "Nos domaines d’expertise",
+    "domainesSous": "Quatre expertises complémentaires pour mener chaque projet de l’idée à la mise en ligne.",
+    "domaines": [
+      {
+        "icone": "code",
+        "titre": "Technologie et développement",
+        "texte": "Sites, boutiques et applications conçus sur mesure, solides et faciles à faire évoluer."
+      },
+      {
+        "icone": "chart",
+        "titre": "Stratégie et marketing",
+        "texte": "Une vision claire, une marque forte et des actions pour attirer et fidéliser vos clients."
+      },
+      {
+        "icone": "people",
+        "titre": "Ressources humaines et communication",
+        "texte": "Une équipe soudée et une communication cohérente, en interne comme auprès du public."
+      },
+      {
+        "icone": "flow",
+        "titre": "Gestion et coordination des projets",
+        "texte": "Des projets bien planifiés, des délais tenus et un suivi attentif jusqu’à votre satisfaction."
+      }
+    ],
+    "cta": {
+      "titre": "Ensemble, construisons les solutions de demain.",
+      "texte": "Vous avez une idée, un projet ou un besoin numérique ? Notre équipe est prête à vous accompagner.",
+      "wa": "Bonjour, je voudrais démarrer un projet avec Siminkotech."
+    }
   },
   "galerie": [
       {

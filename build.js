@@ -26,19 +26,41 @@ const IC = [...h.matchAll(/<a class="mt"[^>]*>(<svg[\s\S]*?<\/svg>)/g)].map((m) 
 const K = [['Site Vitrine','Créer votre site'],['Boutique en Ligne','Lancer votre boutique'],['Réseaux Sociaux','Booster votre présence'],['Publicité Digitale','Accroître vos ventes'],['Création Graphique','Commander'],['Maintenance','Assurer votre site']];
 mark('K', C.tarifs.filter((t) => !t.surDevis).map((t, i) => '<article>' + (IC[i] || '') + '<h3>' + esc((K[i] || [t.nom])[0]) + '</h3><small>À partir de</small><p><b>' + fmt(t.prix) + '</b> ' + esc(t.unite.replace(' / ', '/')) + '</p><a href="#contact">' + esc((K[i] || [0, 'Commander'])[1]) + ' →</a></article>').join(''));
 mark('T', C.tarifs.map((t) => '<tr><td><b>' + esc(t.nom) + '</b></td><td>' + esc(t.inclus) + '</td><td class="px"><span>' + (t.surDevis ? 'Sur devis' : 'À partir de ' + fmt(t.prix) + ' ' + esc(t.unite)) + '</span><a class="rowcta" href="#contact" data-s="' + esc(SVC[t.nom] || t.nom) + '">Demander un devis</a></td></tr>').join(''));
-// section équipe : n'apparaît que si au moins un membre a un nom dans content.js > equipe (rien n'est inventé)
+// section équipe : page de présentation (hero, 4 profils, expertises, appel à l'action) + modale des fiches ; tout vient de content.js > equipe (rien n'est inventé)
 const EQ = C.equipe || {}, okImg = (u) => /^[\w\-\/.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u), eqWarn = [];
 const membres = (EQ.membres || []).filter((m) => m && String(m.nom || '').trim());
 const initiales = (n) => String(n).trim().split(/\s+/).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+const svg = (d, n) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="' + (n || 26) + '" height="' + (n || 26) + '">' + d + '</svg>';
+const ICO = {
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  chart: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.3c2 .7 3.5 2.7 3.5 5.7"/>',
+  flow: '<rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v2.5a2 2 0 0 0 2 2H12M17.5 9v2.5a2 2 0 0 1-2 2H12M12 13.5V15"/>'
+};
+// décor « réseau » du hero : lignes, nœuds et formes géométriques (purement décoratif)
+const NET = '<svg class="eq-net" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="eqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00C2FF" stop-opacity=".75"/><stop offset="1" stop-color="#17263D" stop-opacity=".1"/></linearGradient></defs>'
+  + '<g fill="none" stroke="url(#eqg)" stroke-width="1.2"><path class="fl" d="M40 320 L190 210 L330 260 L480 130 L640 190 L770 70"/><path class="fl" d="M120 60 L250 120 L330 260 M480 130 L520 320 L690 300 L640 190"/><rect x="560" y="40" width="90" height="90" rx="14" transform="rotate(14 605 85)"/><circle cx="110" cy="250" r="64"/><path d="M690 330l40-70 40 70z"/></g>'
+  + '<g fill="#00C2FF">' + [[40, 320], [190, 210], [330, 260], [480, 130], [640, 190], [770, 70], [120, 60], [250, 120], [520, 320], [690, 300]].map((p, i) => '<circle class="nd" style="--i:' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="4"/>').join('') + '</g></svg>';
+const cards = membres.map((m, i) => {
+  const img = okImg(m.photo); if (!img) eqWarn.push('photo introuvable pour ' + m.nom + ' (' + (m.photo || 'champ vide') + ')');
+  const resp = (m.resp || []).map((r) => '<li>' + esc(r) + '</li>').join(''), tags = (m.competences || []).slice(0, 4).map((t) => '<li>' + esc(t) + '</li>').join('');
+  return '<article class="pcard" id="profil-' + esc(m.id || 'm' + i) + '"><div class="pph">' + (img ? '<img src="' + esc(m.photo) + '" width="' + (+m.w || 800) + '" height="' + (+m.h || 1000) + '" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '" style="--op:' + esc(m.pos || '50% 20%') + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '<span class="pn" aria-hidden="true">0' + (i + 1) + '</span></div>'
+    + '<div class="pbody"><h3>' + esc(m.affiche || m.nom) + '</h3><p class="prole">' + esc(m.role) + '</p>' + (m.bio ? '<p class="pbio">' + esc(m.bio) + '</p>' : '')
+    + (resp ? '<ul class="presp" aria-label="Principales responsabilités">' + resp + '</ul>' : '') + (tags ? '<ul class="ptags" aria-label="Compétences">' + tags + '</ul>' : '')
+    + '<button class="btn btn-line pbtn" type="button" data-profil="' + esc(m.id || 'm' + i) + '" aria-haspopup="dialog">Découvrir le profil <span class="ar" aria-hidden="true">→</span><span class="sr"> de ' + esc(m.affiche || m.nom) + '</span></button></div></article>';
+}).join('');
+const doms = (EQ.domaines || []).map((d) => '<article class="dom"><span class="di">' + svg(ICO[d.icone] || ICO.code) + '</span><h3>' + esc(d.titre) + '</h3><p>' + esc(d.texte) + '</p></article>').join('');
+const cta = EQ.cta || {};
 let eqHtml = '', eqNav = '';
-const g = EQ.groupe || {}, gOk = okImg(g.photo);
-if (membres.length || gOk) {
-  const cartes = membres.map((m) => {
-    const liens = (Array.isArray(m.liens) ? m.liens : []).filter((l) => l && String(l.label || '').trim() && safeUrl(l.url)); const img = okImg(m.photo); if (!img) eqWarn.push('photo introuvable pour ' + m.nom + ' (' + (m.photo || 'champ vide') + ')');
-    return '<article class="member"><div class="ph">' + (img ? '<img src="' + esc(m.photo) + '" width="800" height="1000" loading="lazy" decoding="async" alt="' + esc(m.alt || 'Portrait de ' + m.nom) + '">' : '<b aria-hidden="true">' + esc(initiales(m.nom)) + '</b>') + '</div><h3>' + esc(m.nom) + '</h3>' + (m.role ? '<p class="role">' + esc(m.role) + '</p>' : '') + (m.bio ? '<p class="bio">' + esc(m.bio) + '</p>' : '') + (m.signature ? '<p class="sig">' + esc(m.signature) + '</p>' : '') + (liens.length ? '<p class="lk">' + liens.map((l) => '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(l.label + ' de ' + m.nom) + '">' + esc(l.label) + '</a>').join('') + '</p>' : '') + '</article>';
-  }).join('');
-  if (g.photo && !gOk) eqWarn.push('photo collective introuvable (' + g.photo + ')');
-  eqHtml = '<section class="soft" id="equipe"><div class="wrap"><div class="head"><h2>' + esc(EQ.titre || 'Notre équipe') + '</h2>' + (EQ.sous ? '<p>' + esc(EQ.sous) + '</p>' : '') + '</div>' + (membres.length ? '<div class="team">' + cartes + '</div>' : '') + (gOk ? '<figure class="group"><img src="' + esc(g.photo) + '" width="1200" height="675" loading="lazy" decoding="async" alt="' + esc(g.alt || "L’équipe Siminkotech") + '">' + (g.legende ? '<figcaption>' + esc(g.legende) + '</figcaption>' : '') + '</figure>' : '') + '</div></section>';
+if (membres.length) {
+  eqHtml = '<section class="eq" id="equipe" aria-labelledby="eq-titre">'
+    + '<div class="eq-hero dark">' + NET + '<div class="wrap"><span class="tag">' + esc(EQ.badge || 'NOTRE ÉQUIPE') + '</span><h2 id="eq-titre">' + esc(EQ.titre || 'Notre équipe') + '</h2>' + (EQ.sous ? '<p>' + esc(EQ.sous) + '</p>' : '') + '</div></div>'
+    + '<div class="eq-profils"><div class="wrap"><div class="pgrid">' + cards + '</div></div></div>'
+    + (doms ? '<div class="eq-dom"><div class="wrap"><div class="head"><h2>' + esc(EQ.domainesTitre || 'Nos domaines d’expertise') + '</h2>' + (EQ.domainesSous ? '<p>' + esc(EQ.domainesSous) + '</p>' : '') + '</div><div class="doms">' + doms + '</div></div></div>' : '')
+    + (cta.titre ? '<div class="eq-cta dark"><div class="wrap"><h2>' + esc(cta.titre) + '</h2><p>' + esc(cta.texte || '') + '</p><div class="eq-btns"><a class="btn btn-cyan" data-wa="' + esc(cta.wa || 'Bonjour, je voudrais démarrer un projet avec Siminkotech.') + '" href="' + esc(wa(cta.wa || 'Bonjour, je voudrais démarrer un projet avec Siminkotech.')) + '" target="_blank" rel="noopener noreferrer">Démarrer un projet</a><a class="btn btn-white" href="#contact">Nous contacter</a></div></div></div>' : '')
+    + '</section>'
+    + '<div class="pm" id="pm" hidden><div class="pm-bg" data-close></div><div class="pm-box" role="dialog" aria-modal="true" aria-labelledby="pm-nom" tabindex="-1"><button class="pm-x" type="button" data-close aria-label="Fermer la fiche">' + svg('<path d="M6 6l12 12M18 6 6 18"/>', 22) + '</button>'
+    + '<div class="pm-ph"><img id="pm-img" alt="" width="800" height="1000"></div><div class="pm-tx"><p class="prole" id="pm-role"></p><h3 id="pm-nom"></h3><p class="pm-pos" id="pm-pos"></p><p id="pm-bio"></p><h4>Responsabilités</h4><ul class="pm-resp" id="pm-resp"></ul><h4>Compétences</h4><ul class="ptags" id="pm-tags"></ul><p class="pm-lk" id="pm-lk"></p></div></div></div>';
   eqNav = '<li><a href="#equipe">Équipe</a></li>';
 }
 mark('E', eqHtml);
@@ -48,7 +70,7 @@ mark('S', (C.reseaux || []).filter((r) => r && String(r.label || '').trim() && s
 // avis clients : la section n'apparaît que s'il y a de vrais avis dans content.js > temoignages (rien n'est inventé)
 { const TM = (C.temoignages || []).filter((t) => t && String(t.nom || '').trim() && String(t.texte || '').trim());
   mark('TM', TM.length ? '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Ce que disent nos clients</h2></div><div class="tms">' + TM.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div><p class="tmnote">Les clients du programme de lancement ont bénéficié d’une remise de 20 % en échange de leur avis.</p><p class="more"><a href="temoignages.html">Voir la page témoignages</a></p></div></section>' : '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Offre de lancement : 20 % de remise</h2><p>Siminkotech est nouveau : nos 4 premiers clients bénéficient de 20 % de remise en acceptant de témoigner.</p><p><a class="btn btn-cyan" href="temoignages.html">Découvrir l’offre</a></p></div></div></section>'); }
-if (!membres.length && !gOk) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
+if (!membres.length) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
 mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<p><b>' + x[0] + ' :</b> ' + esc(x[1]) + '</p>').join('') + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '') + '</div></div>').join(''));
 mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
