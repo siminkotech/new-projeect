@@ -83,7 +83,7 @@ window.CONTENT = {
   ],
   "temoignages": [
     /* Ajoutez ici de VRAIS avis de clients (avec leur accord), par exemple :
-       { "nom": "Prénom N.", "role": "Boutique PC Confiance", "texte": "Ce que le client a écrit." }
+       { "nom": "Prénom N.", "entreprise": "Nom de l’entreprise", "texte": "Ce que le client a écrit." }
        La section « Ce que disent nos clients » apparaît toute seule dès qu’il y a au moins un avis. */
   ],
   "reseaux": [
@@ -284,7 +284,7 @@ window.CONTENT = {
   "galerie": [
       {
           "titre": "PC Confiance",
-          "cat": "Boutiques",
+          "cat": "Boutiques en ligne",
           "texte": "Boutique d’ordinateurs : panier, paiement à la livraison et commandes sur WhatsApp.",
           "besoin": "Présenter des ordinateurs et recevoir les commandes sans paiement en ligne.",
           "solution": "Catalogue avec panier, paiement à la livraison et commande envoyée sur WhatsApp.",
@@ -294,7 +294,7 @@ window.CONTENT = {
       },
       {
           "titre": "Alika – Maison de thé",
-          "cat": "Boutiques",
+          "cat": "Boutiques en ligne",
           "texte": "Boutique de thés et tisanes de bien-être : packs, panier et commandes sur WhatsApp.",
           "besoin": "Vendre des thés et tisanes en ligne, avec des prix en FCFA.",
           "solution": "Packs, panier, blog et commande envoyée sur WhatsApp.",
@@ -304,19 +304,32 @@ window.CONTENT = {
       },
       {
           "titre": "Santévia",
-          "cat": "Sites",
+          "cat": "Sites web",
           "texte": "Site de tourisme médical : cliniques certifiées, devis en ligne et contact WhatsApp.",
           "besoin": "Présenter une offre de tourisme médical et faciliter la prise de contact.",
           "solution": "Pages par spécialité, demande de devis et contact WhatsApp.",
           "tech": "HTML, CSS, JavaScript",
           "emoji": "🏥", "image": "real-santevia-v3.webp",
           "bientot": false
+      },
+      {
+          "titre": "Siminko-Tech",
+          "cat": "Applications",
+          "texte": "Notre application de gestion pour les commerçants, en cours de construction.",
+          "besoin": "Réunir clients, stocks, commandes, factures et paiements au même endroit.",
+          "solution": "Une application de gestion, pas encore disponible.",
+          "tech": "",
+          "emoji": "📱", "image": "app-visuel-v3.webp",
+          "bientot": true
       }
   ],
   "blog": [
     {
       "titre": "Vendre sur WhatsApp : par où commencer ?",
       "slug": "vendre-sur-whatsapp",
+      "categorie": "Vente en ligne",
+      "image": "hero.webp",
+      "imageAlt": "Exemple de boutique en ligne avec un bouton de commande WhatsApp",
       "date": "2026-12-05",
       "resume": "Les bases pour recevoir vos commandes directement sur WhatsApp.",
       "texte": "WhatsApp est déjà l’application que vos clients utilisent tous les jours. Pour vendre, présentez vos produits avec une belle photo, un prix clair et un bouton « Commander sur WhatsApp ». Le message arrive déjà rédigé : le client n’a plus qu’à l’envoyer. Répondez vite, confirmez la commande, puis organisez la livraison."
@@ -324,6 +337,9 @@ window.CONTENT = {
     {
       "titre": "Site vitrine ou boutique en ligne : que choisir ?",
       "slug": "site-vitrine-ou-boutique-en-ligne",
+      "categorie": "Sites web",
+      "image": "real-alika-v3.webp",
+      "imageAlt": "Page d’accueil de la boutique en ligne Alika",
       "date": "2026-12-05",
       "resume": "Comment choisir entre un site vitrine et une boutique en ligne selon votre activité et vos produits.",
       "texte": "Un site vitrine présente votre activité, vos horaires et vos contacts : idéal pour un médecin, un artisan ou un restaurant. Une boutique en ligne ajoute un catalogue et un panier : elle convient si vous vendez des produits. Vous pouvez commencer par un site vitrine, puis passer à la boutique quand votre activité grandit."
@@ -331,6 +347,9 @@ window.CONTENT = {
     {
       "titre": "Bien préparer les photos de vos produits",
       "slug": "photos-de-vos-produits",
+      "categorie": "Photo produit",
+      "image": "photo-produit.webp",
+      "imageAlt": "Prise de vue d’une paire de chaussures avec un téléphone sur trépied (image d’illustration)",
       "date": "2026-12-05",
       "resume": "Des conseils simples pour des photos de produits qui donnent envie d’acheter et inspirent confiance.",
       "texte": "Photographiez vos produits en pleine lumière du jour, sur un fond uni et propre. Prenez plusieurs angles, gardez la même ambiance pour toutes les photos et n’oubliez pas d’indiquer le prix et la taille. De bonnes photos augmentent la confiance des clients et facilitent la vente."
@@ -338,6 +357,9 @@ window.CONTENT = {
     {
       "titre": "Combien coûte un site web ?",
       "slug": "prix-site-web",
+      "categorie": "Budget",
+      "image": "hero-siminkotech.webp",
+      "imageAlt": "Personne consultant un site sur un ordinateur portable (image d’illustration)",
       "date": "2026-12-08",
       "resume": "Ce qui fait varier le prix d’un site, et nos tarifs de départ.",
       "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à {px:vitrine} et une boutique en ligne à {px:boutique}, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final et le mode de paiement sont toujours convenus avec vous sur WhatsApp avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
@@ -345,6 +367,9 @@ window.CONTENT = {
     {
       "titre": "Pourquoi utiliser une application de gestion pour votre commerce ?",
       "slug": "application-de-gestion-commerce",
+      "categorie": "Gestion",
+      "image": "app-visuel-v3.webp",
+      "imageAlt": "Visuel de l’application Siminko-Tech sur téléphone",
       "date": "2026-12-08",
       "resume": "Stock, ventes, factures : ce qu’une application change au quotidien.",
       "texte": "Beaucoup de commerçants notent leurs ventes dans un cahier, un tableur ou des messages WhatsApp. Cela marche au début, puis les erreurs arrivent : un produit en rupture que l’on croyait en stock, une facture oubliée, un paiement que l’on ne retrouve plus.\nUne application de gestion réunit au même endroit vos clients, vos produits, votre stock, vos commandes, vos factures et vos paiements. Vous voyez d’un coup d’œil ce qui se vend et ce qu’il reste à encaisser.\nSiminkotech construit Siminko-Tech, une application pensée pour les commerçants : elle est en construction et n’est pas encore disponible. Si votre activité demande quelque chose de plus précis, nous créons aussi des applications web de gestion sur mesure, sur devis."
@@ -352,6 +377,9 @@ window.CONTENT = {
     {
       "titre": "Comment apparaître sur Google quand on a un commerce local",
       "slug": "apparaitre-sur-google",
+      "categorie": "Référencement",
+      "image": "marketing-digital.webp",
+      "imageAlt": "Analyse de statistiques sur un écran d’ordinateur (image d’illustration)",
       "date": "2026-12-08",
       "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
       "texte": "Quand quelqu’un cherche « restaurant près de moi » ou « couturier dans ma ville », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."

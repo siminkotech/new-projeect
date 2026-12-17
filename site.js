@@ -49,31 +49,20 @@ function calc(){
 Px.apply(document);calc();
 document.addEventListener("skdevise",calc);
 
-// Galerie filtrable
-var cats=["Tous"];C.galerie.forEach(function(g){if(cats.indexOf(g.cat)<0)cats.push(g.cat);});
-function galerie(cat){
-  var box=document.getElementById("gal");box.textContent="";
-  C.galerie.filter(function(g){return cat==="Tous"||g.cat===cat;}).forEach(function(g){
-    var it=el("div","item"+(g.bientot?" soon":"")),tx=el("div","txt");
-    var pic=el("div","pic"),src=surImg(g.image);
-    if(src){var im=document.createElement("img");im.src=src;im.alt=g.titre||"Réalisation Siminkotech";im.loading="lazy";im.decoding="async";pic.appendChild(im);}else pic.textContent=g.emoji||"🌐";
-    it.appendChild(pic);tx.appendChild(el("h3",null,g.titre));tx.appendChild(el("p",null,g.texte));
-    [["Besoin",g.besoin],["Solution",g.solution],["Technologies",g.tech]].forEach(function(x){if(x[1]){var p=el("p");p.appendChild(el("b",null,x[0]+" : "));p.appendChild(document.createTextNode(x[1]));tx.appendChild(p);}});
-    if(sur(g.lien)){var a=el("a",null,"Voir le projet");a.href=sur(g.lien);a.target="_blank";a.rel="noopener noreferrer";tx.appendChild(a);}
-    it.appendChild(tx);box.appendChild(it);
+// Réalisations : filtres sur les fiches écrites par build.js
+(function(){
+  var chips=document.getElementById("chips"), vide=document.getElementById("pf-vide"), fiches=document.querySelectorAll("#gal .proj");
+  if(!chips) return;
+  ["Tous","Sites web","Boutiques en ligne","Applications","Design graphique","Communication digitale"].forEach(function(c,i){
+    var b=el("button",null,c); b.type="button"; b.setAttribute("aria-pressed",i===0);
+    b.addEventListener("click",function(){
+      chips.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x===b); });
+      var n=0; fiches.forEach(function(f){ var ok=c==="Tous"||f.getAttribute("data-cat")===c; f.hidden=!ok; if(ok){ n++; f.classList.remove("rv"); } });
+      vide.hidden=n>0;
+    });
+    chips.appendChild(b);
   });
-}
-cats.forEach(function(c,i){var b=el("button",null,c);b.type="button";b.setAttribute("aria-pressed",i===0);b.addEventListener("click",function(){document.querySelectorAll("#chips button").forEach(function(x){x.setAttribute("aria-pressed",x===b);});galerie(c);});document.getElementById("chips").appendChild(b);});
-galerie("Tous");
-
-// Blog (les articles vides sont ignorés)
-document.getElementById("posts").textContent="";
-C.blog.filter(function(p){return p.titre&&p.titre.trim();}).forEach(function(p){
-  var a=el("article","post");a.appendChild(el("small",null,new Date(p.date).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})));
-  a.appendChild(el("h3",null,p.titre));a.appendChild(el("p",null,p.resume));
-  var b=el("a",null,"Lire l’article");b.href=p.slug+".html";
-  a.appendChild(b);document.getElementById("posts").appendChild(a);
-});
+})();
 
 // Assistant
 var bb=document.getElementById("botbtn"),bot=document.getElementById("bot"),bl=document.getElementById("botlog"),bq=document.getElementById("botq");
@@ -159,12 +148,13 @@ document.querySelectorAll("[data-s]").forEach(function(a){
   a.addEventListener("click", function(){ document.getElementById("svc").value = a.getAttribute("data-s"); });
 });
 
-// Lien actif du menu selon la section visible
-var liens = document.querySelectorAll("nav a");
+// Lien actif du menu : la dernière rubrique dont le haut a dépassé le menu fixe (indépendant de l'ordre des liens)
+var liens = document.querySelectorAll("nav#menu a");
 function actif(){
-  var y = window.scrollY + 120, cur = liens[0];
-  liens.forEach(function(a){ var t = document.querySelector(a.getAttribute("href")); if(t && t.offsetTop <= y) cur = a; });
-  liens.forEach(function(a){ a.classList.toggle("act", a === cur); });
+  var seuil = document.querySelector("header").offsetHeight + 40, cur = liens[0], haut = -Infinity;
+  liens.forEach(function(a){ var t = document.querySelector(a.getAttribute("href")); if(!t) return; var y = t.getBoundingClientRect().top; if(y <= seuil && y > haut){ haut = y; cur = a; } });
+  if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = liens[liens.length-1];
+  liens.forEach(function(a){ a.classList.toggle("act", a === cur); if(a === cur) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
 }
 var hd = document.querySelector("header");
 function ombre(){ hd.classList.toggle("sc", window.scrollY > 8); }
@@ -172,17 +162,17 @@ window.addEventListener("scroll", function(){ actif(); ombre(); }, {passive:true
 
 // Apparition progressive au défilement (désactivée si l’appareil demande moins d’animations)
 var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-document.querySelectorAll(".card,.work .item,.post,.pcard,.dom,.eq-hero .wrap,.eq-cta .wrap,.tw,.dv,.steps li,.faq details,.band .wrap").forEach(function(n){
+document.querySelectorAll(".card,.proj,.post,.sec,.tm,.at-grid figure,.pcard,.dom,.eq-hero .wrap,.eq-cta .wrap,.tw,.dv,.steps li,.faq details,.band .wrap").forEach(function(n){
   if(!n.classList.contains("rv") && !(n.parentElement && n.parentElement.closest(".rv"))) n.classList.add("rv");
 });
-document.querySelectorAll(".cards,.work,.posts,.pgrid,.doms,.steps").forEach(function(g){ var i = 0; [].forEach.call(g.children, function(c){ c.style.setProperty("--d", (Math.min(i++, 5) * 0.08) + "s"); }); });
+document.querySelectorAll(".cards,.pf,.posts,.pgrid,.doms,.steps,.secs").forEach(function(g){ var i = 0; [].forEach.call(g.children, function(c){ c.style.setProperty("--d", (Math.min(i++, 5) * 0.08) + "s"); }); });
 var rv = document.querySelectorAll(".rv");
 function fini(n){ setTimeout(function(){ n.classList.remove("rv", "on"); n.style.removeProperty("--d"); }, 1000); }
 if(calme || !("IntersectionObserver" in window)){ rv.forEach(function(n){ n.classList.add("on"); fini(n); }); }
 else {
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); fini(e.target); io.unobserve(e.target); } });
-  }, {threshold: .12});
+  }, {threshold: .08});
   rv.forEach(function(n){ io.observe(n); });
 }
 
@@ -206,60 +196,138 @@ document.querySelectorAll(".faq details").forEach(function(d){
   });
 });
 
-// Formulaire : validation, puis envoi par e-mail (Worker Cloudflare) si content.js > formEndpoint est renseigné ; sinon WhatsApp.
-// Si l'envoi par e-mail échoue, la demande n'est jamais perdue : WhatsApp s'ouvre avec le message déjà rédigé.
-var t0=Date.now(),tsId=null;
+// Formulaires (contact et devis par secteur) : une seule chaîne d'envoi.
+// Envoi par e-mail (Worker Cloudflare) si content.js > formEndpoint est renseigné ; sinon WhatsApp.
+// Un succès n'est affiché que si le Worker répond { ok: true }. Si l'envoi échoue, la demande n'est pas perdue : WhatsApp.
+var t0=Date.now();
 var MAIL_OK=/^https:\/\//.test(C.formEndpoint||""), TS_OK=MAIL_OK&&!!C.turnstileSiteKey;
-var envoi=document.getElementById("envoi");
-if(MAIL_OK){
-  envoi.textContent="Envoyer";
-  var ct=document.querySelector('[data-t="contact.texte"]');
-  if(ct)ct.textContent=C.textes["contact.texteMail"]||"Remplissez le formulaire : votre demande nous parvient directement par e-mail. Vous pouvez aussi nous écrire sur WhatsApp.";
-}
 // Cloudflare Turnstile (anti-robot) : chargé seulement si formEndpoint et turnstileSiteKey sont renseignés
-if(TS_OK){var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=function(){tsId=window.turnstile.render("#ts",{sitekey:C.turnstileSiteKey});};document.head.appendChild(sc);}
-document.getElementById("form").addEventListener("submit", function(e){
-  e.preventDefault();
-  var nom=document.getElementById("nom"), tel=document.getElementById("tel"), err=document.getElementById("err");
-  [nom,tel].forEach(function(c){ c.classList.remove("bad"); c.removeAttribute("aria-invalid"); });
-  var erreur=function(c,m){ c.classList.add("bad"); c.setAttribute("aria-invalid","true"); err.textContent=m; c.focus(); };
-  if(!nom.value.trim()){ erreur(nom,"Indiquez votre nom."); return; }
-  if(tel.value.replace(/\D/g,"").length<8){ erreur(tel,"Indiquez un numéro de téléphone valide (8 chiffres minimum)."); return; }
-  err.textContent="";
-  var v=function(id){ return document.getElementById(id).value.trim(); };
-  var t="Bonjour, je m’appelle "+v("nom")+".\nService souhaité : "+v("svc")+".\nMon téléphone : "+v("tel")+".";
-  if(v("ent")) t+="\nEntreprise : "+v("ent")+".";
-  if(v("bud")) t+="\nBudget : "+v("bud")+".";
-  if(v("msg")) t+="\nMessage : "+v("msg");
-  // Anti-spam : champ piège, délai minimal, une demande toutes les 30 s
-  if(document.getElementById("site").value) return;
-  if(Date.now()-t0<3000){ err.textContent="Un instant, puis réessayez."; return; }
-  try{ var last=+sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ err.textContent="Votre message vient d’être envoyé. Patientez quelques secondes."; return; } }catch(x){}
+var tsPret=[], tsCharge=false;
+function turnstileDans(boite, fait){
+  if(!TS_OK) return;
+  var rendre=function(){ fait(window.turnstile.render(boite,{sitekey:C.turnstileSiteKey})); };
+  if(window.turnstile){ rendre(); return; }
+  tsPret.push(rendre);
+  if(tsCharge) return; tsCharge=true;
+  var sc=document.createElement("script"); sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async=true;
+  sc.onload=function(){ tsPret.splice(0).forEach(function(f){ f(); }); };
+  sc.onerror=function(){ tsCharge=false; tsPret.length=0; };
+  document.head.appendChild(sc);
+}
+// o : { data, texte (message WhatsApp), piege, zone (message d'état), bouton, tsId(), reussi(), redige() }
+function envoyer(o){
+  var z=o.zone;
+  var etat=function(m,ok){ z.textContent=m; z.classList.toggle("ok",!!ok); };
+  var lienWa=function(avant){ etat(avant); var a=el("a","btn btn-wa","Ouvrir WhatsApp avec mon message"); a.href=lien(o.texte); a.target="_blank"; a.rel="noopener noreferrer"; z.appendChild(a); };
+  if(o.piege) return;
+  if(Date.now()-t0<3000){ etat("Un instant, puis réessayez."); return; }
+  try{ var last=+sessionStorage.getItem("sk_last")||0; if(Date.now()-last<30000){ etat("Votre message vient d’être envoyé. Patientez quelques secondes."); return; } }catch(x){}
   var marque=function(){ try{ sessionStorage.setItem("sk_last",Date.now()); }catch(x){} };
-  // Pas de Worker configuré : WhatsApp directement
-  if(!MAIL_OK){ marque(); window.open(lien(t),"_blank","noopener,noreferrer"); return; }
-  var tok=tsId!==null&&window.turnstile ? window.turnstile.getResponse(tsId) : "";
-  if(TS_OK&&!tok){ err.textContent="Validez la vérification anti-robot, puis renvoyez."; return; }
-  err.textContent="Envoi en cours…"; envoi.disabled=true;
+  // Pas de Worker configuré : WhatsApp. Rien n'est transmis tant que le visiteur n'appuie pas sur « Envoyer » dans WhatsApp.
+  if(!MAIL_OK){
+    window.open(lien(o.texte),"_blank","noopener,noreferrer");
+    lienWa("Dernière étape : appuyez sur « Envoyer » dans WhatsApp pour nous transmettre votre demande. Si WhatsApp ne s’est pas ouvert : ");
+    if(o.redige) o.redige();
+    return;
+  }
+  var id=o.tsId(), tok=id!=null&&window.turnstile ? window.turnstile.getResponse(id) : "";
+  if(TS_OK&&!tok){ etat("Validez la vérification anti-robot, puis renvoyez."); return; }
+  etat("Envoi en cours…"); o.bouton.disabled=true;
   var ctl=window.AbortController ? new AbortController() : null, to=setTimeout(function(){ if(ctl) ctl.abort(); },12000);
-  var fin=function(){ clearTimeout(to); envoi.disabled=false; if(window.turnstile&&tsId!==null) try{ window.turnstile.reset(tsId); }catch(x){} };
-  // Plan de secours : lien WhatsApp visible (les navigateurs bloquent souvent une fenêtre ouverte après un envoi réseau) + tentative d'ouverture
-  var whatsapp=function(){
-    err.textContent="L’envoi par e-mail a échoué. Envoyez plutôt votre message sur WhatsApp : ";
-    var a=el("a","btn btn-wa","Ouvrir WhatsApp avec mon message"); a.href=lien(t); a.target="_blank"; a.rel="noopener noreferrer"; err.appendChild(a);
-    window.open(lien(t),"_blank","noopener,noreferrer");
-  };
-  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify({nom:v("nom"),ent:v("ent"),tel:v("tel"),svc:v("svc"),bud:v("bud"),msg:v("msg"),site:"",token:tok})})
-    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok!==false,d:d}; }); })
+  var fin=function(){ clearTimeout(to); o.bouton.disabled=false; if(window.turnstile&&id!=null) try{ window.turnstile.reset(id); }catch(x){} };
+  var secours=function(){ lienWa("L’envoi par e-mail a échoué. Envoyez plutôt votre message sur WhatsApp : "); window.open(lien(o.texte),"_blank","noopener,noreferrer"); };
+  var corps=o.data; corps.site=""; corps.token=tok;
+  fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl?ctl.signal:undefined,body:JSON.stringify(corps)})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return {s:r.status,ok:r.ok&&d.ok===true,d:d}; }); })
     .then(function(x){
       fin();
-      if(x.ok){ marque(); err.textContent="Merci, votre message est envoyé. Nous vous répondons vite."; document.getElementById("form").reset(); return; }
+      if(x.ok){ marque(); etat("Merci, votre demande est envoyée. Nous vous répondons vite.",true); o.reussi(); return; }
       // Erreur de saisie ou anti-robot : on l'explique ; panne du service : plan de secours WhatsApp
-      if(x.s===400||x.s===403){ err.textContent=(x.d.error ? x.d.error+". " : "")+(x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez."); return; }
-      whatsapp();
+      if(x.s===400||x.s===403){ etat((x.d.error ? x.d.error+". " : "")+(x.s===403 ? "Validez la vérification anti-robot puis renvoyez." : "Corrigez puis renvoyez.")); return; }
+      if(x.s===429){ etat("Trop de demandes : réessayez dans quelques minutes."); return; }
+      secours();
     })
-    .catch(function(){ fin(); whatsapp(); });
-});
+    .catch(function(){ fin(); secours(); });
+}
+// Validation : un message sous chaque champ fautif, le premier reçoit le focus
+function verifier(regles){
+  var premier=null;
+  regles.forEach(function(r){
+    var c=document.getElementById(r[0]), id=r[0]+"-err", m=document.getElementById(id), faux=!r[1](c.value.trim());
+    if(!m){ m=el("span","ferr"); m.id=id; c.parentNode.appendChild(m); c.setAttribute("aria-describedby",id); }
+    m.textContent=faux?r[2]:""; c.classList.toggle("bad",faux);
+    if(faux){ c.setAttribute("aria-invalid","true"); premier=premier||c; } else c.removeAttribute("aria-invalid");
+  });
+  if(premier) premier.focus();
+  return !premier;
+}
+var rempli=function(v){ return v.length>0; }, telOk=function(v){ return v.replace(/\D/g,"").length>=8 && !/[^\d\s+().-]/.test(v); };
+var val=function(id){ return document.getElementById(id).value.trim(); };
+
+// --- Formulaire de contact ---
+(function(){
+  var form=document.getElementById("form"), bouton=document.getElementById("envoi"), zone=document.getElementById("err"), tsId=null;
+  if(MAIL_OK){
+    bouton.textContent="Envoyer";
+    var ct=document.querySelector('[data-t="contact.texte"]');
+    if(ct)ct.textContent=C.textes["contact.texteMail"]||"Remplissez le formulaire : votre demande nous parvient directement par e-mail. Vous pouvez aussi nous écrire sur WhatsApp.";
+  }
+  turnstileDans("#ts",function(i){ tsId=i; });
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); zone.textContent="";
+    if(!verifier([["nom",rempli,"Indiquez votre nom."],["tel",telOk,"Indiquez un numéro de téléphone valide (8 chiffres minimum)."]])) return;
+    var t="Bonjour, je m’appelle "+val("nom")+".\nService souhaité : "+val("svc")+".\nMon téléphone : "+val("tel")+".";
+    if(val("ent")) t+="\nEntreprise : "+val("ent")+".";
+    if(val("bud")) t+="\nBudget : "+val("bud")+".";
+    if(val("msg")) t+="\nMessage : "+val("msg");
+    envoyer({data:{nom:val("nom"),ent:val("ent"),tel:val("tel"),svc:val("svc"),bud:val("bud"),msg:val("msg")}, texte:t, piege:!!val("site"),
+      zone:zone, bouton:bouton, tsId:function(){ return tsId; }, reussi:function(){ form.reset(); }});
+  });
+})();
+
+// --- Devis par secteur : une seule fenêtre, préremplie selon l'activité choisie ---
+(function(){
+  var dlg=document.getElementById("dq"); if(!dlg || typeof dlg.showModal!=="function") return; // sinon le lien WhatsApp reste actif
+  var form=document.getElementById("dq-form"), bouton=document.getElementById("dq-envoi"), zone=document.getElementById("dq-etat"), sec=document.getElementById("dq-sec");
+  var tsId=null, tsDemande=false, retour=null;
+  if(MAIL_OK) bouton.textContent="Envoyer ma demande";
+  function ouvrir(id, origine){
+    var i=-1; [].forEach.call(sec.options,function(o,n){ if(o.getAttribute("data-id")===id) i=n; });
+    if(i<0) return false;
+    retour=origine||null; sec.selectedIndex=i;
+    var o=sec.options[i];
+    document.getElementById("dq-titre").textContent="Devis : "+o.value;
+    document.getElementById("dq-svc").value=o.getAttribute("data-svc");
+    zone.textContent=""; zone.classList.remove("ok");
+    form.querySelectorAll(".ferr").forEach(function(m){ m.textContent=""; });
+    form.querySelectorAll(".bad").forEach(function(c){ c.classList.remove("bad"); c.removeAttribute("aria-invalid"); });
+    dlg.showModal(); document.body.classList.add("pm-lock"); dlg.scrollTop=0;
+    document.getElementById("dq-nom").focus({preventScroll:true});
+    if(TS_OK&&!tsDemande){ tsDemande=true; turnstileDans("#dq-ts",function(n){ tsId=n; }); }
+    return true;
+  }
+  document.querySelectorAll("a[data-secteur]").forEach(function(a){
+    a.setAttribute("aria-haspopup","dialog");
+    a.addEventListener("click",function(e){ if(ouvrir(a.getAttribute("data-secteur"),a)) e.preventDefault(); });
+  });
+  dlg.querySelector(".dq-x").addEventListener("click",function(){ dlg.close(); });
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener("close",function(){ document.body.classList.remove("pm-lock"); if(retour) retour.focus({preventScroll:true}); });
+  sec.addEventListener("change",function(){ document.getElementById("dq-titre").textContent="Devis : "+sec.value; });
+  form.addEventListener("submit",function(e){
+    e.preventDefault(); zone.textContent="";
+    if(!verifier([["dq-nom",rempli,"Indiquez votre nom et votre prénom."],["dq-ent",rempli,"Indiquez le nom de votre entreprise ou de votre activité."],
+      ["dq-tel",telOk,"Indiquez un numéro de téléphone valide (8 chiffres minimum)."],["dq-ville",rempli,"Indiquez votre ville en Guinée."],
+      ["dq-svc",rempli,"Choisissez le service recherché."],["dq-msg",function(v){ return v.length>=10; },"Décrivez votre projet en quelques mots (10 caractères minimum)."]])) return;
+    // Le secteur et la ville voyagent dans le message : le Worker existant les transmet sans modification
+    var msg="Secteur d’activité : "+sec.value+"\nVille : "+val("dq-ville")+"\n\n"+val("dq-msg");
+    var svc=(val("dq-svc")+" – "+sec.options[sec.selectedIndex].getAttribute("data-court")).slice(0,80);
+    var t="Bonjour, je demande un devis.\nNom : "+val("dq-nom")+"\nEntreprise : "+val("dq-ent")+"\nTéléphone : "+val("dq-tel")+"\nService : "+val("dq-svc")+(val("dq-bud")?"\nBudget : "+val("dq-bud"):"")+"\n"+msg;
+    envoyer({data:{nom:val("dq-nom"),ent:val("dq-ent"),tel:val("dq-tel"),svc:svc,bud:val("dq-bud"),msg:msg}, texte:t, piege:!!val("dq-site"),
+      zone:zone, bouton:bouton, tsId:function(){ return tsId; }, reussi:function(){ var s=sec.selectedIndex; form.reset(); sec.selectedIndex=s; }});
+  });
+  var q=/[?&]secteur=([a-z]+)/.exec(location.search); if(q) ouvrir(q[1]);
+})();
 
 (function(){
   var t=document.getElementById("toast"),h;
