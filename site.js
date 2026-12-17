@@ -83,8 +83,54 @@ var QR=[
   ["Délai",function(){return "Un site vitrine est prêt en 5 jours maximum après validation du projet et réception de vos contenus. Pour le reste, le délai est précisé au devis.";}],
   ["Hébergement",function(){return "L’hébergement est gratuit pendant 1 an. Le nom de domaine est proposé en option.";}]
 ];
+QR.push(["Paiement",function(){return "Le mode de paiement est convenu ensemble sur WhatsApp, avant le début du travail.";}]);
 QR.forEach(function(q){var b=el("button",null,q[0]);b.type="button";b.addEventListener("click",function(){dire(q[0],true);setTimeout(function(){dire(q[1]());},250);});bq.appendChild(b);});
 var w=el("a",null,"Parler sur WhatsApp");w.href=lien("Bonjour, j’ai une question sur vos services.");w.target="_blank";bq.appendChild(w);
+// Saisie libre (mots-clés) et demande de devis guidée : la demande remplit le formulaire de contact.
+(function(){
+  var etape=-1,dem={};
+  var QS=["Quel est votre nom ?","Votre numéro de téléphone (avec l’indicatif) ?","Décrivez votre besoin en une phrase."];
+  var form=el("form","bf"),champ=el("input"),ok=el("button",null,"Envoyer");
+  champ.type="text";champ.maxLength=300;champ.placeholder="Écrivez ici…";champ.setAttribute("aria-label","Votre message");champ.autocomplete="off";
+  ok.type="submit";form.appendChild(champ);form.appendChild(ok);bot.appendChild(form);
+  function devis(){etape=0;dem={};dire("Ces informations servent à vous recontacter. Écrivez « annuler » pour arrêter.");dire(QS[0]);champ.focus();}
+  function preparer(){
+    etape=-1;
+    document.getElementById("nom").value=dem.n;
+    document.getElementById("tel").value=dem.t;
+    document.getElementById("msg").value=dem.b;
+    dire("Merci "+dem.n+" ! Votre demande est prête dans le formulaire. Vérifiez le service souhaité, puis appuyez sur le bouton d’envoi.");
+    var a=el("button","vf","Voir le formulaire");a.type="button";
+    a.addEventListener("click",function(){ouvrirBot(false);document.getElementById("form").scrollIntoView({block:"start"});document.getElementById("svc").focus({preventScroll:true});});
+    bl.appendChild(a);bl.scrollTop=bl.scrollHeight;
+  }
+  function repondre(q){
+    for(var i=0;i<QR.length;i++)if(QR[i][0]===q){dire(QR[i][1]());return;}
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=champ.value.trim();if(!v)return;champ.value="";dire(v,true);
+    var n=v.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(etape>=0){
+      if(n==="annuler"){etape=-1;dire("Demande annulée.");return;}
+      if(etape===1&&v.replace(/\D/g,"").length<8){dire("Ce numéro semble trop court. Réessayez, ou écrivez « annuler ».");return;}
+      dem[["n","t","b"][etape]]=v;etape++;
+      if(etape<QS.length)dire(QS[etape]);else preparer();
+      return;
+    }
+    if(/devis|commander/.test(n))devis();
+    else if(/\b(prix|tarifs?|coute?|coutent)\b/.test(n))repondre("Les prix");
+    else if(/delai|combien de temps|\bjours?\b/.test(n))repondre("Délai");
+    else if(/heberg|domaine/.test(n))repondre("Hébergement");
+    else if(/paiement|payer/.test(n))repondre("Paiement");
+    else if(/service|proposez/.test(n))repondre("Vos services");
+    else if(/^(bonjour|salut|salam|bonsoir)/.test(n))dire("Bonjour ! Que puis-je faire pour vous ?");
+    else dire("Je n’ai pas compris. Choisissez un bouton, ou écrivez-nous sur WhatsApp.");
+  });
+  var d=el("button",null,"Demander un devis");d.type="button";
+  d.addEventListener("click",function(){dire("Demander un devis",true);devis();});
+  bq.insertBefore(d,w);
+})();
 // Ouvre/ferme l'assistant : le focus entre dans la fenêtre à l'ouverture, revient au bouton à la fermeture, Échap ferme.
 function ouvrirBot(o){
   bot.hidden=!o; bb.setAttribute("aria-expanded",o);
