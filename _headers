@@ -133,3 +133,59 @@
   Cache-Control: public, max-age=0, must-revalidate
 /vendre-sur-whatsapp
   Cache-Control: public, max-age=0, must-revalidate
+
+# Pages HTML : toujours revalider
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+/apparaitre-sur-google.html
+  Cache-Control: public, max-age=0, must-revalidate
+/application-de-gestion-commerce.html
+  Cache-Control: public, max-age=0, must-revalidate
+/confidentialite.html
+  Cache-Control: public, max-age=0, must-revalidate
+/cookies.html
+  Cache-Control: public, max-age=0, must-revalidate
+/googleee2861f28e15620a.html
+  Cache-Control: public, max-age=0, must-revalidate
+/guinee.html
+  Cache-Control: public, max-age=0, must-revalidate
+/mentions-legales.html
+  Cache-Control: public, max-age=0, must-revalidate
+/photos-de-vos-produits.html
+  Cache-Control: public, max-age=0, must-revalidate
+/prix-site-web.html
+  Cache-Control: public, max-age=0, must-revalidate
+/site-vitrine-ou-boutique-en-ligne.html
+  Cache-Control: public, max-age=0, must-revalidate
+/temoignages.html
+  Cache-Control: public, max-age=0, must-revalidate
+/vendre-sur-whatsapp.html
+  Cache-Control: public, max-age=0, must-revalidate
+/404
+  Cache-Control: public, max-age=0, must-revalidate
+/apparaitre-sur-google
+  Cache-Control: public, max-age=0, must-revalidate
+/application-de-gestion-commerce
+  Cache-Control: public, max-age=0, must-revalidate
+/confidentialite
+  Cache-Control: public, max-age=0, must-revalidate
+/cookies
+  Cache-Control: public, max-age=0, must-revalidate
+/googleee2861f28e15620a
+  Cache-Control: public, max-age=0, must-revalidate
+/guinee
+  Cache-Control: public, max-age=0, must-revalidate
+/mentions-legales
+  Cache-Control: public, max-age=0, must-revalidate
+/photos-de-vos-produits
+  Cache-Control: public, max-age=0, must-revalidate
+/prix-site-web
+  Cache-Control: public, max-age=0, must-revalidate
+/site-vitrine-ou-boutique-en-ligne
+  Cache-Control: public, max-age=0, must-revalidate
+/temoignages
+  Cache-Control: public, max-age=0, must-revalidate
+/vendre-sur-whatsapp
+  Cache-Control: public, max-age=0, must-revalidate
