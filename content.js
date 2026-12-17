@@ -1,11 +1,28 @@
 /* Contenu du site Siminkotech. Modifiez-le avec admin.html puis remplacez ce fichier. */
 window.CONTENT = {
   "numero": "21651555603",
+  "appel": "224627593500",
+  "adresse": { "rue": "Quartier Koloma II", "commune": "Ratoma", "ville": "Conakry", "pays": "Guinée", "codePays": "GN" },
   "email": "contact@siminkotech.com",
   "formEndpoint": "",
   "turnstileSiteKey": "0x4AAAAAAGmfg7QfP4kRZraO",
+  "seo": {
+    "accueil": {
+      "titre": "Création site web Guinée, Afrique et Europe | Siminkotech",
+      "description": "Sites web, boutiques en ligne et publicité pour toute activité en Guinée, en Afrique et en Europe. Site vitrine dès {px:vitrine}. Devis gratuit."
+    }
+  },
+  "faq": [
+    { "q": "En combien de temps mon site sera-t-il prêt ?", "a": "Un site vitrine est en ligne en 5 jours maximum après validation du projet et réception de vos contenus. Pour les autres projets, le délai est précisé dans le devis." },
+    { "q": "Quels sont les prix ?", "a": "Un site vitrine commence à {px:vitrine} et une boutique en ligne à {px:boutique}. Ce sont des prix de départ indicatifs, confirmés au devis : le prix final dépend de votre projet. Vous pouvez afficher les prix en GNF, FCFA ou USD." },
+    { "q": "Travaillez-vous avec les entreprises de Guinée ?", "a": "Oui. Nous accompagnons les activités de Guinée (commerce, restauration, santé, formation, BTP, transport, agriculture, services, associations…), ainsi que celles d’Afrique et d’Europe. Vous pouvez nous appeler ou nous écrire sur WhatsApp." },
+    { "q": "Comment commander ?", "a": "Cliquez sur « Commander sur WhatsApp » ou remplissez le formulaire de contact, puis nous discutons de votre projet." },
+    { "q": "Comment payer ?", "a": "Le mode de paiement est convenu ensemble sur WhatsApp, selon ce qui est possible pour vous, avant le début du travail." },
+    { "q": "Puis-je modifier mon site ensuite ?", "a": "Oui. La maintenance, l’ajout de produits et de nouveautés et le suivi sont possibles après la mise en ligne." },
+    { "q": "L’hébergement est-il compris ?", "a": "L’hébergement est gratuit pendant 1 an. Le nom de domaine (par exemple monsite.com) est proposé en option." }
+  ],
   "textes": {
-    "hero.sous": "Site web ou boutique en ligne adapté au mobile, dès 100 USD. Devis gratuit et hébergement offert 1 an.",
+    "hero.sous": "Site web ou boutique en ligne adapté au mobile, dès {px:vitrine}. Devis gratuit et hébergement offert 1 an.",
     "realisations.titre": "Nos réalisations",
     "realisations.sous": "Quelques projets réalisés.",
     "contact.titre": "Parlons de votre projet",
@@ -16,59 +33,52 @@ window.CONTENT = {
     {
       "nom": "Site vitrine",
       "inclus": "Jusqu’à 5 pages, adapté au mobile, bouton WhatsApp, hébergement gratuit 1 an",
-      "prix": 100,
-      "unite": "USD"
+      "cle": "vitrine"
     },
     {
       "nom": "Boutique en ligne",
       "inclus": "Catalogue de produits, panier, commandes sur WhatsApp, hébergement gratuit 1 an",
-      "prix": 200,
-      "unite": "USD"
+      "cle": "boutique"
     },
     {
       "nom": "Gestion des réseaux sociaux",
       "inclus": "Publications, réponses aux messages, calendrier éditorial",
-      "prix": 80,
-      "unite": "USD / mois"
+      "cle": "reseaux"
     },
     {
       "nom": "Publicité Facebook & Instagram",
       "inclus": "Création et suivi des campagnes (budget publicitaire en plus)",
-      "prix": 50,
-      "unite": "USD / mois"
+      "cle": "publicite"
     },
     {
       "nom": "Création graphique",
       "inclus": "Logo, affiche, flyer, carte de visite ou bannière",
-      "prix": 25,
-      "unite": "USD"
+      "cle": "graphique"
     },
     {
       "nom": "Application web de gestion sur mesure",
       "inclus": "Gestion de stock, ventes et achats, suivi du personnel, tableaux de bord adaptés à votre activité",
-      "prix": 0,
-      "unite": "USD",
+      "cle": "application",
       "surDevis": true
     },
     {
       "nom": "Maintenance et support",
       "inclus": "Mises à jour, ajout de produits, sauvegarde, assistance",
-      "prix": 15,
-      "unite": "USD / mois"
+      "cle": "maintenance"
     }
   ],
   "options": [
     {
       "nom": "Nom de domaine (1 an)",
-      "prix": 20
+      "cle": "domaine"
     },
     {
       "nom": "Page supplémentaire",
-      "prix": 12
+      "cle": "page"
     },
     {
       "nom": "Ajout de 20 produits",
-      "prix": 15
+      "cle": "produits"
     }
   ],
   "temoignages": [
@@ -330,7 +340,7 @@ window.CONTENT = {
       "slug": "prix-site-web",
       "date": "2026-12-08",
       "resume": "Ce qui fait varier le prix d’un site, et nos tarifs de départ.",
-      "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à 100 USD et une boutique en ligne à 200 USD, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final et le mode de paiement sont toujours convenus avec vous sur WhatsApp avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
+      "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à {px:vitrine} et une boutique en ligne à {px:boutique}, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final et le mode de paiement sont toujours convenus avec vous sur WhatsApp avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
     },
     {
       "titre": "Pourquoi utiliser une application de gestion pour votre commerce ?",

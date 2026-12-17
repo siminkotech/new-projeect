@@ -60,8 +60,8 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--sky);out
 <script>
 var C = CONTENT, app = document.getElementById("app");
 var SCHEMA = {
-  tarifs:  {titre:"Tarifs et services (utilisés aussi par le calculateur de devis)", nom:"nom", champs:[["nom","Nom"],["inclus","Ce qui est inclus","area"],["prix","Prix (nombre)","num"],["unite","Unité (DT, ou DT / mois)"]], vide:{nom:"",inclus:"",prix:0,unite:"DT"}},
-  options: {titre:"Options du calculateur de devis", nom:"nom", champs:[["nom","Nom"],["prix","Prix en DT","num"]], vide:{nom:"",prix:0}},
+  tarifs:  {titre:"Services (les montants GNF / FCFA / USD sont dans prix-config.js)", nom:"nom", champs:[["nom","Nom"],["inclus","Ce qui est inclus","area"],["cle","Clé de prix (voir prix-config.js ; vide = sur devis)"]], vide:{nom:"",inclus:"",cle:""}},
+  options: {titre:"Options du calculateur de devis", nom:"nom", champs:[["nom","Nom"],["cle","Clé de prix (voir prix-config.js)"]], vide:{nom:"",cle:""}},
   galerie: {titre:"Réalisations", nom:"titre", champs:[["titre","Titre"],["cat","Catégorie (Sites, Boutiques, Logos, Flyers, Publicités)"],["texte","Description","area"],["image","Photo de la réalisation (facultatif, remplace l’emoji)","img"],["emoji","Emoji (utilisé si aucune photo)"],["lien","Lien du site (facultatif, https://…)"],["bientot","Afficher comme « bientôt »","chk"]], vide:{titre:"",cat:"Sites",texte:"",image:"",emoji:"🌐",lien:"",bientot:false}},
   blog:    {titre:"Articles du blog", nom:"titre", champs:[["titre","Titre"],["date","Date (AAAA-MM-JJ)"],["resume","Résumé","area"],["texte","Article","area"]], vide:{titre:"",date:new Date().toISOString().slice(0,10),resume:"",texte:""}}
 };

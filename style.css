@@ -797,3 +797,80 @@ img,video{max-width:100%}
 .fbrand .where{margin-top:8px;font-weight:700;color:var(--ice)}
 .member .lk{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:0 16px 20px;font-size:.9rem;font-weight:700}
 .tmnote{margin:14px 0 0;font-size:.92rem;color:var(--muted);text-align:center}
+
+/* =====================================================================
+   Guinée, choix de la devise, coordonnées (ajout)
+   ===================================================================== */
+/* sélecteur « GNF | FCFA | USD » */
+.devise{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;margin:0 auto 10px;max-width:max-content}
+.devise:empty{display:none}
+.devise .dl{margin-right:12px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.devise button{font:700 .95rem var(--fb);min-width:74px;min-height:44px;padding:8px 18px;border:1.5px solid var(--cyan);background:transparent;color:var(--cyan);cursor:pointer;transition:background .2s,color .2s}
+.devise button+button{margin-left:-1.5px}
+.devise button:first-of-type{border-radius:999px 0 0 999px}
+.devise button:last-of-type{border-radius:0 999px 999px 0}
+.devise button:hover{background:rgba(0,194,255,.14)}
+.devise button[aria-pressed="true"]{background:var(--cyan);color:var(--night);position:relative;z-index:1}
+section:not(.dark) .devise button,.art .devise button{border-color:var(--deep);color:var(--deep)}
+section:not(.dark) .devise button:hover,.art .devise button:hover{background:rgba(23,38,61,.08)}
+section:not(.dark) .devise button[aria-pressed="true"],.art .devise button[aria-pressed="true"]{background:var(--deep);color:var(--white)}
+.art .devise{justify-content:flex-start;margin:18px 0 0}
+.pnote{text-align:center;font-size:.9rem;color:var(--muted);margin:2px 0 18px}
+td.px span span{display:inline}
+#tarifs .pc b{font-size:19px}
+#tarifs .pc p{overflow-wrap:anywhere}
+/* page Guinée */
+.gn-hero{padding:72px 0 64px;background:radial-gradient(ellipse 60% 70% at 85% 0,rgba(0,194,255,.2),transparent 70%),var(--night)}
+.gn-hero .wrap{max-width:860px}
+.gn-hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;color:var(--white);line-height:1.1;letter-spacing:-.025em}
+.gn-lead{margin:18px 0 0;font:700 clamp(1.15rem,2.4vw,1.5rem)/1.35 var(--fh);color:var(--cyan)}
+.gn-hero p{color:rgba(234,246,252,.88);max-width:44em}
+.gn-hero .cta{margin:26px 0 22px}
+.gn-pts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--ice);font-size:.95rem}
+.gn-pts li::before{content:"✓";color:var(--cyan);font-weight:800;margin-right:8px}
+.gn-sec{padding:72px 0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.scard{position:relative;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:8px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.scard:hover{transform:translateY(-4px);box-shadow:var(--glow);border-color:rgba(0,194,255,.55)}
+.scard .sn{align-self:flex-start;font-weight:800;font-size:.78rem;letter-spacing:.08em;color:var(--night);background:var(--cyan);border-radius:999px;padding:3px 12px}
+.scard h3{font-size:1.12rem;color:var(--ink);margin-top:4px}
+.scard p{margin:0;color:var(--body);font-size:.98rem;line-height:1.55}
+.scard p b{color:var(--ink)}
+.scard .btn{margin-top:auto;align-self:flex-start}
+.scard.autre{background:var(--ice);border-style:dashed;border-color:var(--deep)}
+.gsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.gsvc{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 22px;display:flex;flex-direction:column;gap:10px}
+.gsvc h3{font-size:1.15rem;color:var(--ink)}
+.gsvc .gi{margin:0;color:var(--muted);font-size:.96rem;line-height:1.5}
+.gsvc .gp{margin:4px 0 6px;color:var(--ink);font-weight:700}
+.gsvc .gp small{display:block;color:var(--gray);font-weight:500;font-size:.82rem}
+.gsvc .gp b{font:800 1.55rem var(--fh);color:#0a6f94;overflow-wrap:anywhere}
+.gsvc .btn{margin-top:auto;align-self:flex-start}
+.gm{text-align:center;margin:26px auto 0;max-width:46em;color:var(--body)}
+.gmore{text-align:center;margin:24px 0 0}
+.gn-offre{padding:48px 0}
+.gn-offre .offer{margin:0;max-width:900px;margin-inline:auto}
+.gn-offre .offer a{color:var(--cyan)}
+.gn-contact{padding:72px 0}
+.gn-contact .head p{color:var(--muted)}
+.gn-coord{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:980px;margin:0 auto}
+.gn-coord>div{background:rgba(23,38,61,.7);border:1px solid rgba(0,194,255,.25);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.gn-coord h3{font-size:1.05rem}
+.gn-coord p,.gn-coord address{margin:0;font-style:normal;color:var(--ice);font-size:1.05rem}
+.gn-coord .btn{margin-top:auto}
+/* bloc Guinée sur l'accueil */
+.gn-band{padding:44px 0}
+.gn-band .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.gn-band .wrap>div:first-child{flex:1 1 440px}
+.gn-band h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;margin-bottom:10px}
+.gn-band p{margin:0;color:var(--muted);max-width:42em}
+.gn-band .tag{margin-bottom:14px}
+/* coordonnées : section contact de l'accueil et pied de page */
+.coord{display:grid;gap:14px;margin-top:22px}
+.coord>div{background:rgba(23,38,61,.7);border:1px solid rgba(0,194,255,.25);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.coord span{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cyan)}
+.coord address,.coord p{margin:0;font-style:normal;color:var(--ice)}
+.faddr{display:block;margin-top:12px;font-style:normal;font-size:.92rem;line-height:1.7;color:var(--ice)}
+.faddr a{color:var(--cyan);font-weight:700}
+footer .wrap>div.fpage{display:flex;flex-wrap:wrap;gap:8px 20px;align-content:flex-start}
+@media (max-width:560px){.devise button{min-width:64px;padding:8px 14px}.devise .dl{width:100%;text-align:center;margin:0 0 6px}.gn-hero{padding:52px 0 48px}.gn-sec{padding:52px 0}.gn-band .cta .btn{width:100%}}

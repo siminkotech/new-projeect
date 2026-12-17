@@ -6,9 +6,9 @@ function surImg(u){u=u||"";return /^data:image\/(webp|jpeg|png);base64,/i.test(u
 function lien(t){ return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(t); }
 
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-document.querySelectorAll("[data-t]").forEach(function(n){var v=C.textes[n.getAttribute("data-t")];if(v!=null)n.textContent=v;});
-var mois=function(u){return /mois/.test(u||"");};
-var fmt=function(n){return n.toLocaleString("fr-FR");};
+document.querySelectorAll("[data-t]").forEach(function(n){var v=C.textes[n.getAttribute("data-t")];if(v!=null){if(/\{px:/.test(v))n.setAttribute("data-tpl",v);n.textContent=Px.tpl(v);}});
+// Prix : tout vient de prix-config.js, affiché par prix.js (devise choisie par le visiteur)
+var prixOk=function(t){return !t.surDevis&&!!t.cle&&Px.has(t.cle);};
 
 // Email principal (content.js), sinon celui écrit dans la page
 (function(){
@@ -21,32 +21,33 @@ var fmt=function(n){return n.toLocaleString("fr-FR");};
 
 // Données structurées : offres (SEO). L'adresse du site vient de la balise canonical de la page.
 (function(){var cn=document.querySelector('link[rel="canonical"]'),SITE=cn?cn.href:location.origin+"/";var d=document.createElement("script");d.type="application/ld+json";
-d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":SITE+"#entreprise"},"areaServed":["Afrique de l’Ouest","Afrique","Europe"],"offers":t.surDevis?{"@type":"Offer","priceCurrency":"USD","url":SITE+"#tarifs"}:{"@type":"Offer","price":t.prix,"priceCurrency":"USD","url":SITE+"#tarifs"}}};})});
+d.textContent=JSON.stringify({"@context":"https://schema.org","@type":"ItemList","name":"Services Siminkotech","itemListElement":C.tarifs.map(function(t,i){return {"@type":"ListItem","position":i+1,"item":{"@type":"Service","name":t.nom,"description":t.inclus,"provider":{"@id":SITE+"#entreprise"},"areaServed":["Guinée","Afrique de l’Ouest","Afrique","Europe"],"offers":prixOk(t)?["GNF","USD"].map(function(c){return {"@type":"Offer","price":Px.n(t.cle,c),"priceCurrency":c,"url":SITE+"#tarifs"};}):{"@type":"Offer","url":SITE+"#tarifs"}}};})});
 document.head.appendChild(d);})();
 
 // Tableau des tarifs
 var SVC={"Publicité Facebook & Instagram":"Publicité Facebook et Instagram","Maintenance et support":"Maintenance","Site vitrine":"Création de site vitrine"};
 document.getElementById("tbody").textContent="";
-C.tarifs.forEach(function(t){var tr=el("tr"),a=el("td");a.appendChild(el("b",null,t.nom));tr.appendChild(a);tr.appendChild(el("td",null,t.inclus));var px=el("td","px");px.appendChild(el("span",null,t.surDevis?"Sur devis":"À partir de "+fmt(t.prix)+" "+t.unite));var rc=el("a","rowcta","Demander un devis");rc.href="#contact";rc.setAttribute("data-s",SVC[t.nom]||t.nom);px.appendChild(rc);tr.appendChild(px);document.getElementById("tbody").appendChild(tr);});
+C.tarifs.forEach(function(t){var tr=el("tr"),a=el("td");a.appendChild(el("b",null,t.nom));tr.appendChild(a);tr.appendChild(el("td",null,t.inclus));var px=el("td","px"),sp=el("span");if(prixOk(t)){sp.appendChild(document.createTextNode("À partir de "));var v=el("span");v.setAttribute("data-px",t.cle);sp.appendChild(v);}else sp.textContent="Sur devis";px.appendChild(sp);var rc=el("a","rowcta","Demander un devis");rc.href="#contact";rc.setAttribute("data-s",SVC[t.nom]||t.nom);px.appendChild(rc);tr.appendChild(px);document.getElementById("tbody").appendChild(tr);});
 
 // Calculateur de devis
-function cases(liste,g,box){liste.forEach(function(it,i){var l=el("label","ck"),c=document.createElement("input");c.type="checkbox";c.dataset.g=g;c.dataset.i=i;l.appendChild(c);l.appendChild(el("span",null,it.nom));l.appendChild(el("em",null,it.surDevis?"Sur devis":fmt(it.prix)+" "+(it.unite||"USD")));document.getElementById(box).appendChild(l);c.addEventListener("change",calc);});}
+function cases(liste,g,box){liste.forEach(function(it,i){var l=el("label","ck"),c=document.createElement("input");c.type="checkbox";c.dataset.g=g;c.dataset.i=i;l.appendChild(c);l.appendChild(el("span",null,it.nom));var em=el("em",null,prixOk(it)?"":"Sur devis");if(prixOk(it))em.setAttribute("data-px",it.cle);l.appendChild(em);document.getElementById(box).appendChild(l);c.addEventListener("change",calc);});}
 cases(C.tarifs,"s","dvS");cases(C.options,"o","dvO");
 function calc(){
-  var u=0,m=0,lg=[];
+  var u=0,m=0,lg=[],dev=Px.get();
   document.querySelectorAll("#devis input:checked").forEach(function(c){
-    var it=(c.dataset.g==="s"?C.tarifs:C.options)[c.dataset.i];
-    if(!it.surDevis){if(mois(it.unite))m+=it.prix;else u+=it.prix;}
-    lg.push("- "+it.nom+" : "+(it.surDevis?"sur devis":fmt(it.prix)+" "+(it.unite||"USD")));
+    var it=(c.dataset.g==="s"?C.tarifs:C.options)[c.dataset.i],ok=prixOk(it);
+    if(ok){if(Px.mensuel(it.cle))m+=Px.n(it.cle);else u+=Px.n(it.cle);}
+    lg.push("- "+it.nom+" : "+(ok?Px.text(it.cle):"sur devis"));
   });
-  document.getElementById("rU").textContent=fmt(u)+" USD";
-  document.getElementById("rM").textContent=m?"+ "+fmt(m)+" USD par mois":"";
+  document.getElementById("rU").textContent=Px.fmt(u)+"\u00A0"+dev;
+  document.getElementById("rM").textContent=m?"+ "+Px.fmt(m)+"\u00A0"+dev+" par mois":"";
   var b=document.getElementById("rB");
   if(!lg.length){b.setAttribute("aria-disabled","true");b.removeAttribute("href");b.removeAttribute("target");b.removeAttribute("rel");return;}
   b.removeAttribute("aria-disabled");b.target="_blank";b.rel="noopener noreferrer";
-  b.href=lien("Bonjour, voici mon estimation de devis :\n"+lg.join("\n")+"\nTotal : "+fmt(u)+" USD"+(m?" + "+fmt(m)+" USD par mois":"")+"\nJe voudrais en discuter.");
+  b.href=lien("Bonjour, voici mon estimation de devis ("+dev+") :\n"+lg.join("\n")+"\nTotal : "+Px.fmt(u)+"\u00A0"+dev+(m?" + "+Px.fmt(m)+"\u00A0"+dev+" par mois":"")+"\nPrix de départ indicatifs, à confirmer au devis. Je voudrais en discuter.");
 }
-calc();
+Px.apply(document);calc();
+document.addEventListener("skdevise",calc);
 
 // Galerie filtrable
 var cats=["Tous"];C.galerie.forEach(function(g){if(cats.indexOf(g.cat)<0)cats.push(g.cat);});
@@ -79,7 +80,7 @@ var bb=document.getElementById("botbtn"),bot=document.getElementById("bot"),bl=d
 function dire(t,moi){bl.appendChild(el("div","m "+(moi?"me":"bt"),t));bl.scrollTop=bl.scrollHeight;}
 var QR=[
   ["Vos services",function(){return "Nous proposons : "+C.tarifs.map(function(t){return t.nom;}).join(", ")+".";}],
-  ["Les prix",function(){return "Nos prix de départ : "+C.tarifs.map(function(t){return t.nom+" "+fmt(t.prix)+" "+t.unite;}).join(" ; ")+". Utilisez le calculateur de devis pour une estimation.";}],
+  ["Les prix",function(){return "Nos prix de départ ("+Px.get()+") : "+C.tarifs.map(function(t){return t.nom+" "+(prixOk(t)?Px.text(t.cle):"sur devis");}).join(" ; ")+". Prix de départ indicatifs, confirmés au devis. Changez de devise (GNF, FCFA, USD) au-dessus des tarifs, ou utilisez le calculateur de devis.";}],
   ["Délai",function(){return "Un site vitrine est prêt en 5 jours maximum après validation du projet et réception de vos contenus. Pour le reste, le délai est précisé au devis.";}],
   ["Hébergement",function(){return "L’hébergement est gratuit pendant 1 an. Le nom de domaine est proposé en option.";}]
 ];

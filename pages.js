@@ -2,7 +2,7 @@
 // Pages supplémentaires générées par build.js : Mentions légales, Confidentialité, Cookies.
 // Les champs [À COMPLÉTER : …] sont des informations légales que seul le propriétaire connaît : build.js les signale.
 module.exports = function (X) {
-  const { C, esc, wa, BASE, U, HOST, MAJ } = X, MAIL = String(C.email || '').trim(), NUM = String(C.numero || '').replace(/\D/g, '');
+  const { C, esc, wa, BASE, U, HOST, MAJ, footAddr, callLink, ADRESSE, TELAPPEL } = X, MAIL = String(C.email || '').trim(), NUM = String(C.numero || '').replace(/\D/g, '');
   // Numéro affiché : construit depuis content.js (un seul endroit). Format tunisien lisible, sinon format international simple.
   const TEL = '+' + (/^216\d{8}$/.test(NUM) ? '216 ' + NUM.slice(3, 5) + ' ' + NUM.slice(5, 8) + ' ' + NUM.slice(8) : NUM), WAURL = 'https://wa.me/' + NUM;
   // Date de dernière mise à jour : fixe (MAJ dans build.js), pas la date du jour à chaque build
@@ -30,39 +30,37 @@ ${opt.ld ? '<script type="application/ld+json">' + opt.ld + '</script>\n' : ''}<
 </head>
 <body>
 <header><div class="wrap"><a class="brand" href="./"><img src="logo-header.png" alt="Siminkotech" width="520" height="268"></a><a class="btn btn-cyan" href="${esc(wa(opt.wa || 'Bonjour, je voudrais des informations sur vos services.'))}" target="_blank" rel="noopener noreferrer">Écrire sur WhatsApp</a></div></header>
-<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="temoignages">Témoignages</a><a href="./#blog">Blog</a><a href="./#contact">Contact</a></nav>
-<main><article class="art">
-${inner}
-</article></main>
-<footer><div class="wrap"><div><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a><a href="cookies">Cookies</a><a href="${WAURL}" target="_blank" rel="noopener noreferrer">WhatsApp (${TEL})</a>${MAIL ? '<a href="mailto:' + esc(MAIL) + '">' + esc(MAIL) + '</a>' : ''}${SOC}</div><small>© ${new Date().getFullYear()} Siminkotech. Basés en Tunisie. Tous droits réservés.</small></div></footer>
+<nav class="sub" aria-label="Navigation"><a href="./">Accueil</a><a href="guinee"${opt.act === 'guinee' ? ' aria-current="page"' : ''}>Guinée</a><a href="./#services">Services</a><a href="./#tarifs">Tarifs</a><a href="./#realisations">Réalisations</a><a href="temoignages">Témoignages</a><a href="./#blog">Blog</a><a href="./#contact">Contact</a></nav>
+<main>${opt.raw ? inner : '<article class="art">\n' + inner + '\n</article>'}</main>
+<footer><div class="wrap"><div class="fpage"><a href="guinee">Guinée</a><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a><a href="cookies">Cookies</a><a href="${WAURL}" target="_blank" rel="noopener noreferrer">WhatsApp (${TEL})</a>${MAIL ? '<a href="mailto:' + esc(MAIL) + '">' + esc(MAIL) + '</a>' : ''}${SOC}</div>${footAddr}<small>© ${new Date().getFullYear()} Siminkotech. Présents en Tunisie et en Guinée. Tous droits réservés.</small></div></footer>
 <a class="fab" href="${esc(wa(opt.fab || ('Bonjour, je vous écris depuis la page « ' + title + ' » de votre site.')))}" target="_blank" rel="noopener noreferrer" aria-label="Écrire sur WhatsApp">WhatsApp</a>
-</body>
+${opt.prix ? '<script src="prix-config.js"></script>\n<script src="prix.js"></script>\n' : ''}</body>
 </html>
 `;
   const pages = {};
   pages['mentions-legales.html'] = shell('mentions-legales.html', 'Mentions légales', 'Mentions légales du site Siminkotech : éditeur, hébergeur, propriété intellectuelle et responsabilité.', `<h1>Mentions légales</h1><small>Dernière mise à jour : ${today}</small>
 <h2>Éditeur du site</h2>
-<p>Siminkotech est un projet porté par l’équipe siminkotech_Group, basée à Tunis, Tunisie. Ce n’est pas une société enregistrée : il n’existe pas de numéro d’immatriculation.</p>
-<p>Activité : services numériques<br>Téléphone / WhatsApp : ${TEL}${MAIL ? '<br>Email : ' + mailLink : ''}</p>
+<p>Siminkotech est un projet porté par l’équipe siminkotech_Group, basée à Tunis, Tunisie, et présente en Guinée. Ce n’est pas une société enregistrée : il n’existe pas de numéro d’immatriculation.</p>
+<p>Activité : services numériques<br>Adresse en Guinée : ${esc(ADRESSE)}<br>Appels directs : ${esc(TELAPPEL)} (${callLink()})<br>WhatsApp : ${TEL}${MAIL ? '<br>Email : ' + mailLink : ''}</p>
 <p>Directeur de la publication : Amadou Sadjo Diallo</p>
 <h2>Hébergement</h2>
 <p>${HOST === 'cloudflare' ? 'Le site est hébergé par Cloudflare, Inc. (Cloudflare Workers), 101 Townsend Street, San Francisco, CA 94107, États-Unis.' : 'Le site est hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Si le site est protégé ou servi par Cloudflare, Cloudflare, Inc. intervient comme prestataire technique (réseau de diffusion et sécurité).'}</p>
 <h2>Propriété intellectuelle</h2>
 <p>Les textes, logos, images et le code de ce site appartiennent à Siminkotech ou à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite. Les noms et logos des clients présentés dans nos réalisations appartiennent à leurs propriétaires.</p>
 <h2>Responsabilité</h2>
-<p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix sont indiqués en dollars US (USD) et sont des prix de départ ; le prix final est confirmé avec le client avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
+<p>Siminkotech s’efforce de fournir des informations exactes et à jour, sans garantie d’absence d’erreur. Les prix sont indiqués en francs guinéens (GNF) par défaut, et le visiteur peut les afficher en francs CFA (FCFA) ou en dollars US (USD). Ce sont des prix de départ indicatifs ; le prix final est confirmé au devis, avec le client, avant le début du travail. Siminkotech n’est pas responsable du contenu des sites externes vers lesquels pointent des liens.</p>
 <h2>Données personnelles</h2><p>Voir la <a href="confidentialite">politique de confidentialité</a> et la <a href="cookies">politique des cookies</a>.</p>
 <h2>Paiement</h2><p>Le mode de paiement est convenu avec chaque client sur WhatsApp, avant le début du travail, selon les possibilités du client. Aucun paiement n’est demandé sur ce site.</p>
 <h2>Litiges</h2><p>En cas de désaccord, nous cherchons d’abord une solution à l’amiable par WhatsApp. Le droit applicable à chaque prestation est précisé dans le devis ou l’accord écrit convenu avec le client.</p>`);
   pages['confidentialite.html'] = shell('confidentialite.html', 'Politique de confidentialité', 'Comment Siminkotech utilise les informations envoyées via le formulaire de contact et WhatsApp, et comment exercer vos droits.', `<h1>Politique de confidentialité</h1><small>Dernière mise à jour : ${today}</small>
-<h2>Qui est responsable de vos données ?</h2><p>Le responsable du traitement est siminkotech_Group (projet Siminkotech), une équipe basée à Tunis, Tunisie, qui n’est pas une société enregistrée. Contact : WhatsApp au <a href="${WAURL}">${TEL}</a>${MAIL ? ' ou email à ' + mailLink : ''}.</p>
+<h2>Qui est responsable de vos données ?</h2><p>Le responsable du traitement est siminkotech_Group (projet Siminkotech), une équipe basée à Tunis, Tunisie, et présente en Guinée, qui n’est pas une société enregistrée. Contact : WhatsApp au <a href="${WAURL}">${TEL}</a>, appels au ${esc(TELAPPEL)}${MAIL ? ' ou email à ' + mailLink : ''}.</p>
 <h2>Quelles données collectons-nous ?</h2>
 <p>Uniquement ce que vous saisissez dans le formulaire de contact ou le calculateur de devis : nom, téléphone (obligatoire, pour pouvoir vous répondre), entreprise (facultatif), service souhaité, budget (facultatif) et message. Nous ne vous demandons aucune donnée de paiement sur ce site.</p>
 <h2>Pourquoi et comment ?</h2>
 <p>Finalité du traitement : répondre à votre demande et établir un devis. Ces informations ne servent à aucun autre usage. Par défaut, le formulaire ouvre WhatsApp avec votre message déjà rédigé : c’est vous qui l’envoyez, depuis votre propre compte, et il est alors traité par WhatsApp (Meta) selon ses conditions. Si un envoi direct du formulaire est activé, votre message nous parvient par email et une vérification anti-robot de Cloudflare (Turnstile) peut s’afficher.</p>
 <h2>Combien de temps ?</h2><p>Nous conservons votre demande le temps nécessaire à son traitement, puis jusqu’à 3 ans après le dernier contact, sauf si vous nous demandez de les supprimer plus tôt.</p>
 <h2>Avec qui sont-elles partagées ?</h2><p>Nous ne vendons pas vos données. Elles ne sont partagées qu’avec les services techniques nécessaires : WhatsApp (Meta), l’hébergeur du site, Cloudflare et le service d’envoi d’email si l’envoi direct est activé. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet votre adresse IP à Google.</p>
-<h2>Transferts hors de l’Union européenne</h2><p>Notre équipe est basée en Tunisie et les services que nous utilisons (WhatsApp/Meta, Cloudflare, Google Fonts) sont fournis notamment depuis les États-Unis. Vos données peuvent donc être traitées ou transférées en Tunisie et aux États-Unis, c’est-à-dire hors de l’Union européenne. Pour toute question sur ces transferts, écrivez-nous.</p>
+<h2>Transferts hors de l’Union européenne</h2><p>Notre équipe est présente en Tunisie et en Guinée et les services que nous utilisons (WhatsApp/Meta, Cloudflare, Google Fonts) sont fournis notamment depuis les États-Unis. Vos données peuvent donc être traitées ou transférées en Tunisie, en Guinée et aux États-Unis, c’est-à-dire hors de l’Union européenne. Pour toute question sur ces transferts, écrivez-nous.</p>
 <h2>Vos droits</h2><p>Vous pouvez demander l’accès à vos données, leur rectification ou leur suppression, et vous opposer à leur utilisation, en nous écrivant sur WhatsApp au <a href="${WAURL}">${TEL}</a>${MAIL ? ' ou par email à ' + mailLink : ''}. Si vous vous trouvez dans l’Union européenne, le RGPD vous permet aussi d’introduire une réclamation auprès de l’autorité de protection des données de votre pays.</p>
 <h2>Mineurs</h2><p>Ce site s’adresse aux professionnels et n’est pas destiné aux mineurs.</p>
 <h2>Modifications</h2><p>Cette politique peut évoluer ; la date de mise à jour figure en haut de page.</p>`);

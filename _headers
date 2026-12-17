@@ -27,6 +27,10 @@
   Cache-Control: public, max-age=2592000
 /site.js
   Cache-Control: public, max-age=3600
+/prix.js
+  Cache-Control: public, max-age=3600
+/prix-config.js
+  Cache-Control: public, max-age=3600
 /js-flag.js
   Cache-Control: public, max-age=3600
 /style.css
