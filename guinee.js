@@ -1,18 +1,7 @@
 'use strict';
 // Page « Guinée » (guinee.html), générée par build.js. Les prix viennent de prix-config.js, les contacts de content.js.
-// Les textes des secteurs ci-dessous sont modifiables ici (un besoin + une solution par secteur) ; relancez ensuite : node build.js
-const SECTEURS = [
-  { t: 'Commerce et artisanat', b: 'Montrer vos produits et recevoir des commandes sans que les demandes se perdent dans les messages.', s: 'Une boutique en ligne avec catalogue, photos et prix, où chaque commande arrive sur WhatsApp.' },
-  { t: 'Restauration, hôtellerie et tourisme', b: 'Faire connaître votre carte, vos chambres ou vos offres, et être contacté pour réserver.', s: 'Un site vitrine avec photos, horaires, adresse et boutons pour appeler ou écrire sur WhatsApp.' },
-  { t: 'Santé', b: 'Faire connaître votre cabinet, votre clinique ou votre pharmacie, ses spécialités et ses horaires.', s: 'Un site vitrine clair (services, horaires, contacts) avec un accès direct à l’appel et à WhatsApp.' },
-  { t: 'Enseignement et formation', b: 'Présenter vos filières, vos programmes et vos tarifs, et recevoir les demandes d’inscription.', s: 'Un site vitrine avec vos formations, et un formulaire de contact qui s’ouvre sur WhatsApp.' },
-  { t: 'BTP et immobilier', b: 'Montrer vos chantiers ou vos biens, inspirer confiance et recevoir des demandes de devis.', s: 'Un site vitrine avec galerie de réalisations ou de biens, et un contact direct par appel ou WhatsApp.' },
-  { t: 'Transport et logistique', b: 'Présenter vos services et vos zones desservies, et suivre vos opérations au quotidien.', s: 'Un site vitrine pour être trouvé, et une application de gestion sur mesure (stock, suivi du personnel, tableaux de bord).' },
-  { t: 'Agriculture', b: 'Faire connaître vos produits aux acheteurs et recevoir des commandes.', s: 'Un catalogue en ligne (boutique ou site vitrine) et des réseaux sociaux alimentés avec vos photos.' },
-  { t: 'Services professionnels, beauté et événementiel', b: 'Montrer votre travail, annoncer vos tarifs et recevoir des demandes de rendez-vous ou de réservation.', s: 'Un site vitrine qui présente vos réalisations, des réseaux sociaux actifs et des visuels (affiches, flyers, cartes de visite).' },
-  { t: 'ONG et associations', b: 'Présenter vos actions, gagner la confiance du public et des partenaires, et être contacté facilement.', s: 'Un site vitrine (missions, actions, contacts), avec des visuels et une présence régulière sur les réseaux sociaux.' },
-  { t: 'Autre activité', b: 'Votre métier n’est pas dans la liste ? Chaque activité a besoin d’être trouvée et contactée.', s: 'Décrivez-nous votre activité : nous choisissons avec vous la bonne combinaison de services.', autre: true }
-];
+// Les secteurs sont décrits dans secteurs.js ; ici, une version courte. La présentation complète et les formulaires sont sur l'accueil (#guinee).
+const SECTEURS = require('./secteurs');
 // Services mis en avant sur la page (clé de prix -> texte court) ; la description « inclus » vient de content.js > tarifs
 const SERVICES = [['vitrine', 'Site vitrine'], ['boutique', 'Boutique en ligne'], ['reseaux', 'Réseaux sociaux'], ['publicite', 'Publicité'], ['graphique', 'Création graphique'], ['application', 'Application de gestion sur mesure']];
 
@@ -24,8 +13,7 @@ module.exports = function (G) {
   const desc = 'Création site web Guinée : site web entreprise à Conakry, boutique en ligne, réseaux sociaux, publicité et application de gestion. Dès ' + pxN('vitrine').replace(/\u00A0/g, ' ') + ' GNF. Devis gratuit.';
   const msgWa = (t) => wa('Bonjour, je suis en Guinée. ' + t);
 
-  const cartes = SECTEURS.map((x, i) => '<article class="scard' + (x.autre ? ' autre' : '') + '"><span class="sn" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(x.t) + '</h3><p><b>Besoin :</b> ' + esc(x.b) + '</p><p><b>Solution :</b> ' + esc(x.s) + '</p>'
-    + (x.autre ? '<a class="btn btn-wa" href="' + esc(msgWa('Mon activité n’est pas dans votre liste : je voudrais vous la présenter.')) + '" target="_blank" rel="noopener noreferrer">Parlez-nous de votre activité</a>' : '') + '</article>').join('');
+  const cartes = SECTEURS.map((x, i) => '<article class="scard"><span class="sn" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><h3>' + esc(x.t) + '</h3><p>' + esc(x.s[0]) + '.</p><a class="btn btn-line" href="./?secteur=' + x.id + '#guinee">Demander un devis<span class="sr"> : ' + esc(x.t) + '</span></a></article>').join('');
 
   const services = SERVICES.map(([cle, nom]) => { const t = T(cle), prix = t.surDevis ? '<p class="gp"><b>Sur devis</b></p>' : '<p class="gp"><small>À partir de</small><b data-px-n="' + cle + '">' + pxN(cle) + '</b> <span data-px-u="' + cle + '">' + pxUnit(cle) + '</span></p>';
     return '<article class="gsvc"><h3>' + esc(nom) + '</h3><p class="gi">' + esc(t.inclus || '') + '</p>' + prix + '<a class="btn btn-line" href="' + esc(msgWa('Je voudrais un devis pour : ' + nom + '.')) + '" target="_blank" rel="noopener noreferrer">Demander un devis</a></article>'; }).join('');
@@ -48,7 +36,7 @@ module.exports = function (G) {
 </div></section>
 
 <section class="gn-sec soft" id="secteurs"><div class="wrap">
-  <div class="head"><h2>Pour quels secteurs ?</h2><p>Chaque activité a son besoin. Voici ce que nous proposons, secteur par secteur.</p></div>
+  <div class="head"><h2>Pour quels secteurs ?</h2><p>Choisissez votre secteur pour ouvrir le formulaire de devis prérempli, ou <a href="./#guinee">voyez la présentation complète</a>.</p></div>
   <div class="sgrid">${cartes}</div>
 </div></section>
 

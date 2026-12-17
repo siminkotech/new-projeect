@@ -66,6 +66,13 @@ mark('FAQ', C.faq.map((f) => '<details><summary>' + esc(f.q) + '</summary><p>' +
 // coordonnées : appels directs (Guinée) et adresse, dans la section contact et dans le pied de page
 mark('CT', contactBlock);
 mark('FB', footAddr);
+// image locale (fichier du projet) ou photo téléversée depuis admin.html
+const imgOk = (u) => /^data:image\/(webp|jpeg|png);base64,/i.test(u || '') || (/^[\w\-.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u));
+const dims = (f) => { try { const d = fs.readFileSync(f); const t = d.toString('ascii', 12, 16);
+  if (t === 'VP8 ') return [d.readUInt16LE(26) & 0x3fff, d.readUInt16LE(28) & 0x3fff];
+  if (t === 'VP8L') { const n = d.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+  if (t === 'VP8X') return [d.readUIntLE(24, 3) + 1, d.readUIntLE(27, 3) + 1]; } catch (e) { } return null; };
+const imgTag = (u, alt) => { const d = dims(u); return '<img src="' + esc(u) + '" alt="' + esc(alt) + '"' + (d ? ' width="' + d[0] + '" height="' + d[1] + '"' : '') + ' loading="lazy" decoding="async">'; };
 // section équipe : page de présentation (hero, 4 profils, expertises, appel à l'action) + modale des fiches ; tout vient de content.js > equipe (rien n'est inventé)
 const EQ = C.equipe || {}, okImg = (u) => /^[\w\-\/.]+\.(webp|jpe?g|png)$/i.test(u || '') && fs.existsSync(u), eqWarn = [];
 const membres = (EQ.membres || []).filter((m) => m && String(m.nom || '').trim());
@@ -107,13 +114,15 @@ mark('E', eqHtml);
 mark('EN', eqNav);
 // colonne « Suivez-nous » du pied de page : liens pris dans content.js > reseaux (jamais inventés)
 mark('S', (C.reseaux || []).filter((r) => r && String(r.label || '').trim() && safeUrl(r.url)).map((r) => '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(r.label + ' de Siminkotech') + '">' + esc(r.label) + '</a>').join(''));
-// avis clients : la section n'apparaît que s'il y a de vrais avis dans content.js > temoignages (rien n'est inventé)
-{ const TM = (C.temoignages || []).filter((t) => t && String(t.nom || '').trim() && String(t.texte || '').trim());
-  mark('TM', TM.length ? '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Ce que disent nos clients</h2></div><div class="tms">' + TM.map((t) => '<figure class="tm"><blockquote>“' + esc(t.texte) + '”</blockquote><figcaption><b>' + esc(t.nom) + '</b>' + (t.role ? '<span>' + esc(t.role) + '</span>' : '') + '</figcaption></figure>').join('') + '</div><p class="tmnote">Les clients du programme de lancement ont bénéficié d’une remise de 20 % en échange de leur avis.</p><p class="more"><a href="temoignages.html">Voir la page témoignages</a></p></div></section>' : '<section class="soft" id="avis"><div class="wrap"><div class="head"><h2>Offre de lancement : 20 % de remise</h2><p>Siminkotech est nouveau : nos 4 premiers clients bénéficient de 20 % de remise en acceptant de témoigner.</p><p><a class="btn btn-cyan" href="temoignages.html">Découvrir l’offre</a></p></div></div></section>'); }
+// section Guinée, témoignages et formulaire de devis par secteur : voir accueil.js
+const A = require('./accueil')({ C, esc, wa, APPEL, imgTag });
+mark('GN', A.guinee);
+mark('TM', A.temoignages);
+mark('DQ', A.formulaire);
 if (!membres.length) console.log('ℹ Section équipe masquée : renseignez content.js > equipe (noms, fonctions, photos) pour l’afficher.');
 eqWarn.forEach((w) => console.log('⚠ Équipe : ' + w));
-mark('G', C.galerie.map((g) => '<div class="item' + (g.bientot ? ' soon' : '') + '"><div class="pic">' + (okImg(g.image) ? '<img src="' + esc(g.image) + '" alt="' + esc(g.titre) + '" loading="lazy" decoding="async">' : esc(g.emoji || '🌐')) + '</div><div class="txt"><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<p><b>' + x[0] + ' :</b> ' + esc(x[1]) + '</p>').join('') + (safeUrl(g.lien) ? '<a href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet</a>' : '') + '</div></div>').join(''));
-mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post"><small>' + day(p.date) + '</small><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="' + esc(p.slug) + '.html">Lire l’article</a></article>').join(''));
+mark('G', C.galerie.map((g) => '<article class="proj' + (g.bientot ? ' soon' : '') + '" data-cat="' + esc(g.cat) + '"><div class="pj-img">' + (imgOk(g.image) ? imgTag(g.image, 'Aperçu du projet ' + g.titre) : '<span aria-hidden="true">' + esc(g.emoji || '🌐') + '</span>') + (g.bientot ? '<span class="pj-soon">En construction</span>' : '') + '</div><div class="pj-txt"><p class="pj-cat">' + esc(g.cat) + '</p><h3>' + esc(g.titre) + '</h3><p>' + esc(g.texte) + '</p><dl>' + [['Besoin', g.besoin], ['Solution', g.solution], ['Technologies', g.tech]].filter((x) => x[1]).map((x) => '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl>' + (safeUrl(g.lien) ? '<a class="pj-lien" href="' + esc(g.lien) + '" target="_blank" rel="noopener noreferrer">Voir le projet <span aria-hidden="true">→</span><span class="sr"> ' + esc(g.titre) + '</span></a>' : '') + '</div></article>').join(''));
+mark('P', C.blog.filter((p) => p.titre && p.titre.trim()).map((p) => '<article class="post">' + (imgOk(p.image) ? '<div class="po-img">' + imgTag(p.image, p.imageAlt || '') + '</div>' : '') + '<div class="po-txt"><p class="po-meta">' + (p.categorie ? '<span>' + esc(p.categorie) + '</span>' : '') + '<time datetime="' + esc(p.date) + '">' + day(p.date) + '</time></p><h3>' + esc(p.titre) + '</h3><p>' + esc(p.resume) + '</p><a href="' + esc(p.slug) + '.html">Lire l’article<span class="sr"> : ' + esc(p.titre) + '</span></a></div></article>').join(''));
 // textes éditables (data-t) et liens WhatsApp visibles sans JavaScript
 h = h.replace(/(<(\w+)[^>]*\sdata-t="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, old, close) => { if (C.textes[key] == null) return m; const v = String(C.textes[key]), o = open.replace(/\sdata-tpl="[^"]*"/, ''); return (/\{px:/.test(v) ? o.replace(/>$/, ' data-tpl="' + esc(v) + '">') : o) + esc(tplPlain(v).replace(/ (GNF|FCFA|USD)/g, NB + '$1')) + close; });
 h = pxRefresh(h); // tous les montants écrits dans la page d'accueil viennent de prix-config.js
@@ -125,7 +134,7 @@ const posts = C.blog.filter((p) => p.titre && p.slug);
 const X = require('./pages')({ C, esc, wa, BASE, U, HOST, MAJ, footAddr, callLink, ADRESSE, TELAPPEL, TELWA, APPEL }); // modèle commun à toutes les pages (articles, pages légales, 404)
 const page = (p) => { const url = U(p.slug + '.html'), paras = String(p.texte).split('\n').filter(Boolean).map((t) => '<p>' + tplHtml(t) + '</p>').join('\n'), prix = /\{px:/.test(p.texte);
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.titre, description: tplPlain(p.resume), datePublished: p.date, dateModified: p.date, inLanguage: 'fr', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Siminkotech' }, publisher: { '@type': 'Organization', name: 'Siminkotech', logo: { '@type': 'ImageObject', url: BASE + 'logo-header.png' } }, image: BASE + 'og-image.jpg' }).replace(/</g, '\\u003c');
-  const inner = '<a class="back" href="./#blog">← Tous les articles</a>\n<h1>' + esc(p.titre) + '</h1><small>' + day(p.date) + '</small>\n' + (prix ? '<div class="devise" data-devise></div>\n' : '') + paras + '\n<div class="cta"><a class="btn btn-wa" href="' + esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».')) + '" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="./#tarifs">Voir nos tarifs</a></div>\n<h2>À lire aussi</h2><ul>' + posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('') + '</ul>';
+  const inner = '<a class="back" href="./#blog">← Tous les articles</a>\n<h1>' + esc(p.titre) + '</h1><small>' + day(p.date) + '</small>\n' + (imgOk(p.image) ? '<figure class="art-img">' + imgTag(p.image, p.imageAlt || '') + '</figure>\n' : '') + (prix ? '<div class="devise" data-devise></div>\n' : '') + paras + '\n<div class="cta"><a class="btn btn-wa" href="' + esc(wa('Bonjour, je voudrais un devis après avoir lu « ' + p.titre + ' ».')) + '" target="_blank" rel="noopener noreferrer">Demander un devis sur WhatsApp</a><a class="btn btn-line" href="./#tarifs">Voir nos tarifs</a></div>\n<h2>À lire aussi</h2><ul>' + posts.filter((x) => x !== p).map((x) => '<li><a href="' + esc(x.slug) + '.html">' + esc(x.titre) + '</a></li>').join('') + '</ul>';
   // le modèle ajoute « | Siminkotech » au titre ; og:type « article » et données structurées Article
   return X.shell(p.slug + '.html', p.titre, p.resume, inner, { type: 'article', prix, ld, wa: 'Bonjour, je viens de lire votre article « ' + p.titre + ' ».', fab: 'Bonjour, je viens de lire votre article « ' + p.titre + ' ».' }); };
 posts.forEach((p) => fs.writeFileSync(p.slug + '.html', page(p)));
@@ -137,7 +146,7 @@ fs.writeFileSync('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + BASE + '
 if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter dans pages.js avant publication (repère : À COMPLÉTER).');
 // Dossier publié (Cloudflare Pages : « Build output directory » = dist) : uniquement les fichiers du site, jamais build.js, worker/, notes ni brouillons.
 {
-  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech.webp', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
+  const OUT = 'dist', SKIP = new Set(['LISEZMOI.txt', 'admin.html', 'equipe.png', 'hero-siminkotech-640.webp']), KEEP = /\.(html|css|webp|png|jpe?g|svg|ico|mp4|webmanifest|xml|txt)$/i;
   fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
   const cp = (f) => fs.copyFileSync(f, OUT + '/' + f);
   fs.readdirSync('.').filter((f) => fs.statSync(f).isFile() && !SKIP.has(f) && (KEEP.test(f) || f === 'content.js' || f === 'site.js' || f === 'js-flag.js' || f === 'prix-config.js' || f === 'prix.js' || f === '_headers' || f === '_redirects')).forEach(cp);
