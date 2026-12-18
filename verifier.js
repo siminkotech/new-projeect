@@ -16,11 +16,12 @@ for (const f of files) {
     if (u[0] === '#') { if (u.length > 1 && !mine.has(u.slice(1))) probs.push(f + ' : ancre introuvable ' + u); continue; }
     const [pq, a] = u.split('#'), p = pq.split('?')[0], t = path.normalize(path.join(dir, p || '.'));
     const real = fs.existsSync(t) && fs.statSync(t).isDirectory() ? path.join(t, 'index.html') : t;
-    if (!fs.existsSync(real) && !fs.existsSync(real + '.html')) { (/\.(png|jpe?g|webp|svg|ico)$/i.test(p) ? miss : { add: (x) => probs.push(f + ' : lien cassé ' + u) }).add(p); continue; }
+    if (!fs.existsSync(real) && !fs.existsSync(real + '.html') && !fs.existsSync(path.join(real, 'index.html')) && !(/^\/lab\//.test(p) && fs.existsSync(path.join('dist', p, 'index.html')))) { (/\.(png|jpe?g|webp|svg|ico)$/i.test(p) ? miss : { add: (x) => probs.push(f + ' : lien cassé ' + u) }).add(p); continue; }
     if (a && /\.html$/.test(real) && !ids(fs.readFileSync(real, 'utf8')).has(a)) probs.push(f + ' : ancre introuvable ' + u);
   }
 }
 if (fs.existsSync('sitemap.xml')) for (const m of fs.readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>(https:\/\/[^<]+)<\/loc>/g)) { const u = new URL(m[1]), base = (fs.readFileSync('index.html', 'utf8').match(/<link rel="canonical" href="([^"]+)"/) || [])[1], rel = decodeURIComponent(u.pathname).slice(new URL(base).pathname.length), p = rel === '' ? 'index.html' : (/\.html$/.test(rel) ? rel : rel + '.html'); if (!fs.existsSync(p)) probs.push('sitemap.xml : page introuvable ' + m[1]); }
+if (fs.existsSync('lab/verifier-lab.js') && fs.existsSync('dist/lab')) { const r = require('./lab/verifier-lab.js')('dist'); r.probs.forEach((x) => probs.push(x)); console.log('Lab : ' + r.pages + ' pages, ' + r.links + ' liens, ' + r.keys + ' clés de traduction vérifiés.'); }
 console.log(files.length + ' pages, ' + links + ' liens locaux vérifiés.');
 console.log(probs.length ? 'PROBLÈMES (' + probs.length + ') :\n- ' + probs.join('\n- ') : 'Aucun lien cassé, aucune ancre manquante, aucune image sans alt.');
 if (miss.size) console.log('Images attendues dans le dépôt (absentes de ce dossier) : ' + [...miss].join(', '));
