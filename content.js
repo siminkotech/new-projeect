@@ -328,8 +328,8 @@ window.CONTENT = {
       "titre": "Vendre sur WhatsApp : par où commencer ?",
       "slug": "vendre-sur-whatsapp",
       "categorie": "Vente en ligne",
-      "image": "photo-whatsapp.webp",
-      "imageAlt": "Boutique en ligne consultée sur un téléphone",
+      "image": "hero.webp",
+      "imageAlt": "Exemple de boutique en ligne avec un bouton de commande WhatsApp (image d’illustration)",
       "date": "2026-12-05",
       "resume": "Les bases pour recevoir vos commandes directement sur WhatsApp.",
       "texte": "WhatsApp est déjà l’application que vos clients utilisent tous les jours. Pour vendre, présentez vos produits avec une belle photo, un prix clair et un bouton « Commander sur WhatsApp ». Le message arrive déjà rédigé : le client n’a plus qu’à l’envoyer. Répondez vite, confirmez la commande, puis organisez la livraison."
@@ -338,8 +338,8 @@ window.CONTENT = {
       "titre": "Site vitrine ou boutique en ligne : que choisir ?",
       "slug": "site-vitrine-ou-boutique-en-ligne",
       "categorie": "Sites web",
-      "image": "real-alika-v3.webp",
-      "imageAlt": "Page d’accueil de la boutique en ligne Alika",
+      "image": "hero-visuel-v3.webp",
+      "imageAlt": "Ordinateur et téléphone aux couleurs de Siminkotech (image d’illustration)",
       "date": "2026-12-05",
       "resume": "Comment choisir entre un site vitrine et une boutique en ligne selon votre activité et vos produits.",
       "texte": "Un site vitrine présente votre activité, vos horaires et vos contacts : idéal pour un médecin, un artisan ou un restaurant. Une boutique en ligne ajoute un catalogue et un panier : elle convient si vous vendez des produits. Vous pouvez commencer par un site vitrine, puis passer à la boutique quand votre activité grandit."
@@ -358,8 +358,8 @@ window.CONTENT = {
       "titre": "Combien coûte un site web ?",
       "slug": "prix-site-web",
       "categorie": "Budget",
-      "image": "photo-developpement.webp",
-      "imageAlt": "Ordinateur portable affichant le code d’un site (image d’illustration)",
+      "image": "hero-siminkotech.webp",
+      "imageAlt": "Personne consultant un site sur un ordinateur portable (image d’illustration)",
       "date": "2026-12-08",
       "resume": "Ce qui fait varier le prix d’un site, et nos tarifs de départ.",
       "texte": "Le prix d’un site web dépend de son type, du nombre de pages, du nombre de produits et des options choisies (nom de domaine, pages supplémentaires). Chez Siminkotech, un site vitrine démarre à {px:vitrine} et une boutique en ligne à {px:boutique}, avec l’hébergement gratuit la première année.\nUn site vitrine présente votre activité : qui vous êtes, vos services, vos horaires et vos contacts. Une boutique ajoute un catalogue, un panier et la commande sur WhatsApp. Si vous vendez des produits, la boutique est le bon choix ; sinon, commencez simple.\nLe prix final et le mode de paiement sont toujours convenus avec vous sur WhatsApp avant le début du travail. Utilisez le calculateur de devis du site pour obtenir une estimation en quelques secondes, puis envoyez-la sur WhatsApp."
@@ -378,8 +378,8 @@ window.CONTENT = {
       "titre": "Comment apparaître sur Google quand on a un commerce local",
       "slug": "apparaitre-sur-google",
       "categorie": "Référencement",
-      "image": "photo-marketing.webp",
-      "imageAlt": "Boutique en ligne sur un téléphone (image d’illustration)",
+      "image": "app-visuel-v3.webp",
+      "imageAlt": "Téléphone avec un graphique en hausse (image d’illustration)",
       "date": "2026-12-08",
       "resume": "Les bases du référencement local pour attirer des clients proches de vous.",
       "texte": "Quand quelqu’un cherche « restaurant près de moi » ou « couturier dans ma ville », Google montre d’abord les résultats les plus proches et les plus utiles. Quelques gestes simples aident beaucoup.\nCréez une fiche Google Business Profile avec votre adresse, vos horaires, votre téléphone et des photos. Elle vous fait apparaître sur Google Maps.\nDonnez à chaque page de votre site un titre clair qui contient votre activité et votre ville. Écrivez de vrais textes, pas seulement des images.\nDemandez à vos clients satisfaits de laisser un avis. Gardez les mêmes informations (nom, adresse, téléphone) partout : site, réseaux sociaux, annuaires."

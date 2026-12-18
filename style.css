@@ -1069,3 +1069,16 @@ input,select,textarea{font-size:16px}
 /* Photos à la place des anciens visuels détourés */
 .hero-bg img{border-radius:14px}
 .more-photo{border-radius:14px 14px 0 0;object-fit:cover}
+
+/* Réalisations : grille plus compacte, rien ne dépasse du cadre */
+#gal.pf{max-width:920px;margin-left:auto;margin-right:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){#gal.pf{grid-template-columns:minmax(0,1fr);max-width:480px}}
+@media(max-width:700px){#realisations .cta2>img{display:none}#realisations .cta2>div{padding-right:22px}#realisations .cta2{min-height:0}}
+/* Barre de navigation : « Demander un devis » au centre sur mobile et tablette, menu centré sur ordinateur */
+@media(max-width:1180px){header .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}header .brand{justify-self:start;grid-column:1;grid-row:1}header .wrap>.btn{display:inline-flex!important;grid-column:2;grid-row:1;justify-self:center;margin:0}header .burger{grid-column:3;grid-row:1;justify-self:end;margin:0}}
+@media(max-width:420px){header .wrap{padding-left:12px;padding-right:12px}header .brand img{max-width:92px;height:auto}header .wrap>.btn{font-size:.82rem;padding:10px 12px}}
+@media(min-width:1181px){header .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}header .brand{justify-self:start}header nav{justify-self:center}header .wrap>.btn{display:inline-flex!important;justify-self:end;margin:0;padding-left:16px;padding-right:16px}}
+@media(min-width:1181px) and (max-width:1339px){nav a{padding:8px 6px;font-size:.86rem}nav a::after{left:6px;right:6px}header .brand img{max-width:120px;height:auto}}
+@media(max-width:360px){header .wrap{gap:6px;padding-left:10px;padding-right:10px}header .brand img{max-width:76px}header .wrap>.btn{font-size:.76rem;padding:9px 10px}}
+@media(max-width:420px){header .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}header .brand{min-width:0;max-width:100%}header .brand img{width:100%;height:auto;max-width:84px}header .wrap>.btn{font-size:.78rem;padding:10px}}
+.at-grid .at-w img{object-position:50% 68%}
