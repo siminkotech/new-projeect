@@ -1,4 +1,4 @@
-# Génère og-image.jpg (1200x630). Utilise logo.png s'il est présent, sinon un nom en texte.
+# Génère og-image-v2.jpg (1200x630). Utilise logo.png s'il est présent, sinon un nom en texte.
 # Usage : python3 make-og.py
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -12,7 +12,7 @@ for x in range(W):
     t=x/W; d.line([(x,0),(x,H)],fill=(int(10+10*t),int(46+30*t),int(115+30*t)))
 bg=g
 # photo à droite
-hero=Image.open('img/hero-siminkotech.webp').convert('RGB')
+hero=Image.open('photo-developpement.webp').convert('RGB')
 ph,pw=H,int(H*4/3*0.82)
 hero=hero.resize((int(H*4/3),H),Image.LANCZOS)
 hero=hero.crop((hero.width-pw-40,0,hero.width-40,H))
@@ -36,5 +36,5 @@ d.text((x0,y),'Sites web • Boutiques en ligne',font=f('Medium',27),fill=(200,2
 d.text((x0,y+40),'Réseaux sociaux • Publicité',font=f('Medium',27),fill=(200,228,255))
 d.rounded_rectangle([x0,H-110,x0+385,H-50],radius=30,fill=BLUE)
 d.text((x0+28,H-100),'Devis gratuit • WhatsApp',font=f('Bold',25),fill=NAVY)
-bg.save('og-image.jpg',quality=88,optimize=True,progressive=True)
-print('og-image.jpg', os.path.getsize('og-image.jpg')//1024,'Ko', 'logo réel' if os.path.exists('logo.png') else 'sans logo (texte)')
+bg.save('og-image-v2.jpg',quality=88,optimize=True,progressive=True)
+print('og-image-v2.jpg', os.path.getsize('og-image-v2.jpg')//1024,'Ko', 'logo réel' if os.path.exists('logo.png') else 'sans logo (texte)')

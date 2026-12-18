@@ -21,8 +21,8 @@ module.exports = function (X) {
 <link rel="canonical" href="${U(file)}">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="${opt.type || 'website'}"><meta property="og:site_name" content="Siminkotech"><meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U(file)}"><meta property="og:image" content="${BASE}og-image.jpg">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image.jpg">
+<meta property="og:title" content="${esc(title)} | Siminkotech"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${U(file)}"><meta property="og:image" content="${BASE}og-image-v2.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)} | Siminkotech"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}og-image-v2.jpg">
 ${opt.ld ? '<script type="application/ld+json">' + opt.ld + '</script>\n' : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">

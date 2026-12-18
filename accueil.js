@@ -6,7 +6,7 @@ const fs = require('fs');
 module.exports = function ({ C, esc, wa, APPEL, imgTag }) {
   const msg = (t) => esc(wa('Bonjour, je suis en Guinée et je voudrais un devis. Secteur : ' + t + '.'));
   const cartes = SECTEURS.map((x) => {
-    const img = 'secteur-' + x.id + '.webp';
+    const v2 = 'photo-secteur-' + x.id + '-v2.webp', img = fs.existsSync(v2) ? v2 : 'photo-secteur-' + x.id + '.webp';
     return '<article class="sec" id="secteur-' + x.id + '">' + (fs.existsSync(img) ? '<figure class="sec-img">' + imgTag(img, x.alt) + (x.photo ? '' : '<figcaption>Illustration</figcaption>') + '</figure>' : '')
       + '<div class="sec-txt"><h3>' + esc(x.t) + '</h3><p>' + esc(x.b) + '</p><p class="sec-k">Ce que nous pouvons apporter</p><ul>' + x.s.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ul>'
       + '<a class="btn btn-line" data-secteur="' + x.id + '" href="' + msg(x.t) + '" target="_blank" rel="noopener noreferrer">Demander un devis<span class="sr"> : ' + esc(x.t) + '</span></a></div></article>';

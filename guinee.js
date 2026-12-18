@@ -20,7 +20,7 @@ module.exports = function (G) {
   const maint = T('maintenance');
 
   const ld = [
-    Object.assign({ '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': BASE + '#entreprise', name: 'Siminkotech', url: BASE, logo: BASE + 'logo.png', image: BASE + 'og-image.jpg', email: C.email }, orgFields()),
+    Object.assign({ '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': BASE + '#entreprise', name: 'Siminkotech', url: BASE, logo: BASE + 'logo.png', image: BASE + 'og-image-v2.jpg', email: C.email }, orgFields()),
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#page', url, name: titre + ' | Siminkotech', description: desc, inLanguage: 'fr', about: { '@id': BASE + '#entreprise' }, isPartOf: { '@type': 'WebSite', name: 'Siminkotech', url: BASE }, areaServed: { '@type': 'Country', name: 'Guinée' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Accueil', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Guinée', item: url }] }
   ].map((o) => '<script type="application/ld+json">' + JSON.stringify(o).replace(/</g, '\\u003c') + '</script>').join('\n');
