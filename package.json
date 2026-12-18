@@ -5,7 +5,10 @@
     "build": "node build.js",
     "verify": "node verifier.js",
     "test": "node test.mjs",
-    "deploy": "node build.js && npx wrangler deploy"
+    "deploy": "node build.js && npx wrangler deploy",
+    "lab:data": "node lab/tools/gen-data.mjs",
+    "test:lab": "node --test lab/tests/unit/*.test.mjs",
+    "test:e2e": "node lab/tests/e2e/lab.e2e.mjs"
   },
   "engines": {
     "node": ">=20"
