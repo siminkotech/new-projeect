@@ -1061,3 +1061,11 @@ input,select,textarea{font-size:16px}
 .pj-img{aspect-ratio:96/45}
 @media (min-width:1001px){.at-grid figure:nth-child(4){grid-column:span 2}}
 @media (min-width:561px) and (max-width:1000px){.at-grid figure:nth-child(4){grid-column:span 2}.at-grid .at-a{grid-column:span 2}}
+
+/* Réalisations : images seules */
+#gal.pf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+#gal .proj{position:relative;margin:0;padding:0;border-radius:14px;overflow:hidden;background:var(--night);aspect-ratio:2.14/1}
+#gal .proj img{display:block;width:100%;height:100%;object-fit:contain}
+/* Photos à la place des anciens visuels détourés */
+.hero-bg img{border-radius:14px}
+.more-photo{border-radius:14px 14px 0 0;object-fit:cover}
