@@ -1,0 +1,5 @@
+{
+  "avertissement": "TAUX FICTIFS DE DÉMONSTRATION, configurables. Ils ne sont pas des taux de change réels et ne doivent servir à aucune opération.",
+  "base": "EUR",
+  "rates": { "EUR": 1, "USD": 1.1, "GNF": 9500, "XOF": 650, "XAF": 650, "NGN": 1700, "GHS": 15, "MAD": 11 }
+}

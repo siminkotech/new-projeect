@@ -1,0 +1,11 @@
+{
+  "categories": ["voyage", "education", "finance"],
+  "modules": [
+    { "id": "aerienne",     "slug": "reservation-aerienne",   "category": "voyage",    "demoAvailable": false },
+    { "id": "hoteliere",    "slug": "reservation-hoteliere",  "category": "voyage",    "demoAvailable": false },
+    { "id": "scolaire",     "slug": "gestion-scolaire",       "category": "education", "demoAvailable": true },
+    { "id": "universitaire","slug": "gestion-universitaire",  "category": "education", "demoAvailable": false },
+    { "id": "examens",      "slug": "examens-concours",       "category": "education", "demoAvailable": false },
+    { "id": "finance",      "slug": "finance-scolaire",       "category": "finance",   "demoAvailable": true }
+  ]
+}
