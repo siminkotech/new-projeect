@@ -764,7 +764,7 @@ img,video{max-width:100%}
 .rg .cta2{--pw:40%}
 @media(max-width:999px){.cta2,.rg .cta2{--pw:38%}}
 .cta2>div{min-width:0;padding-right:calc(var(--pw) + 22px)}
-.cta2>img,.rg .cta2>img{position:absolute;top:0;right:0;bottom:0;width:var(--pw);height:100%;max-width:none;object-fit:cover;object-position:62% 45%}
+.cta2>img,.rg .cta2>img{position:absolute;top:0;right:0;bottom:0;width:var(--pw);height:100%;max-width:none;object-fit:cover;object-position:80% 40%}
 .cta2 .btn{max-width:100%;white-space:normal;text-align:center}
 
 /* Pourquoi Siminkotech + avis clients */
@@ -1082,3 +1082,10 @@ input,select,textarea{font-size:16px}
 @media(max-width:360px){header .wrap{gap:6px;padding-left:10px;padding-right:10px}header .brand img{max-width:76px}header .wrap>.btn{font-size:.76rem;padding:9px 10px}}
 @media(max-width:420px){header .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}header .brand{min-width:0;max-width:100%}header .brand img{width:100%;height:auto;max-width:84px}header .wrap>.btn{font-size:.78rem;padding:10px}}
 .at-grid .at-w img{object-position:50% 68%}
+
+/* Flèche de retour (pages secondaires) */
+.backbar{max-width:1120px;margin:0 auto;padding:16px 20px 0}
+.backbar .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;background:#fff;color:var(--deep);font-weight:700;font-size:15px;text-decoration:none;box-shadow:var(--sh);max-width:100%}
+.backbar .back span{font-size:20px;line-height:1}
+.backbar .back:hover,.backbar .back:focus-visible{background:var(--mist);outline:2px solid var(--deep);outline-offset:2px}
+.backbar.narrow{max-width:760px}
