@@ -164,4 +164,5 @@ if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter 
     fs.appendFileSync(OUT + '/_headers', '\n# Pages HTML : toujours revalider\n' + rules.map((r) => r + '\n  Cache-Control: public, max-age=0, must-revalidate').join('\n') + '\n'); }
   console.log('dist/ : ' + fs.readdirSync(OUT).length + ' fichiers à la racine (' + HOST + ', ' + BASE + ')');
 }
+if (fs.existsSync('lab/build-lab.js')) require('./lab/build-lab.js')({ OUT: 'dist', BASE, C, MAJ }); // SIMINKOTECH LAB : dist/lab/ (n'ajoute rien aux pages existantes)
 console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');
