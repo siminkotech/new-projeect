@@ -166,3 +166,17 @@ if (todo) console.log('⚠ ' + todo + ' information(s) légale(s) à compléter 
 }
 if (fs.existsSync('lab/build-lab.js')) require('./lab/build-lab.js')({ OUT: 'dist', BASE, C, MAJ }); // SIMINKOTECH LAB : dist/lab/ (n'ajoute rien aux pages existantes)
 console.log('OK : ' + posts.length + ' articles, ' + C.tarifs.length + ' tarifs, sitemap.xml et robots.txt générés.');
+// Google tag : présent sur toutes les pages HTML, y compris celles générées lors du build.
+{
+  const tag = '\n  <!-- Google tag -->\n  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KPMVFGW9"></script>\n  <script>\n    window.dataLayer = window.dataLayer || [];\n    function gtag(){dataLayer.push(arguments);}\n    gtag(\'js\', new Date());\n  </script>\n';
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const p = dir + '/' + e.name;
+    if (e.isDirectory()) return walk(p);
+    if (!e.isFile() || !/\.html$/i.test(e.name) || /googleee2861f28e15620a\.html$/i.test(e.name)) return;
+    let s = fs.readFileSync(p, 'utf8');
+    if (s.includes('GTM-KPMVFGW9')) return;
+    s = s.replace(/(<head\b[^>]*>)/i, '$1' + tag);
+    fs.writeFileSync(p, s);
+  });
+  walk('.');
+}
