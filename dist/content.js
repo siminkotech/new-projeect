@@ -87,9 +87,12 @@ window.CONTENT = {
        La section « Ce que disent nos clients » apparaît toute seule dès qu’il y a au moins un avis. */
   ],
   "reseaux": [
+    { "label": "Facebook", "url": "https://www.facebook.com/profile.php?id=61597333487635" },
+    { "label": "Instagram", "url": "https://www.instagram.com/siminkotech/" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/siminko-tech-4489a6427" },
     { "label": "TikTok", "url": "https://www.tiktok.com/@siminkotech" },
-    { "label": "Facebook", "url": "https://www.facebook.com/share/1KprxX7N7k/" }
+    { "label": "YouTube Shorts", "url": "https://www.youtube.com/channel/UCXuh-33WuBD0cra1MfLmh7g" },
+    { "label": "WhatsApp Business", "url": "https://wa.me/21651555603" }
   ],
   "equipe": {
     "badge": "NOTRE ÉQUIPE",
